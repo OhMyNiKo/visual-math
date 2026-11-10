@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><title>Light Through Polarizers · Visualization App</title><style>
+:root{--bg:#101313;--panel:#171b1b;--panel2:#121716;--ink:#f1f1e9;--mut:#9ca6a1;--line:#303935;--acc:#c7f5ba;--blue:#91bff5;--amber:#efbf74;--violet:#c4b7f3;--hot:#f58d85;color-scheme:dark}
+:root[data-theme=light]{--bg:#f2f1e8;--panel:#faf9f2;--panel2:#ecefe3;--ink:#1e2b25;--mut:#65746a;--line:#d1d8c9;--acc:#326245;--blue:#315f9e;--amber:#926018;--violet:#795baf;--hot:#ba453f;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button,select{cursor:pointer}button,a,input,select{touch-action:manipulation}a{color:var(--acc);text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:4px}.shell{max-width:1320px;padding:0 36px 40px;margin:auto}.top{min-height:80px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:16px}.brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-size:18px;letter-spacing:-.5px}.mark{width:25px;height:28px;position:relative}.mark:before,.mark:after{content:'';position:absolute;inset:2px 5px;border:1px solid var(--acc);border-radius:50%;transform:rotate(42deg)}.mark:after{transform:rotate(-42deg)}nav{display:flex;align-items:center;gap:18px;font:10px ui-monospace,monospace}nav a{color:var(--mut)}button{color:inherit;border:1px solid var(--line);background:var(--panel2);border-radius:7px;padding:9px 12px;font-size:11px}button:hover{border-color:var(--acc)}.theme{border-radius:24px;font:10px ui-monospace,monospace}header{padding:35px 0 26px}.eyebrow{font:9px ui-monospace,monospace;letter-spacing:1.5px;color:var(--acc);text-transform:uppercase}.eyebrow:before{content:'●';font-size:8px;margin-right:10px}h1{font:400 clamp(35px,4.5vw,60px)/1.1 Georgia,serif;letter-spacing:-1.8px;margin:17px 0 14px}h1 em{color:var(--acc);font-weight:400}.sub{max-width:850px;color:var(--mut);font-size:13px;margin:0;line-height:1.8}.grid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:20px;align-items:start}.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:12px}.panel{padding:16px;overflow:hidden}.stagehead{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:13px;font:9px ui-monospace,monospace;letter-spacing:1px;gap:10px;color:var(--mut)}.stagehead b{font-weight:400;color:var(--acc)}canvas{display:block;width:100%;height:auto;aspect-ratio:900/650;border-radius:7px;background:var(--panel2);touch-action:none}.eq{border-top:1px solid var(--line);padding-top:15px;margin-top:14px;font:12px/1.9 ui-monospace,monospace}.eq small{display:block;font-size:8px;letter-spacing:1.5px;color:var(--amber);margin-bottom:4px}.legend{display:flex;gap:15px;flex-wrap:wrap;margin-top:12px;color:var(--mut);font:10px ui-monospace,monospace}.legend i{display:inline-block;width:15px;height:2px;vertical-align:middle;margin-right:6px}.side{display:flex;flex-direction:column;gap:14px}.card{padding:19px}.card h2{font:9px ui-monospace,monospace;letter-spacing:1.5px;color:var(--acc);text-transform:uppercase;margin:0 0 18px}.control{margin-bottom:16px}.control:last-child{margin-bottom:0}label{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--mut);margin-bottom:6px}output{color:var(--ink);font:11px ui-monospace,monospace}input[type=range]{width:100%;accent-color:var(--acc);height:18px}select{width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px;font-size:11px}.actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.actions button{flex:1;white-space:nowrap}.primary{background:var(--acc);color:var(--bg);border-color:var(--acc)}.read .row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:8px 0;font-size:11px}.read .row:last-child{border:0}.read .row span{color:var(--mut)}.read b{font:11px ui-monospace,monospace;color:var(--acc);text-align:right}.hint{color:var(--mut);font-size:11px;line-height:1.8;margin:0}.insight{border-left:2px solid var(--amber);background:var(--panel2);padding:17px 19px;border-radius:0 10px 10px 0}.insight strong{display:block;color:var(--amber);font:8px ui-monospace,monospace;letter-spacing:1.3px;margin-bottom:8px}.insight p{margin:0;color:var(--mut);font-size:12px}.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:25px 0;border-bottom:1px solid var(--line);margin-top:6px}.guide small{color:var(--acc);font:9px ui-monospace,monospace;letter-spacing:1px}.guide p{font-size:12px;color:var(--mut);margin:8px 0 0}.method{padding:22px 0;color:var(--mut);font-size:12px;line-height:1.9}.method summary{cursor:pointer;font:9px ui-monospace,monospace;letter-spacing:1px}.method p{max-width:980px}.foot{border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;gap:14px;font:9px ui-monospace,monospace;color:var(--mut)}.review{color:var(--amber)}@media(max-width:1000px){.grid{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.insight{grid-column:1/-1}}@media(max-width:600px){.shell{padding:0 15px 28px}.top{min-height:68px}nav a{display:none}header{padding-top:27px}h1{font-size:37px}.panel{padding:10px}.side{display:flex}.guide{grid-template-columns:1fr;gap:15px}.foot{flex-wrap:wrap}.stagehead{font-size:8px}canvas{aspect-ratio:900/650}}
+</style><link rel="stylesheet" href="vendor/katex/katex.min.css"><script src="vendor/katex/katex.min.js"></script><script src="vendor/katex/contrib/auto-render.min.js"></script><style>
+.eq{font-size:19px;line-height:1.8;overflow-x:auto;padding-bottom:12px}.eq .katex{font-size:1.18em}.eq small{font:9px ui-monospace,monospace}.eq .katex-display{margin:.6em 0;text-align:left}.eq .katex-display>.katex{text-align:left}
+input[type=text]{width:100%;min-width:0;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:9px;font:13px ui-monospace,monospace}.expression{margin:14px 0;border-top:1px solid var(--line);padding-top:14px}.expression label{margin-top:8px}.error{font-size:11px;color:var(--hot);min-height:19px;line-height:1.6}.expression .help{font-size:10px;color:var(--mut);line-height:1.7;margin:8px 0}.expression button{width:100%;margin-top:8px}button[aria-pressed=true]{background:var(--acc);color:var(--bg)}
+</style><script defer src="atlas.js"></script><style>.atlas-jump{display:flex;align-items:center;gap:8px}.atlas-jump label{font:9px ui-monospace,monospace;letter-spacing:.1em;margin:0}.atlas-jump select{width:180px;max-width:100%;font:11px "Helvetica Neue",Arial,sans-serif;border:1px solid var(--line);background:var(--panel2);color:var(--mut);padding:8px;border-radius:20px}nav{flex-wrap:wrap}@media(max-width:600px){.top{flex-wrap:wrap;padding:12px 0}nav{gap:10px;width:100%}.atlas-jump{flex:1}.atlas-jump label{display:none}.atlas-jump select{width:100%}}</style><style>.atlas-jump{display:flex;align-items:center;gap:8px}.atlas-jump label{font:9px ui-monospace,monospace;letter-spacing:.1em;margin:0}.atlas-jump select{width:180px;max-width:100%;font:11px "Helvetica Neue",Arial,sans-serif;border:1px solid var(--line);background:var(--panel2);color:var(--mut);padding:8px;border-radius:20px}nav{flex-wrap:wrap}@media(max-width:600px){.top{flex-wrap:wrap;padding:12px 0}nav{gap:10px;width:100%}.atlas-jump{flex:1}.atlas-jump label{display:none}.atlas-jump select{width:100%}}</style></head>
+<body data-atlas-page="polarization.html"><main class="shell"><div class="top"><a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>Visualization App</a><nav><a href="#experiment">Experiment</a><a href="#notes">Model notes</a><button class="theme" id="theme">Light mode</button></nav></div>
+<header><div class="eyebrow">PHYSICS / POLARIZATION / EXPERIMENT 36</div><h1>Light Through Polarizers</h1><p class="sub">Orbit a three-dimensional light wave as it travels along +z. Resolve its electric field into x and y, then project it through as many polarizers as you need.</p></header>
+<div class="grid" id="experiment"><section class="panel"><div class="stagehead"><b>FIG. 11 / INTERACTIVE LABORATORY</b><span id="status">INITIALIZING</span></div><canvas id="cv" width="900" height="650" role="img" aria-label="Interactive scientific visualization of The Third Filter. Values and controls are also available alongside the diagram."></canvas><div class="legend"><span><i style="background:var(--acc)"></i>electric field E</span><span><i style="background:var(--blue)"></i>x component</span><span><i style="background:var(--amber)"></i>y component</span><span><i style="background:var(--violet)"></i>transmission axes</span></div><div class="eq"><small>THE DEFINING RELATION</small><span class="latex-equation" data-tex="\mathbf E_{j+1}=(\mathbf E_j\!\cdot\!\hat{\mathbf a}_j)\hat{\mathbf a}_j,\qquad I_{j+1}=I_j\cos^2(\theta_j-\theta_{j-1}),\qquad \lambda_{\rm out}=\lambda_{\rm in}"></span></div></section>
+<aside class="side"><section class="card"><h2>Take the controls</h2><div id="controls"></div><p class="hint"></p><div class="actions"><button class="primary" id="pause">Pause</button><button id="reset">Reset</button></div><div class="actions" id="extra"></div></section><section class="card"><h2>Real-time readout</h2><div class="read" id="read" aria-live="off"></div></section><section class="insight"><strong>THE INTUITION TO KEEP</strong><p>An ideal stationary polarizer changes polarization and amplitude, not frequency or wavelength. The lines on each plate indicate its transmission axis; they are not literal optical-size slits. The input here is coherent linearly polarized light, not unpolarized light.</p></section></aside></div>
+<section class="guide"><div><small>01 / ORBIT</small><p>Mouse or Mac trackpad: click-hold and drag a plate along z. Drag the background, Shift-drag anywhere, or right-drag to orbit. Hold the top-right arrows to move the view center; the horizontal slider below them controls zoom.</p></div><div><small>02 / PROJECT</small><p>Place the pointer over a plate and use the wheel or two-finger vertical scroll to rotate it in whole 1° steps. The angle slider stays in sync. Scroll over the background to zoom about the view center; zoom and its slider update each other.</p></div><div><small>03 / EXPERIMENT</small><p>Add, remove or insert plates with smooth motion and fades. Plates stay at least 2.8 display units apart; the z axis extends with the last plate. Compare crossed axes with a third plate between them.</p></div></section><section class="method" id="notes"><details><summary>MODEL NOTES &amp; NUMERICAL METHODS +</summary><p>Ideal lossless propagation in one uniform medium, with stationary ideal absorbing linear polarizers normal to z. The coherent input is E₀=(cos θ₀,sin θ₀). Each plate applies the real Jones projector aaᵀ, where a=(cos θ,sin θ); signed field amplitudes are preserved. Transmission is |E|²/|E₀|². The green waveform, blue x component and amber y component share the same phase kz−ωt; no wavelength change occurs at a plate. Wavelengths are drawn with strongly enlarged spatial and temporal scales (relative to real optical wavelengths and ~10¹⁴ Hz frequencies). The time display is an illustrative phase, not real-time optical oscillation. Frequency is c/λ in vacuum. Changing the source or a plate updates the monochromatic steady field everywhere; propagation transients, reflection, diffraction and material dispersion are not modeled. Plate markings symbolize transmission axes, not actual diffraction slits. Orbit uses an orthographic camera about a center on z. The default center tracks the dynamic axis midpoint; arrow controls apply a smooth offset along z. Plate centers remain on z and cannot cross; minimum spacing is 2.8 illustrative display units, independent of optical wavelength. Inserting a plate shifts subsequent targets and waits for visible clearance before fading in. Geometry uses damped motion; fades represent editing, not physical transmission. Dragging the apparatus changes the stationary idealized arrangement; moving-optic Doppler effects are not modeled. Plate hover uses its projected polygon. Transmission is computed without display rounding.</p></details></section><footer class="foot"><a href="index.html">← Back to the collection</a><span class="review">UPDATED MODULE / REVIEW EDITION</span><span>VISUALIZATION APP / A NIKO PROJECT</span></footer></main>
+<script>const CONFIG={"controls": [{"id": "source", "label": "Input polarization / degrees", "min": 0, "max": 180, "value": 0, "step": 0.1, "digits": 1}, {"id": "wavelength", "label": "Wavelength \u03bb / nm", "min": 400, "max": 700, "value": 550, "step": 1, "digits": 0}, {"id": "speed", "label": "Wave animation speed \u00d7", "min": 0.1, "max": 2, "value": 0.7, "step": 0.1, "digits": 1}]};
+
+'use strict';
+const $=s=>document.querySelector(s), cv=$('#cv'),ctx=cv.getContext('2d'),PI=Math.PI,TAU=2*PI;
+const S={}, defaults={}, metrics=$('#read'), W=900,H=650;
+let t=0,paused=false,last=0,theme='dark',P,dirty=true;
+try{theme=localStorage.getItem('pia-theme')||'dark'}catch(e){}
+function palette(){const s=getComputedStyle(document.documentElement);P={};for(const k of ['bg','panel2','ink','mut','line','acc','blue','amber','violet','hot'])P[k]=s.getPropertyValue('--'+k).trim()}
+function setTheme(){document.documentElement.dataset.theme=theme;$('#theme').textContent=theme==='dark'?'Light mode':'Dark mode';palette();dirty=true}
+$('#theme').onclick=()=>{theme=theme==='dark'?'light':'dark';setTheme();try{localStorage.setItem('pia-theme',theme)}catch(e){}};
+function fit(){const d=Math.min(devicePixelRatio||1,2),r=cv.clientWidth/900;cv.width=Math.round(900*r*d);cv.height=Math.round(650*r*d);ctx.setTransform(r*d,0,0,r*d,0,0);dirty=true}
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(a,b,u)=>a+(b-a)*u,fmt=(n,d=3)=>Number.isFinite(n)?n.toFixed(d):'∞';
+function text(s,x,y,c=P.mut,size=12,align='left'){ctx.fillStyle=c;ctx.font=size+'px ui-monospace,monospace';ctx.textAlign=align;ctx.fillText(s,x,y);ctx.textAlign='left'}
+function line(points,c=P.acc,w=2,dash=[]){ctx.beginPath();ctx.strokeStyle=c;ctx.lineWidth=w;ctx.setLineDash(dash);let start=true;for(const p of points){if(!Number.isFinite(p[0]+p[1])){start=true;continue}if(start){ctx.moveTo(...p);start=false}else ctx.lineTo(...p)}ctx.stroke();ctx.setLineDash([])}
+function dot(x,y,r=5,c=P.acc){ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fillStyle=c;ctx.fill()}
+function box(x,y,w,h,c=P.line){ctx.strokeStyle=c;ctx.lineWidth=1;ctx.strokeRect(x,y,w,h)}
+function arrow(x,y,u,v,c=P.acc){line([[x,y],[x+u,y+v]],c,1.5);const a=Math.atan2(v,u);line([[x+u-5*Math.cos(a-.5),y+v-5*Math.sin(a-.5)],[x+u,y+v],[x+u-5*Math.cos(a+.5),y+v-5*Math.sin(a+.5)]],c,1.5)}
+function curve(f,a,b,n=300){return Array.from({length:n+1},(_,i)=>{let x=lerp(a,b,i/n);return [x,f(x)]})}
+function plot(x,y,w,h,xmin,xmax,ymin,ymax,title,xlabel='',ylabel=''){
+ const X=u=>x+(u-xmin)/(xmax-xmin)*w,Y=v=>y+h-(v-ymin)/(ymax-ymin)*h;
+ ctx.save();ctx.strokeStyle=P.line;ctx.lineWidth=.7;for(let i=0;i<=4;i++){line([[x+i*w/4,y],[x+i*w/4,y+h]],P.line,.7);line([[x,y+i*h/4],[x+w,y+i*h/4]],P.line,.7)}
+ if(ymin<=0&&ymax>=0)line([[x,Y(0)],[x+w,Y(0)]],P.mut,.8);if(xmin<=0&&xmax>=0)line([[X(0),y],[X(0),y+h]],P.mut,.8);
+ text(title,x,y-15,P.ink,12);text(xlabel,x+w,y+h+32,P.mut,10,'right');text(ylabel,x,y-31,P.mut,10);
+ for(let i=0;i<=4;i++){text(fmt(lerp(xmin,xmax,i/4),1),x+i*w/4,y+h+16,P.mut,9,'center');text(fmt(lerp(ymax,ymin,i/4),1),x-7,y+i*h/4+3,P.mut,9,'right')}ctx.restore();
+ return {X,Y,x,y,w,h,draw:(points,c=P.acc,width=2,dash=[])=>{ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();line(points.map(([u,v])=>[X(u),Y(v)]),c,width,dash);ctx.restore()}};
+}
+function read(rows){metrics.innerHTML=rows.map(([k,v])=>`<div class="row"><span>${k}</span><b>${v}</b></div>`).join('')}
+function clear(){ctx.fillStyle=P.panel2;ctx.fillRect(0,0,W,H)}
+function controls(items){$('#controls').innerHTML=items.map(c=>{S[c.id]=c.value;defaults[c.id]=c.value;if(c.options)return `<div class="control"><label for="${c.id}">${c.label}</label><select id="${c.id}">${c.options.map(([v,k])=>`<option value="${v}" ${v===c.value?'selected':''}>${k}</option>`).join('')}</select></div>`;return `<div class="control"><label for="${c.id}"><span>${c.label}</span><output id="out-${c.id}"></output></label><input id="${c.id}" type="range" min="${c.min}" max="${c.max}" step="${c.step||.01}" value="${c.value}"></div>`}).join('');items.forEach(c=>{const el=$('#'+c.id);const show=()=>{if(!c.options)$('#out-'+c.id).textContent=fmt(S[c.id],c.digits??2)+(c.unit||'')};show();el.addEventListener('input',()=>{S[c.id]=c.options?el.value:+el.value;show();dirty=true;if(typeof changed==='function')changed(c.id)})})}
+function syncControls(){for(const [id,v] of Object.entries(S)){const e=$('#'+id);if(!e)continue;e.value=v;const o=$('#out-'+id);if(o){const c=CONFIG.controls.find(x=>x.id===id);o.textContent=fmt(v,c.digits??2)+(c.unit||'')}}}
+$('#pause').onclick=()=>{paused=!paused;$('#pause').textContent=paused?'Resume':'Pause';dirty=true};
+$('#reset').onclick=()=>{Object.assign(S,defaults);syncControls();t=0;paused=false;$('#pause').textContent='Pause';if(typeof reset==='function')reset();dirty=true};
+function pointer(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*900,y:(e.clientY-r.top)/r.height*650}}
+addEventListener('resize',fit);document.addEventListener('visibilitychange',()=>last=0);
+function rk4(y,h,f){const a=f(y),b=f(y.map((v,i)=>v+h*a[i]/2)),c=f(y.map((v,i)=>v+h*b[i]/2)),d=f(y.map((v,i)=>v+h*c[i]));return y.map((v,i)=>v+h*(a[i]+2*b[i]+2*c[i]+d[i])/6)}
+function start(){setTheme();controls(CONFIG.controls);fit();if(typeof reset==='function')reset();window.__moduleReady=true;function tick(now){const dt=last?Math.min((now-last)/1000,.045):0;last=now;if(!paused){t+=dt;if(typeof step==='function')step(dt)}if(!paused||dirty){clear();draw();dirty=false}$('#status').textContent=paused?'PAUSED':'LIVE EXPERIMENT';requestAnimationFrame(tick)}requestAnimationFrame(tick)}
+
+
+// Geometry uses display units; optical fields remain monochromatic Jones projections.
+const MIN_GAP=2.8,PLATE_SPACING=4.2,AXIS_START=-3,AXIS_MARGIN=3,VIEW_SCALE=58;
+const makePlate=(id,angle,z,birth=false)=>({id,angle,z,rz:z,vz:0,alpha:birth?0:1,birth});
+let plates=[],ghosts=[],nextPlate=4,yaw=.72,pitch=.32,zoom=1,hover=-1,orbit=null,plateDrag=null,screenPlates=[],phaseTime=0;
+let axisEnd=11.4,axisVelocity=0,cameraCenter=4.2,cameraVelocity=0,panOffset=0,panVelocity=0,panDirection=0,uiLast=0;
+$('#extra').innerHTML='<button id="add-plate">Add polarizer</button><button id="reset-view">Reset view</button>';
+$('#controls').insertAdjacentHTML('afterend','<div id="plates"></div><p class="hint">Mouse / Mac trackpad: click-hold and drag a plate along z; drag the background or Shift-drag anywhere to orbit. Scroll / two-finger vertical scroll over a plate adjusts whole degrees; over the background it zooms. The zoom slider below the arrows stays synchronized. Minimum spacing: 2.8 display units.</p>');
+cv.parentElement.style.position='relative';
+cv.insertAdjacentHTML('beforebegin','<div class="camera-pan" role="group" aria-label="Move orbit center along z"><div class="camera-pan-row"><span>VIEW CENTER</span><button id="pan-minus" title="Hold to move the view center toward −z" aria-label="Move center toward minus z">←</button><button id="pan-plus" title="Hold to move the view center toward +z" aria-label="Move center toward plus z">→</button></div><label class="camera-zoom-label" for="view-zoom"><span>ZOOM</span><output id="view-zoom-value">100%</output></label><input id="view-zoom" type="range" min="25" max="400" step="1" value="100" aria-label="View zoom" aria-valuetext="100 percent"></div>');
+const panStyle=document.createElement('style');panStyle.textContent='.camera-pan{position:absolute;right:26px;top:76px;z-index:2;display:flex;align-items:center;gap:5px;padding:5px 7px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;user-select:none}.camera-pan span{font:8px ui-monospace,monospace;color:var(--mut);letter-spacing:.7px}.camera-pan button{padding:5px 12px;font-size:17px;line-height:1;touch-action:none}.camera-pan button:active{background:var(--acc);color:var(--bg)}@media(max-width:600px){.camera-pan{top:64px;right:17px}.camera-pan span{display:none}.camera-pan button{padding:4px 10px}}';document.head.append(panStyle);
+const zoomStyle=document.createElement('style');
+zoomStyle.textContent='.camera-pan{display:flex;flex-direction:column;align-items:stretch;width:174px;gap:5px}.camera-pan-row{display:flex;align-items:center;justify-content:space-between;gap:5px}.camera-zoom-label{display:flex;justify-content:space-between;align-items:center;margin:2px 0 0;font-size:9px}.camera-zoom-label output{font:10px ui-monospace,monospace;color:var(--ink)}.camera-pan input[type=range]{width:100%;height:20px;margin:0;touch-action:pan-y;accent-color:var(--acc)}@media(max-width:600px){.camera-pan{width:124px}.camera-pan-row span{display:none}.camera-pan .camera-zoom-label span{display:inline;font-size:8px}}';document.head.append(zoomStyle);
+function setZoom(value){zoom=clamp(value,.25,4);const percent=Math.round(zoom*100),control=$('#view-zoom');control.value=percent;control.setAttribute('aria-valuetext',percent+' percent');$('#view-zoom-value').textContent=percent+'%';dirty=true}
+$('#view-zoom').addEventListener('input',e=>setZoom(Number(e.target.value)/100));
+let wheelTarget=null,wheelRemainder=0,wheelLast=0;
+function plateUI(){
+ const root=$('#plates');root.innerHTML='<h2 style="margin-top:22px">Polarizers · along +z</h2>'+plates.map((p,i)=>`<div class="control" style="border-top:1px solid var(--line);padding-top:12px"><label for="plate-${p.id}"><span>Plate ${i+1} · θ</span><output id="angle-${p.id}">${p.angle.toFixed(0)}°</output></label><input type="range" id="plate-${p.id}" min="0" max="180" step="1" value="${p.angle}"><label><span>Position z</span><output id="position-${p.id}">${p.z.toFixed(2)}</output></label><div class="actions"><button type="button" data-insert="${p.id}">Insert before</button><button type="button" data-remove="${p.id}">Remove</button></div></div>`).join('');
+ for(const p of plates)$('#plate-'+p.id).oninput=e=>setAngle(p,+e.target.value);
+ root.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>removePlate(+b.dataset.remove));
+ root.querySelectorAll('[data-insert]').forEach(b=>b.onclick=()=>insertPlate(plates.findIndex(p=>p.id===+b.dataset.insert)));
+}
+function setAngle(p,v){p.angle=clamp(Math.round(v),0,180);const el=$('#plate-'+p.id);if(el)el.value=p.angle;const out=$('#angle-'+p.id);if(out)out.textContent=p.angle.toFixed(0)+'°';dirty=true}
+function insertPlate(index){
+ if(index<0)return;
+ const prev=plates[index-1],following=plates[index],z=following?Math.max(following.z,prev?prev.z+MIN_GAP:0):(prev?prev.z+PLATE_SPACING:0);
+ const p=makePlate(nextPlate++,prev?prev.angle:45,z,true);plates.splice(index,0,p);
+ for(let i=index+1;i<plates.length;i++)plates[i].z=Math.max(plates[i].z,plates[i-1].z+PLATE_SPACING);
+ hover=-1;plateUI();dirty=true;
+}
+function removePlate(id){const i=plates.findIndex(p=>p.id===id);if(i<0)return;const [p]=plates.splice(i,1);ghosts.push(p);if(plateDrag?.id===id)plateDrag=null;hover=-1;plateUI();dirty=true}
+$('#add-plate').onclick=()=>insertPlate(plates.length);
+function resetView(){yaw=.72;pitch=.32;setZoom(1);wheelTarget=null;wheelRemainder=0;wheelLast=0;panOffset=0;panVelocity=0;panDirection=0;dirty=true}
+$('#reset-view').onclick=resetView;
+function reset(){plates=[makePlate(1,0,0),makePlate(2,45,PLATE_SPACING),makePlate(3,90,2*PLATE_SPACING)];ghosts=[];nextPlate=4;phaseTime=0;axisEnd=2*PLATE_SPACING+AXIS_MARGIN;axisVelocity=0;cameraCenter=(AXIS_START+axisEnd)/2;cameraVelocity=0;hover=-1;plateDrag=null;orbit=null;resetView();plateUI()}
+function changed(){dirty=true}
+function step(dt){phaseTime+=dt*S.speed*550/S.wavelength}
+// Exact critically damped spring for a fixed target during one animation frame.
+function spring(x,v,target,w,dt){const y=x-target,c=v+w*y,e=Math.exp(-w*dt);return[target+(y+c*dt)*e,(v-w*c*dt)*e]}
+function animateGeometry(dt){
+ let moving=false;
+ for(const p of plates){
+  if(plateDrag?.id!==p.id){[p.rz,p.vz]=spring(p.rz,p.vz,p.z,9,dt);if(Math.abs(p.rz-p.z)<.0001&&Math.abs(p.vz)<.0001){p.rz=p.z;p.vz=0}}
+  if(Math.abs(p.rz-p.z)>.0001||Math.abs(p.vz)>.0001)moving=true;
+ }
+ for(let i=0;i<plates.length;i++){
+  const p=plates[i],prev=plates[i-1],next=plates[i+1];
+  const room=(!prev||p.rz-prev.rz>=MIN_GAP-.001)&&(!next||next.rz-p.rz>=MIN_GAP-.001);
+  if(p.birth&&room)p.birth=false;
+  if(!p.birth&&p.alpha<1){p.alpha=Math.min(1,p.alpha+dt/0.48);moving=true}
+  if(p.birth)moving=true;
+ }
+ for(const p of ghosts){p.alpha=Math.max(0,p.alpha-dt/.42);moving=true}
+ ghosts=ghosts.filter(p=>p.alpha>0);
+ const furthest=Math.max(0,...plates.map(p=>Math.max(p.z,p.rz)),...ghosts.map(p=>p.rz)),endTarget=furthest+AXIS_MARGIN;
+ [axisEnd,axisVelocity]=spring(axisEnd,axisVelocity,endTarget,7,dt);
+ if(Math.abs(axisEnd-endTarget)>.0001||Math.abs(axisVelocity)>.0001)moving=true;
+ const desiredVelocity=panDirection*4/Math.sqrt(zoom);panVelocity+=(desiredVelocity-panVelocity)*(1-Math.exp(-9*dt));
+ if(Math.abs(panVelocity)<.0001)panVelocity=0;
+ panOffset+=panVelocity*dt;
+ const middle=(AXIS_START+axisEnd)/2,limited=clamp(panOffset,AXIS_START-middle,axisEnd-middle);
+ if(limited!==panOffset){panOffset=limited;panVelocity=0}
+ if(!plateDrag){[cameraCenter,cameraVelocity]=spring(cameraCenter,cameraVelocity,middle+panOffset,8,dt)}else cameraVelocity=0;
+ if(Math.abs(cameraCenter-middle-panOffset)>.0001||Math.abs(cameraVelocity)>.0001||panVelocity||panDirection)moving=true;
+ if(moving)dirty=true;
+}
+function geometryTick(now){const dt=uiLast?Math.min((now-uiLast)/1000,.05):0;uiLast=now;animateGeometry(dt);requestAnimationFrame(geometryTick)}
+requestAnimationFrame(geometryTick);
+function project(p){const [x,y,z0]=p,z=z0-cameraCenter,xx=x*Math.cos(yaw)+z*Math.sin(yaw),zz=-x*Math.sin(yaw)+z*Math.cos(yaw),yy=y*Math.cos(pitch)-zz*Math.sin(pitch);return[450+xx*VIEW_SCALE*zoom,285-yy*VIEW_SCALE*zoom]}
+function path3(pts,color,width=1,dash=[]){line(pts.map(project),color,width,dash)}
+function arrow3(a,b,color){const p=project(a),q=project(b);arrow(...p,q[0]-p[0],q[1]-p[1],color)}
+function inside(p,poly){let ok=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if(((a[1]>p.y)!==(b[1]>p.y))&&(p.x<(b[0]-a[0])*(p.y-a[1])/(b[1]-a[1])+a[0]))ok=!ok}return ok}
+function hitPlate(p){for(let i=screenPlates.length-1;i>=0;i--)if(inside(p,screenPlates[i].poly))return screenPlates[i].id;return -1}
+function movePlate(id,z){const i=plates.findIndex(p=>p.id===id);if(i<0)return;const p=plates[i],prev=plates[i-1],next=plates[i+1],lo=prev?Math.max(prev.z,prev.rz)+MIN_GAP:0,hi=next?Math.min(next.z,next.rz)-MIN_GAP:Infinity;if(hi<lo)return;p.z=p.rz=clamp(z,lo,hi);p.vz=0;dirty=true}
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+cv.addEventListener('pointerdown',e=>{
+ if(e.button!==0&&e.button!==2)return;e.preventDefault();const point=pointer(e),id=hitPlate(point),p=plates.find(p=>p.id===id);
+ if(e.button===0&&p&&!e.shiftKey&&!e.ctrlKey){const a=project([0,0,p.rz]),b=project([0,0,p.rz+1]),dx=b[0]-a[0],dy=b[1]-a[1];plateDrag={id,start:point,z:p.rz,dx,dy};hover=id;panDirection=0;panVelocity=0;cv.style.cursor='grabbing'}
+ else{orbit={x:e.clientX,y:e.clientY,yaw,pitch};cv.style.cursor='grabbing'}
+ cv.setPointerCapture(e.pointerId);dirty=true;
+});
+cv.addEventListener('pointermove',e=>{
+ const p=pointer(e);
+ if(plateDrag){const d=plateDrag,den=d.dx*d.dx+d.dy*d.dy,dz=den>16?((p.x-d.start.x)*d.dx+(p.y-d.start.y)*d.dy)/den:(p.x-d.start.x)/(VIEW_SCALE*zoom);movePlate(d.id,d.z+dz)}
+ else if(orbit){yaw=orbit.yaw+(e.clientX-orbit.x)*.008;pitch=clamp(orbit.pitch+(e.clientY-orbit.y)*.006,-1.25,1.25);dirty=true}
+ else{const next=hitPlate(p);if(next!==hover){hover=next;dirty=true}cv.style.cursor=hover<0?'grab':'ew-resize'}
+});
+function releasePointer(){plateDrag=null;orbit=null;cv.style.cursor=hover<0?'grab':'ew-resize';dirty=true}
+cv.addEventListener('pointerup',releasePointer);cv.addEventListener('pointercancel',releasePointer);cv.addEventListener('lostpointercapture',releasePointer);cv.addEventListener('pointerleave',()=>{hover=-1;dirty=true});
+// Normalize line/page wheels and high-resolution trackpad deltas without device sniffing.
+cv.addEventListener('wheel',e=>{
+ e.preventDefault();if(!e.deltaY||plateDrag||orbit)return;
+ const id=hitPlate(pointer(e)),p=plates.find(p=>p.id===id);hover=id;
+ const pixels=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?435:1);
+ if(p&&!e.ctrlKey){
+  const now=performance.now();
+  if(wheelTarget!==id||now-wheelLast>180||Math.sign(wheelRemainder)!==Math.sign(pixels))wheelRemainder=0;
+  wheelTarget=id;wheelLast=now;
+  // A coarse wheel tick advances one degree; fine trackpad movement accumulates to whole degrees.
+  wheelRemainder+=e.deltaMode!==0||Math.abs(pixels)>=40?Math.sign(pixels)*12:pixels;
+  const degrees=Math.trunc(wheelRemainder/12);
+  if(degrees){setAngle(p,p.angle-degrees);wheelRemainder-=degrees*12;if(p.angle===0||p.angle===180)wheelRemainder=0}
+ }else{
+  wheelTarget=null;wheelRemainder=0;
+  setZoom(zoom*Math.exp(-clamp(pixels,-240,240)*(e.ctrlKey?.006:.0015)));
+ }
+ dirty=true;
+},{passive:false});
+for(const [selector,direction] of [['#pan-minus',-1],['#pan-plus',1]]){const button=$(selector);button.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();panDirection=direction;button.setPointerCapture(e.pointerId);dirty=true};for(const name of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(name,()=>panDirection=0);button.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();panDirection=direction}};button.onkeyup=()=>panDirection=0;button.onblur=()=>panDirection=0}
+addEventListener('blur',()=>{panDirection=0;releasePointer()});
+function fields(){const vectors=[[Math.cos(S.source*PI/180),Math.sin(S.source*PI/180)]];for(const p of plates){const a=p.angle*PI/180,u=[Math.cos(a),Math.sin(a)],prev=vectors.at(-1),d=prev[0]*u[0]+prev[1]*u[1];vectors.push([d*u[0],d*u[1]])}return vectors}
+function draw(){
+ const vec=fields(),positions=plates.map(p=>p.rz),renderEnd=Math.max(axisEnd,...positions.map(z=>z+1)),cuts=[AXIS_START,...positions,renderEnd],lambda=1.7*S.wavelength/550,phase=TAU*phaseTime;
+ text('A TRANSVERSE WAVE · PROPAGATION ALONG +z',28,24,P.acc,11);text('DRAG PLATE: SLIDE · BACKGROUND / SHIFT-DRAG: ORBIT · SCROLL: ANGLE / ZOOM',28,43,P.mut,8.5);
+ ctx.save();ctx.beginPath();ctx.rect(0,65,900,435);ctx.clip();
+ const gridStep=Math.max(1,Math.ceil((renderEnd-AXIS_START)/60));
+ for(let z=Math.ceil(AXIS_START/gridStep)*gridStep;z<=renderEnd;z+=gridStep){path3([[-1.5,-1.55,z],[1.5,-1.55,z]],P.line,.6);const q=project([0,-1.8,z]);if(z%Math.max(2,gridStep*2)===0)text(z.toFixed(0),q[0],q[1],P.mut,8,'center')}
+ for(let x=-1.5;x<=1.5;x+=.5)path3([[x,-1.55,AXIS_START],[x,-1.55,renderEnd]],P.line,.6);
+ arrow3([0,0,AXIS_START-.5],[0,0,renderEnd+.5],P.mut);arrow3([0,0,AXIS_START],[1.6,0,AXIS_START],P.blue);arrow3([0,0,AXIS_START],[0,1.6,AXIS_START],P.amber);
+ for(const [p,lab,c] of [[[0,0,renderEnd+.7],'+z',P.mut],[[1.75,0,AXIS_START],'x',P.blue],[[0,1.8,AXIS_START],'y',P.amber]]){const q=project(p);text(lab,q[0],q[1],c,12)}
+ for(let j=0;j<vec.length;j++){
+  const [ex,ey]=vec[j],za=cuts[j],zb=cuts[j+1],n=Math.max(20,Math.min(1400,Math.ceil((zb-za)*65))),sample=Array.from({length:n},(_,i)=>{const z=lerp(za,zb,i/(n-1)),u=Math.sin(TAU*z/lambda-phase);return{z,u}});
+  path3(sample.map(({z,u})=>[ex*u,ey*u,z]),P.acc,2.7);path3(sample.map(({z,u})=>[ex*u,0,z]),P.blue,1.3,[3,3]);path3(sample.map(({z,u})=>[0,ey*u,z]),P.amber,1.3,[3,3]);
+  const arrowStep=Math.max(.35,(zb-za)/90);for(let z=za+.06;z<zb;z+=arrowStep){const u=Math.sin(TAU*z/lambda-phase);path3([[0,0,z],[ex*u,ey*u,z]],P.acc,.7)}
+  const z=(za+zb)/2,u=Math.sin(TAU*z/lambda-phase);arrow3([0,0,z],[ex*u,0,z],P.blue);arrow3([ex*u,0,z],[ex*u,ey*u,z],P.amber);
+ }
+ screenPlates=[];
+ const visible=[...plates.map((p,i)=>({p,index:i})),...ghosts.map(p=>({p,index:-1}))].sort((a,b)=>(b.p.rz-a.p.rz)*Math.cos(yaw)*Math.cos(pitch));
+ for(const {p,index:i} of visible){
+  if(p.alpha<=.001)continue;const z=p.rz,a=p.angle*PI/180,r=1.25,corners=[[-r,-r],[r,-r],[r,r],[-r,r]].map(([u,v])=>[u*Math.cos(a)-v*Math.sin(a),u*Math.sin(a)+v*Math.cos(a),z]),poly=corners.map(project),active=i>=0;
+  if(active&&p.alpha>.2)screenPlates.push({id:p.id,poly});
+  ctx.save();ctx.globalAlpha=p.alpha;ctx.beginPath();poly.forEach((q,j)=>j?ctx.lineTo(...q):ctx.moveTo(...q));ctx.closePath();ctx.fillStyle=P.violet;ctx.globalAlpha=p.alpha*(hover===p.id?.17:.075);ctx.fill();ctx.globalAlpha=p.alpha;
+  line([...poly,poly[0]],hover===p.id?P.acc:P.violet,hover===p.id?2.5:1.2);
+  for(let d=-.8;d<=.81;d+=.4){const x=d*Math.cos(a+PI/2),y=d*Math.sin(a+PI/2);path3([[x-.8*Math.cos(a),y-.8*Math.sin(a),z],[x+.8*Math.cos(a),y+.8*Math.sin(a),z]],P.violet,.75)}
+  arrow3([0,0,z],[Math.cos(a),Math.sin(a),z],P.violet);const q=project([-1.65*Math.sin(a),1.65*Math.cos(a),z]);text((active?'P'+(i+1):'removing')+' · '+p.angle.toFixed(0)+'°',q[0],q[1],hover===p.id?P.acc:P.violet,10,'center');ctx.restore();
+ }
+ ctx.restore();
+ const focus=project([0,0,cameraCenter]);ctx.globalAlpha=.4;line([[focus[0]-5,focus[1]],[focus[0]+5,focus[1]]],P.ink,.8);line([[focus[0],focus[1]-5],[focus[0],focus[1]+5]],P.ink,.8);ctx.globalAlpha=1;
+ text('VIEW CENTER z = '+cameraCenter.toFixed(2)+' · MIN GAP = '+MIN_GAP.toFixed(1),450,498,P.mut,9,'center');
+ const output=vec.at(-1),fraction=output[0]**2+output[1]**2;ctx.fillStyle=P.panel2;ctx.fillRect(28,515,844,111);text('INTENSITY AFTER EACH PROJECTION',40,535,P.ink,11);
+ const cells=vec.length,w=790/cells;for(let i=0;i<cells;i++){const f=vec[i][0]**2+vec[i][1]**2,x=52+i*w;line([[x,582],[x+w*.7,582]],P.line,1);ctx.fillStyle=P.acc;ctx.fillRect(x,582-30*f,w*.65,30*f);if(w>32){text((f*100).toFixed(w<60?0:2)+'%',x,602,P.acc,Math.min(10,w/4));text(i?'P'+i:'input',x,618,P.mut,9)}}
+ for(const p of plates){const out=$('#position-'+p.id);if(out)out.textContent=p.rz.toFixed(2)}
+ read([['Input model','linear · coherent'],['Polarizer count',String(plates.length)],['View zoom',fmt(zoom,2)+'×'],['View center z',fmt(cameraCenter,2)],['Minimum spacing',fmt(MIN_GAP,1)+' display units'],['Output intensity',fmt(fraction*100,3)+'%'],['Output Eₓ / E₀',fmt(output[0],4)],['Output Eᵧ / E₀',fmt(output[1],4)],['λ in / λ out',S.wavelength+' / '+S.wavelength+' nm'],['Vacuum frequency',fmt(299792458/(S.wavelength*1e-9)/1e12,1)+' THz'],['Wave clock','illustrative · slowed'],['Hovered plate',hover<0?'none':'P'+(plates.findIndex(p=>p.id===hover)+1)+' · drag / wheel']]);
+}
+
+start();</script><script>document.querySelectorAll("[data-tex]").forEach(e=>katex.render(e.dataset.tex,e,{displayMode:true,throwOnError:true}));</script></body></html>
