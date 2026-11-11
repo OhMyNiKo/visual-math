@@ -435,4 +435,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else
 reduce.addEventListener('change',()=>{animations.forEach(a=>a.cancel());ghosts.forEach(g=>g.remove());stop();settleTransition();draw(performance.now());start();});
 nextSwitch=CYCLE_MS;updateSceneLabels();resize();start();
 </script>
+
+<script src="hero-typewriter.js"></script>
 </body></html>
