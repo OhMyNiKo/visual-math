@@ -280,7 +280,9 @@ function draw(){
   document.getElementById("oLoop").textContent=S.damp?"spiralling in":"closed";
 }
 
-function loop(){ if(S.run&&!S.drag)step(); draw(); requestAnimationFrame(loop); }
+let physicsLast=0,physicsBudget=0;
+function loop(now){const dt=physicsLast?Math.min(.05,(now-physicsLast)/1000):0;physicsLast=now;if(S.run&&!S.drag&&!document.hidden){physicsBudget+=dt;while(physicsBudget>=DT*SUB){step();physicsBudget-=DT*SUB}}else physicsBudget=0;draw();requestAnimationFrame(loop);}
+document.addEventListener('visibilitychange',()=>{physicsLast=0;physicsBudget=0});
 
 /* ---------- interaction ---------- */
 function pos(e){const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
@@ -310,7 +312,7 @@ cv.addEventListener("pointermove",e=>{
   const q=pos(e),{W,H}=fit();
   dragTo(q,panes(W,H),H);
 });
-cv.addEventListener("pointerup",()=>{S.drag=null;});
+cv.addEventListener("pointercancel",()=>{S.drag=false});cv.addEventListener("pointerup",()=>{S.drag=null;});
 
 document.getElementById("bPend").addEventListener("click",function(){
   S.mode="pend";S.x=2.2;S.v=0;S.trail=[];
@@ -332,7 +334,7 @@ document.getElementById("tDamp").addEventListener("input",e=>{S.damp=e.target.ch
 document.getElementById("sC").addEventListener("input",e=>{
   S.c=e.target.value/100;document.getElementById("rC").textContent="γ = "+S.c.toFixed(2);});
 window.addEventListener("resize",draw);
-loop();
+requestAnimationFrame(loop);
 </script>
 </body>
 </html>

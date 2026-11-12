@@ -109,7 +109,7 @@ foot a{color:var(--acc);text-decoration:none}
         <div class="eq"><span class="lbl">The defining equation</span>
           <span class="fx">\(\displaystyle f'(x_0)=\lim_{h\to 0}\frac{f(x_0+h)-f(x_0)}{h} \)
             <span class="mutx">&nbsp;&nbsp;so&nbsp;&nbsp;</span>
-            \(\displaystyle \Delta y=f'(x_0)\,h+o(\Delta x) \)</span>
+            \(\displaystyle \Delta y=f'(x_0)\,h+o(h) \)</span>
       </div>
       </div>
       <div class="side">
@@ -129,7 +129,7 @@ foot a{color:var(--acc);text-decoration:none}
             <div class="r"><span class="k">slope f&prime;(x&#8320;)</span><span class="v acc" id="oSlope">&minus;0.640</span></div>
             <div class="r"><span class="k">&Delta;y = f(x&#8320;+h)&minus;f(x&#8320;) <i>(curve)</i></span><span class="v hot" id="oDy2">0.000</span></div>
             <div class="r"><span class="k">dy = f&prime;(x&#8320;)&middot;h <i>(tangent)</i></span><span class="v blue" id="oDy1">0.000</span></div>
-            <div class="r"><span class="k">gap o(&Delta;x) = &Delta;y &minus; dy</span><span class="v amber" id="oGap">0.000</span></div>
+            <div class="r"><span class="k">gap o(h) = &Delta;y &minus; dy</span><span class="v amber" id="oGap">0.000</span></div>
             <div class="r"><span class="k">ratio &Delta;y / h</span><span class="v" id="oRatio">0.000</span></div>
           </div>
         </div>
@@ -146,7 +146,7 @@ foot a{color:var(--acc);text-decoration:none}
   </div>
 
   <!-- ================= MODULE 2 · QUANTUM BOX ================= -->
-  <div class="mod" id="modQ">
+  <div class="mod" id="modQ"><iframe id="quantum-unified" title="Quantum Box — one, two and three dimensions" data-src="quantum-box.html?embed=1" style="width:100%;height:1600px;border:0;border-radius:12px" loading="lazy"></iframe><div hidden><div class="mod" id="legacy-box"><div class="tabs" style="margin:14px 0"><button id="box1d" class="on">01 / One-dimensional well</button><button id="box3d">02 / Three-dimensional well</button></div><div id="box3dwrap" hidden><iframe id="box3dframe" title="Three-dimensional infinite well" data-src="quantum-box3d.html?embed=1" style="width:100%;height:1320px;border:0;border-radius:10px"></iframe></div><div id="box1dwrap">
     <div class="grid">
       <div class="cwrap"><canvas id="cvQ" width="760" height="520"></canvas>
         <div class="eq"><span class="lbl">The solutions</span>
@@ -164,7 +164,7 @@ foot a{color:var(--acc);text-decoration:none}
           <div class="ctl"><label><span>well width L</span><b id="rL">L = 8.0</b></label>
             <input type="range" id="sL" min="40" max="100" value="80"></div>
           <div class="ctl"><label class="tog"><input type="checkbox" id="tP2"> show |&psi;|&sup2;</label></div>
-          <div class="ctl"><label class="tog"><input type="checkbox" id="tAn" checked> animate (time phase)</label></div>
+          <div class="ctl"><label class="tog"><input type="checkbox" id="tAn" checked> play / pause phase evolution</label></div>
         </div>
         <div class="card">
           <h3>Energy ladder (E&#8345; &prop; n&sup2;/L&sup2;)</h3>
@@ -182,7 +182,8 @@ foot a{color:var(--acc);text-decoration:none}
     </div>
   </div>
 
-  <foot><details class="method-notes"><summary>Model notes &amp; numerical methods <span>+</span></summary><div class="method-body">Sample demo built with CRCS to show what the app feels like; Niko's build will grow from here.
+  </div>
+  </div></div><foot><details class="method-notes"><summary>Model notes &amp; numerical methods <span>+</span></summary><div class="method-body">Two linked quantum-box scenes: one-dimensional energy levels and a normalized three-dimensional volume. In 1D, the real part evolves with cos(Eₙt/ℏ); the density of a single eigenstate is time-independent. Natural time units are used.
     <a href="index.html">All modules</a> live on the launcher.
     Physics: f(x)=x&sup3;/3&minus;x+1 with exact f&prime;(x)=x&sup2;&minus;1; infinite square well
     &psi;&#8345;(x)=&radic;(2/L)&middot;sin(n&pi;x/L), E&#8345;=n&sup2;&pi;&sup2;&#8463;&sup2;/2mL&sup2;
@@ -242,7 +243,7 @@ function drawD(){
     g.beginPath(); g.moveTo(X(xq),0); g.lineTo(X(xq),H); g.stroke();              // vertical at x0+h
     g.setLineDash([]);
     // Δy (red) and the gap (yellow) are drawn COLLINEAR on the x0+h vertical:
-    // Δy as a wide band from f(x0) to the curve, the gap o(Δx)=Δy−dy as a thin
+    // Δy as a wide band from f(x0) to the curve, the gap o(h)=Δy−dy as a thin
     // line from the tangent point to the curve point on top of the same line.
     g.strokeStyle=C.hot; g.lineWidth=8;                                       // Δy on the x0+h vertical
     g.beginPath(); g.moveTo(X(xq), Y(y0)); g.lineTo(X(xq), Y(yc)); g.stroke();
@@ -258,7 +259,7 @@ function drawD(){
     if(Math.abs(lyDy-lyGap)<15){const mid=(lyDy+lyGap)/2; lyDy=mid-9; lyGap=mid+9;}
     g.textAlign="right";
     g.fillStyle=C.hot; g.fillText("Δy", X(xq)-10, lyDy);
-    g.fillStyle=C.amber; g.fillText("o(Δx) = Δy−dy", X(xq)-10, lyGap);
+    g.fillStyle=C.amber; g.fillText("o(h) = Δy−dy", X(xq)-10, lyGap);
     g.textAlign="left";
     g.fillStyle=C.blue; g.fillText("dy", X(xq)+16, (Y(y0)+Y(yt))/2+4);
     g.textAlign="left";
@@ -288,7 +289,7 @@ function drawD(){
   };
   D.cv.addEventListener("pointerdown", e=>{drag=true; D.cv.setPointerCapture(e.pointerId); pick(e);});
   D.cv.addEventListener("pointermove", e=>{ if(drag) pick(e); });
-  D.cv.addEventListener("pointerup",   ()=>{drag=false;});
+  D.cv.addEventListener("pointerup",   ()=>{drag=false;});D.cv.addEventListener("pointercancel",()=>drag=false);
 })();
 document.getElementById("sZ").addEventListener("input", e=>{
   D.zoom = Math.pow(2, e.target.value/100*6);      // 1x .. 64x
@@ -341,7 +342,7 @@ function drawQ(){
   lad.innerHTML = ladHTML;
   // wavefunction on its energy level
   const E=En(Q.n,Q.L), base=ye(E), amp=Math.sqrt(2/Q.L);
-  const phase = Q.anim ? Math.cos(Q.t*2.2) : 1;
+  const phase = Math.cos(E*Q.t);
   const scale = 62/Math.sqrt(2/4);                    // display gain, fixed so amp grows as L shrinks
   g.lineWidth=2.6;
   g.beginPath();
@@ -356,14 +357,14 @@ function drawQ(){
   g.stroke();
   // baseline + labels
   g.fillStyle = Q.p2 ? C.amber : C.blue; g.textAlign="left";
-  g.fillText(Q.p2 ? "|ψ|² (probability density)" : "ψₙ(x)", xw(0)+6, base-8-(Q.p2?0:0));
+  g.fillText(Q.p2 ? "|ψ|² (probability density)" : "Re ψₙ(x,t)", xw(0)+6, base-8-(Q.p2?0:0));
   document.getElementById("oNodes").textContent = (Q.n-1);
 }
-function loopQ(ts){ Q.t = ts/1000; if(Q.anim && !Q.p2) drawQ(); requestAnimationFrame(loopQ); }
+let qLast=0;function loopQ(ts){const dt=qLast?Math.min(.05,(ts-qLast)/1000):0;qLast=ts;if(Q.anim&&!document.hidden&&modQ.classList.contains('on')&&!document.getElementById('box1dwrap').hidden){Q.t+=dt;if(!Q.p2)drawQ()}requestAnimationFrame(loopQ)}document.addEventListener('visibilitychange',()=>qLast=0);
 document.getElementById("sN").addEventListener("input", e=>{
-  Q.n = +e.target.value; document.getElementById("rN").textContent = "n = "+Q.n; drawQ(); });
+  Q.n = +e.target.value;Q.t=0; document.getElementById("rN").textContent = "n = "+Q.n; drawQ(); });
 document.getElementById("sL").addEventListener("input", e=>{
-  Q.L = e.target.value/10; document.getElementById("rL").textContent = "L = "+Q.L.toFixed(1); drawQ(); });
+  Q.L = e.target.value/10;Q.t=0; document.getElementById("rL").textContent = "L = "+Q.L.toFixed(1); drawQ(); });
 document.getElementById("tP2").addEventListener("input", e=>{Q.p2=e.target.checked; drawQ();});
 document.getElementById("tAn").addEventListener("input", e=>{Q.anim=e.target.checked; drawQ();});
 
@@ -374,7 +375,7 @@ function show(which){
   const d = which==="D";
   tabD.classList.toggle("on",d); tabQ.classList.toggle("on",!d);
   modD.classList.toggle("on",d); modQ.classList.toggle("on",!d);
-  d ? drawD() : drawQ();
+  d ? drawD() : drawQ(); const qf=document.getElementById('quantum-unified');if(!d&&!qf.getAttribute('src'))qf.src=qf.dataset.src;if(qf.contentWindow)qf.contentWindow.postMessage({type:'quantum-visibility',visible:!d},'*');const f=document.getElementById('box3dframe');if(f&&f.contentWindow)f.contentWindow.postMessage({type:'quantum-visibility',visible:!d&&!document.getElementById('box3dwrap').hidden},'*');
 }
 tabD.addEventListener("click",()=>show("D"));
 tabQ.addEventListener("click",()=>show("Q"));
@@ -383,7 +384,10 @@ window.addEventListener("resize",()=>{ drawD(); drawQ(); });
 /* init */
 document.getElementById("rH").textContent = "h = 1.00";
 drawD(); drawQ(); requestAnimationFrame(loopQ);
+function boxScene(three){document.getElementById('box1dwrap').hidden=three;document.getElementById('box3dwrap').hidden=!three;document.getElementById('box1d').classList.toggle('on',!three);document.getElementById('box3d').classList.toggle('on',three);const f=document.getElementById('box3dframe');if(three&&!f.src)f.src=f.dataset.src; if(f.contentWindow)f.contentWindow.postMessage({type:'quantum-visibility',visible:three},'*');if(!three)drawQ();}
+document.getElementById('box1d').onclick=()=>boxScene(false);document.getElementById('box3d').onclick=()=>boxScene(true);
 if(location.hash==="#quantum") show("Q");
 </script>
 </body>
 </html>
+<script>addEventListener('message',e=>{const f=document.getElementById('quantum-unified');if(e.source===f.contentWindow&&e.data?.type==='quantum-height')f.style.height=e.data.height+'px'});</script>

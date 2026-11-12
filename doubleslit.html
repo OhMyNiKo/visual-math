@@ -81,7 +81,7 @@ foot a{color:var(--acc);text-decoration:none}
 
   <div class="grid" id="atlas-workspace">
     <div class="cwrap"><canvas id="cv" width="760" height="520"></canvas>
-      <div class="eq"><span class="lbl">The defining equation</span>
+      <div class="eq"><span class="lbl">Far-field fringe-spacing approximation</span>
         <span class="fx">\(\displaystyle I(y)\propto\cos^{2}\!\left(\frac{\pi d\,y}{\lambda D}\right)\,\operatorname{sinc}^{2}\!\left(\frac{\pi a\,y}{\lambda D}\right) \)
         <span class="mutx">&nbsp;·&nbsp;bright fringes \(\displaystyle \Delta y=\lambda D/d \)</span></span>
       </div>
@@ -131,13 +131,7 @@ foot a{color:var(--acc);text-decoration:none}
 <script>
 "use strict";
 const cv=document.getElementById("cv");
-function fit(){
-  const dpr=window.devicePixelRatio||1;
-  const w=cv.clientWidth||cv.width,h=Math.round(w*(520/760));
-  cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
-  const g=cv.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);
-  return{g,W:w,H:h,dpr};
-}
+function fit(){const dpr=Math.min(window.devicePixelRatio||1,2),display=cv.clientWidth||760,scale=display/1100;cv.width=Math.round(display*dpr);cv.height=Math.round(display*650/1100*dpr);const g=cv.getContext('2d');g.setTransform(dpr*scale,0,0,dpr*scale,0,0);return {g,W:1100,H:650,dpr}}
 const fmt=(v,d=1)=>(v<0?"−":"")+Math.abs(v).toFixed(d);
 const S={lam:18,d:80,a:10,D1:200,D2:340};
 
@@ -146,8 +140,8 @@ function draw(){
   g.fillStyle=C.bg2;g.fillRect(0,0,W,H);
   const cyc=H/2;
   const xs=28;                                   // source x
-  const xb=Math.min(xs+S.D1,W-140);              // barrier x
-  const xscr=Math.min(xb+S.D2,W-46);             // screen x
+  const xb=xs+S.D1;              // barrier x
+  const xscr=xb+S.D2;             // screen x
   const k=2*Math.PI/S.lam;
 
   /* slit centres and secondary sources */
@@ -240,15 +234,13 @@ function draw(){
   const th=S.lam*S.D2/S.d;
 
   /* dark-fringe intensity relative to max */
-  let imin=1;
-  const y1=cyc+th/2;                                    // first dark, roughly
-  if(y1<H){imin=field(xscr,y1)/smax;}
+  let imin=NaN;for(let y=Math.floor(cyc+2);y<H-3;y++){if(scr[y]<scr[y-1]&&scr[y]<=scr[y+1]){imin=scr[y]/smax;break;}}
 
-  document.getElementById("oTh").textContent=fmt(th)+" px";
-  document.getElementById("oMe").textContent=isFinite(meas)?fmt(meas)+" px":"–";
+  document.getElementById("oTh").textContent=fmt(th)+" model units";
+  document.getElementById("oMe").textContent=isFinite(meas)?fmt(meas)+" model units":"–";
   document.getElementById("oImax").textContent="1.00";
-  document.getElementById("oImin").textContent=fmt(Math.min(imin,1),2);
-  document.getElementById("oLive").textContent=fmt(Math.min(imin,1)*100,0)+"%";
+  document.getElementById("oImin").textContent=isFinite(imin)?fmt(Math.min(imin,1),2):"outside view";
+  document.getElementById("oLive").textContent=isFinite(imin)?fmt(Math.min(imin,1)*100,0)+"%":"outside view";
 }
 
 function upd(id,run){document.getElementById(id).addEventListener("input",e=>{run(+e.target.value);draw();});}

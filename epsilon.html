@@ -122,7 +122,7 @@ foot a{color:var(--acc);text-decoration:none}
       </div>
       <div class="card">
         <h3>Solved live</h3>
-        <div class="read" id="solved"></div>
+        <p class="hint">Numerical search checks n = 1…2000 only. A sampled candidate does not prove an infinite-tail bound, especially for custom sequences.</p><div class="read" id="solved"></div>
       </div>
       <div class="mis">
         <p class="mk">The misconception this kills</p>
@@ -264,7 +264,7 @@ function texOf(s){
     .replace(/\\sqrt\(([^()]*)\)/g,"\\sqrt{$1}").replace(/\^(\d+|\([^()]*\))/g,(m,p)=>"^{"+p.replace(/^\(|\)$/g,"")+"}")
     .replace(/\\abs\(([^()]*)\)/g,"\\left|$1\\right|").replace(/pi/g,"\\pi ");
 }
-/* least N such that every n > N has |u_n − L| < ε, searched to NMAX; null if a violation survives past the horizon */
+/* Sampled candidate only: every tested n > N has |u_n − L| < ε, searched to NMAX; null if a violation survives past the horizon */
 function findN(eps){
   let last=0;
   for(let n=1;n<=NMAX;n++){const d=Math.abs(S.u[n]-S.L);if(!(d<eps))last=n;}
@@ -333,16 +333,16 @@ function draw(){
     ["sequence","uₙ = "+S.txt,""],
     ["candidate limit L",fmt(S.L),"amber"],
     ["band half-width ε",fmt(S.eps),"amber"],
-    ["least N",N===null?"no N works (to n = 2000)":String(N),N===null?"hot":"acc"],
+    ["sampled candidate N",N===null?"violations beyond n = 1500":String(N),N===null?"hot":"acc"],
     ["u"+sub(NVIEW)+", |u"+sub(NVIEW)+" − L|",fmt(S.u[NVIEW],3)+", "+fmt(Math.abs(S.u[NVIEW]-S.L),3),""],
     ["terms outside among 1..60",String(countOut()),countOut()?"hot":"acc"]
   ];
   if(S.table.length){
     list.push(["adversary: ε → N","",""]);
-    for(const[e,n]of S.table)list.push(["  ε = "+fmt(e,3),n===null?"no N works":"N = "+n,n===null?"hot":"acc"]);
+    for(const[e,n]of S.table)list.push(["  ε = "+fmt(e,3),n===null?"late sampled violations":"sampled N = "+n,n===null?"hot":"acc"]);
   }
   rows(list);
-  document.getElementById("oLive").textContent=N===null?"N does not exist for ε = "+fmt(S.eps):"N = "+N+" for ε = "+fmt(S.eps);
+  document.getElementById("oLive").textContent=N===null?"Violations persist in the sampled range (1–2000)":"Sampled candidate N = "+N+"; no proof beyond n = 2000";
 }
 function countOut(){let c=0;for(let n=1;n<=NVIEW;n++)if(!(Math.abs(S.u[n]-S.L)<S.eps))c++;return c;}
 function niceStep(raw){const p=Math.pow(10,Math.floor(Math.log10(raw)));const m=raw/p;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*p;}

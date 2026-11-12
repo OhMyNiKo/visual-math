@@ -129,7 +129,7 @@ foot a{color:var(--acc);text-decoration:none}
       </div>
       <div class="card">
         <h3>Solved live</h3>
-        <div class="read" id="solved"></div>
+        <p class="hint">Shoelace gives the absolute algebraic boundary area; folds can cancel. It is not the area of the image set for non-injective maps. The small-cell ratio tends to 1 at nondegenerate points.</p><div class="read" id="solved"></div>
       </div>
       <div class="mis">
         <p class="mk">The misconception this kills</p>
@@ -406,7 +406,7 @@ function draw(){
   lab(pu,C.amber,"h·(x_u, y_u)");lab(pv,C.blue,"h·(x_v, y_v)");
   g.restore();
   /* legend */
-  g.textAlign="right";g.fillStyle=C.amber;g.fillText(nar?"cell tint ∝ |det J|":"cell: true image, tinted by |det J| (redder = more)",W-12,H-26);
+  g.textAlign="right";g.fillStyle=C.amber;g.fillText(nar?"cell tint ∝ |det J|":"mapped boundary · folds may overlap",W-12,H-26);
   g.fillStyle=C.ink;g.fillText(nar?"dashed: area |det J|·h²":"dashed: tangent parallelogram, area |det J|·h²",W-12,H-12);
 
   /* ---- solved live ---- */
@@ -418,9 +418,9 @@ function draw(){
     ["det J = x_u y_v − x_v y_u",fmt(J.det,4),"hot"]];
   if(S.m==="polar"&&s>=1)list.push(["polar check: det J = r = u₀",fmt(u0,4),"hot"]);
   if(S.m==="cust"&&s>=1&&S.astX)list.push(["(default custom: 4(u₀² + v₀²))",fmt(4*(u0*u0+v0*v0),4)]);
-  list.push(["true cell area (shoelace)",fmt(Aex,5),"acc"]);
+  list.push(["|boundary algebraic area|",fmt(Aex,5),"acc"]);
   list.push(["|det J|·h²",fmt(Alin,5),"amber"]);
-  list.push(["ratio, → 1 as h → 0",fmt(Aex/Alin,4),"blue"]);
+  list.push(["local nondegenerate ratio",Alin>1e-10?fmt(Aex/Alin,4):"undefined · singular Jacobian","blue"]);
   rows(list);
   document.getElementById("oLive").textContent="det J = "+fmt(J.det,4)+(S.m==="polar"&&s>=1?" = r":"");
   document.getElementById("err").textContent=S.err;

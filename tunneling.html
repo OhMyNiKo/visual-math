@@ -90,13 +90,13 @@ foot a{color:var(--acc);text-decoration:none}
       <div class="eq"><span class="lbl">The defining equation</span>
         <span class="fx">\(\displaystyle i\hbar\,\frac{\partial\psi}{\partial t}=-\frac{\hbar^{2}}{2m}\frac{\partial^{2}\psi}{\partial x^{2}}+V\psi \)
         <span class="mutx">&nbsp;·&nbsp;</span>
-        \(\displaystyle T\approx e^{-2\kappa w},\quad \kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar} \)</span>
+        \(\displaystyle T(E<V_0)=\left[1+\frac{V_0^2\sinh^2(\kappa w)}{4E(V_0-E)}\right]^{-1},\quad \kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar} \)</span>
       </div>
     </div>
     <div class="side">
       <div class="card">
         <h3>Controls</h3>
-        <div class="ctl"><label><span>packet energy E</span><b id="rE">E = 1.00</b></label>
+        <div class="ctl"><label><span>central kinetic energy E₀</span><b id="rE">E = 1.00</b></label>
           <input type="range" id="sE" min="20" max="450" value="100"></div>
         <div class="ctl"><label><span>barrier height V&#8320;</span><b id="rV">V&#8320; = 2.00</b></label>
           <input type="range" id="sV" min="50" max="600" value="200"></div>
@@ -112,16 +112,16 @@ foot a{color:var(--acc);text-decoration:none}
         <h3>Readout</h3>
         <div class="read">
           <div class="r"><span class="k">&kappa; = &radic;(2(V&#8320;&minus;E))</span><span class="v blue" id="oK">?</span></div>
-          <div class="r"><span class="k">T predicted &asymp; e<sup>&minus;2&kappa;w</sup></span><span class="v amber" id="oTp">?</span></div>
-          <div class="r"><span class="k">T measured (right of wall)</span><span class="v acc" id="oTm">?</span></div>
-          <div class="r"><span class="k">R measured (left of wall)</span><span class="v" id="oRm">?</span></div>
+          <div class="r"><span class="k">T(E₀), exact monochromatic</span><span class="v amber" id="oTp">?</span></div>
+          <div class="r"><span class="k">Current probability right of barrier</span><span class="v acc" id="oTm">?</span></div>
+          <div class="r"><span class="k">Current probability left of barrier</span><span class="v" id="oRm">?</span></div>
         </div>
       </div>
-      <div class="mis">
+      <div class="card"><h3>Probability ledger</h3><div class="read" id="ledger"></div><label class="tog"><input type="checkbox" id="absorber" checked> Absorbing boundary layers</label><p class="hint">Left-side probability includes the incoming packet. It becomes reflected probability only after the packet has separated. The absorbed budget tracks removed density, not missing probability.</p></div><div class="mis">
         <p class="mk">The misconception this kills</p>
         <p>The particle does not "jump over" the wall &mdash; it has no extra energy to borrow.
-        The wave <b>leaks through</b>, decaying exponentially inside: transmission right now is
-        <span class="live" id="oLive">?</span>. Double the width and T roughly squares; that
+        The wave <b>extends into</b> the classically forbidden region. The current right-side probability is
+        <span class="live" id="oLive">?</span>. For an opaque barrier the leading exponential depends on width as exp(−2κw); the exact prefactor and the packet energy spread matter. This that
         brutal sensitivity is why alpha decay half-lives span 30 orders of magnitude, why the
         sun can fuse protons at a mere 15 million kelvin, and why your flash drive remembers.</p>
       </div>
@@ -130,9 +130,8 @@ foot a{color:var(--acc);text-decoration:none}
 
   <foot><details class="method-notes"><summary>Model notes &amp; numerical methods <span>+</span></summary><div class="method-body">Physics: time-dependent Schr&ouml;dinger equation (&#8463;=m=1) on 600 grid points,
     dx = 0.1, integrated by Crank&ndash;Nicolson (unitary, unconditionally stable) at dt = 0.005,
-    six steps per frame; absorbing edges via a smooth imaginary potential so nothing wraps around.
-    Packet: &sigma; = 1.8, k&#8320; = &radic;2E. Check: with the absorber off the printed norm
-    stays at 1.000 to the last digit CN guarantees.</div></details><div class="atlas-bottom"><a href="index.html#explore">← Back to the collection</a><span>VISUALIZATION APP / EXPERIMENT 13</span></div></foot>
+    fixed steps accumulated from elapsed time; absorbing edges via a smooth imaginary potential so nothing wraps around.
+    Packet: &sigma; = 1.8, k&#8320; = &radic;2E. The absorber toggle allows a numerical norm-conservation check; finite precision introduces small errors. Probability in the barrier plus both sides plus absorbed budget is displayed. E₀ is the central kinetic energy: the mean energy of the Gaussian includes an additional 1/(8σ²). The exact monochromatic transmission is not the packet-averaged final transmission. Before boundary reflections return, right-side probability approaches the transmitted packet probability. Playback uses elapsed wall-clock time at 4 natural time units per second, independent of display refresh rate.</div></details><div class="atlas-bottom"><a href="index.html#explore">← Back to the collection</a><span>VISUALIZATION APP / EXPERIMENT 13</span></div></foot>
 </div>
 
 <script>
@@ -156,7 +155,7 @@ const fmtE=v=>{
 /* ---------- grid & state ---------- */
 const N=600,DX=0.1,XMAX=N*DX,DT=0.005,SUB=6;
 const XB=30;                                   // barrier left edge
-const S={E:1.0,V0:2.0,w:2.0,run:true,log:false};
+const S={E:1.0,V0:2.0,w:2.0,run:true,log:false,absorber:true,time:0};
 const psiR=new Float64Array(N),psiI=new Float64Array(N);
 const V=new Float64Array(N),GAM=new Float64Array(N);
 /* CN precomputed complex arrays */
@@ -172,7 +171,7 @@ function buildPotential(){
     V[i]=(x>=XB&&x<=XB+S.w)?S.V0:0;
     const dl=x, dr=XMAX-x, zone=5;
     const d=Math.min(dl,dr);
-    GAM[i]=d<zone?1.0*Math.pow((zone-d)/zone,2):0;
+    GAM[i]=S.absorber&&d<zone?1.0*Math.pow((zone-d)/zone,2):0;
   }
 }
 function buildCN(){
@@ -193,7 +192,7 @@ function buildCN(){
     eR[i]=aR[i]-qR; eI[i]=aI[i]-qI;
   }
 }
-function launch(){
+function launch(){ S.time=0;
   const k0=Math.sqrt(2*S.E),x0=14,sg=1.8;
   let nrm=0;
   for(let i=0;i<N;i++){
@@ -235,6 +234,7 @@ function step(){
   }
 }
 
+function exactTransmission(E,V,w){const d=E-V;if(Math.abs(d)<1e-8)return 1/(1+V*V*w*w/(2*E));const q=Math.sqrt(2*Math.abs(d)),a=d<0?Math.sinh(q*w):Math.sin(q*w);return 1/(1+V*V*a*a/(4*E*Math.abs(d)))}
 function draw(){
   const{g,W,H}=fit();
   g.fillStyle=C.bg2;g.fillRect(0,0,W,H);
@@ -321,19 +321,19 @@ function draw(){
   /* readouts */
   const under=S.V0>S.E;
   const kap=under?Math.sqrt(2*(S.V0-S.E)):NaN;
-  const Tp=under?Math.exp(-2*kap*S.w):NaN;
+  const Tp=exactTransmission(S.E,S.V0,S.w);
   document.getElementById("oK").textContent=under?kap.toFixed(3):"— (over the barrier)";
-  document.getElementById("oTp").textContent=under?fmtE(Tp):"large";
+  document.getElementById("oTp").textContent=fmtE(Tp);
   document.getElementById("oTm").textContent=fmtE(pT);
   document.getElementById("oRm").textContent=fmtE(pR);
-  document.getElementById("oLive").textContent="T = "+fmtE(pT);
+  document.getElementById("oLive").textContent=fmtE(pT);
+  document.getElementById('ledger').innerHTML=[['Time',S.time.toFixed(2)],['Present norm',nrm.toFixed(6)],['Inside barrier',Math.max(0,nrm-pR-pT).toFixed(6)],['Absorbed budget',Math.max(0,1-nrm).toFixed(6)],['Mean initial kinetic energy',(S.E+1/(8*1.8**2)).toFixed(4)]].map(([k,v])=>`<div class="r"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
 }
 
-function loop(){
-  if(S.run)for(let s=0;s<SUB;s++)step();
-  draw();
-  requestAnimationFrame(loop);
-}
+let tickLast=0,accumulator=0;
+function loop(now){const dt=tickLast?Math.min(.05,(now-tickLast)/1000):0;tickLast=now;if(S.run&&!document.hidden){accumulator+=dt*4;while(accumulator>=DT){step();S.time+=DT;accumulator-=DT}}else accumulator=0;draw();requestAnimationFrame(loop)}
+document.addEventListener('visibilitychange',()=>{tickLast=0;accumulator=0});
+document.getElementById('absorber').onchange=e=>{S.absorber=e.target.checked;buildPotential();buildCN();launch();accumulator=0};
 
 function rebuild(){buildPotential();buildCN();}
 document.getElementById("sE").addEventListener("input",e=>{
@@ -341,16 +341,16 @@ document.getElementById("sE").addEventListener("input",e=>{
   launch();});
 document.getElementById("sV").addEventListener("input",e=>{
   S.V0=e.target.value/100;document.getElementById("rV").textContent="V₀ = "+S.V0.toFixed(2);
-  rebuild();});
+  rebuild();launch();accumulator=0;});
 document.getElementById("sW").addEventListener("input",e=>{
   S.w=e.target.value/10;document.getElementById("rW").textContent="w = "+S.w.toFixed(1);
-  rebuild();});
+  rebuild();launch();accumulator=0;});
 document.getElementById("tLog").addEventListener("input",e=>{S.log=e.target.checked;});
 document.getElementById("bRe").addEventListener("click",()=>{launch();});
 document.getElementById("bGo").addEventListener("click",function(){
   S.run=!S.run;this.textContent=S.run?"Pause":"Run";});
 window.addEventListener("resize",draw);
-rebuild();launch();loop();
+rebuild();launch();requestAnimationFrame(loop);
 </script>
 </body>
 </html>
