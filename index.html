@@ -42,14 +42,14 @@ html[data-theme=light]{--bg:#f2f1e8;--panel:#faf9f2;--ink:#1e2b25;--muted:#65746
 <body>
 <a class="skip" href="#explore">Skip to modules</a>
 <div class="wrap">
-<header class="topbar"><a class="brand" href="#" aria-label="Visualization App home"><i class="brand-mark" aria-hidden="true"></i><span class="brand-name">Visualization<span> App</span></span></a><nav class="nav" aria-label="Main navigation"><a href="#explore">The collection ↗</a><span class="nav-status"><i class="dot"></i>38 INTERACTIVE WORLDS</span><button class="theme" id="theme" aria-label="Switch to light theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button></nav></header>
+<header class="topbar"><a class="brand" href="#" aria-label="Visualization App home"><i class="brand-mark" aria-hidden="true"></i><span class="brand-name">Visualization<span> App</span></span></a><nav class="nav" aria-label="Main navigation"><a href="#explore">The collection ↗</a><span class="nav-status"><i class="dot"></i>41 INTERACTIVE WORLDS</span><button class="theme" id="theme" aria-label="Switch to light theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button></nav></header>
 <main>
 <section class="hero" aria-labelledby="hero-title"><div class="hero-copy intro"><div class="eyebrow">An independent laboratory for curiosity</div><h1 id="hero-title">Make the<br>invisible<br><em>intuitive.</em></h1><p>Mathematics & physics, made tangible.<br>Change a variable. Follow the motion.<br>Find the moment it finally clicks.</p><div class="hero-foot"><span><b>41</b> live modules</span><span><b>02</b> connected disciplines</span></div></div><div class="scene intro delayed" id="scene"><div class="scene-caption"><b>FIG. 01</b> &nbsp; / &nbsp; <span id="scene-caption-label">GEOMETRY IN MOTION</span></div><canvas id="geometry" role="img" aria-label="A rotating wireframe torus that responds to your cursor"></canvas><span class="scene-side" aria-hidden="true">MOVE YOUR CURSOR · CHANGE YOUR PERSPECTIVE</span><div class="scene-baseline"><span class="equation" id="scene-equation">(R + r cos v) eⁱᵘ</span><div class="scene-buttons" aria-label="Geometry preview"><button data-scene="torus" aria-pressed="true">01 / Torus</button><button data-scene="trefoil" aria-pressed="false">02 / Trefoil</button><button data-scene="mobius" aria-pressed="false">03 / Möbius</button><button data-scene="cyclide" aria-pressed="false">04 / Cyclide</button><button data-scene="sphere" aria-pressed="false">05 / Sphere</button></div></div></div></section>
 <div class="ticker" aria-hidden="true"><span class="lead">LESS MEMORISING. MORE SEEING.</span><span class="line"></span><span>DRAG · EXPERIMENT · UNDERSTAND</span><span class="line"></span><span class="end">Built for the curious.</span></div>
 <section class="catalog" id="explore" aria-labelledby="collection-title"><div class="catalog-top"><div class="catalog-title"><h2>A field guide to ideas.</h2><sup>001—041</sup></div><p>Pick a question. Take the controls.</p></div>
 <div class="searchbox" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input type="search" id="search" aria-label="Search modules by concept in English or Chinese" placeholder="What are you curious about? Try friction, 特征值…" autocomplete="off" aria-controls="grid" aria-describedby="result-count"><button id="clear" class="clear" hidden aria-label="Clear search">Clear ×</button><kbd aria-hidden="true">/ to search</kbd></div>
 <div class="suggestions"><span>FOLLOW A THREAD</span><button data-query="quantum">quantum ↗</button><button data-query="导数">导数 ↗</button><button data-query="friction">friction ↗</button><button data-query="特征值">特征值 ↗</button></div>
-<div class="toolbar"><div class="domains" role="group" aria-label="Discipline"><button class="domain" data-domain="all" aria-pressed="true">All ideas <small>38</small></button><button class="domain" data-domain="math" aria-pressed="false">Mathematics <small>22</small></button><button class="domain" data-domain="physics" aria-pressed="false">Physics <small>16</small></button></div><span id="result-count" class="result-count" role="status" aria-live="polite">38 modules</span></div>
+<div class="toolbar"><div class="domains" role="group" aria-label="Discipline"><button class="domain" data-domain="all" aria-pressed="true">All ideas <small>41</small></button><button class="domain" data-domain="math" aria-pressed="false">Mathematics <small>22</small></button><button class="domain" data-domain="physics" aria-pressed="false">Physics <small>19</small></button></div><span id="result-count" class="result-count" role="status" aria-live="polite">41 modules</span></div>
 <div class="topics" id="topics" role="group" aria-label="Topics"></div><div class="grid" id="grid"></div>
 </section>
 <div class="closing"><p>“I learned very early the difference between knowing the name of something and knowing something.”</p><span>— Richard P. Feynman<br>REAL EQUATIONS. REAL-TIME FEEDBACK.</span></div>
@@ -94,9 +94,15 @@ function artwork(m){
   p([a,b],.5,1.2,main,'4 4');l(a[0],a[1],b[0],a[1],.4,main,'3 3');l(b[0],a[1],b[0],b[1],.4,main,'3 3');dot(...a);dot(...b,2.5,secondary);
   text(198,121,'Δx',9);text(245,79,'Δy',9);note('secant → tangent');
  }else if(id===2){
-  l(68,46,68,139,.95);l(252,46,252,139,.95);l(68,139,252,139,.45);
-  [1,2,3].forEach(n=>{const y=140-n*n*9;l(68,y,252,y,.2);curve(t=>[68+184*t,y-9*Math.sin(n*Math.PI*t)],0,1,100,.9,1.5,n===2?secondary:main);text(263,y+3,'E'+n,9,main,'start');});
-  note('ψ(0) = ψ(L) = 0');
+  // A projected box with an internal nodal plane and standing-wave sections.
+  const Q=(x,y,z)=>[77+136*x+39*z,132-73*y-25*z];
+  const edge=(a,b,o=.45,c=main)=>p([Q(...a),Q(...b)],o,1.2,c);
+  for(const z of [0,1]){edge([0,0,z],[1,0,z]);edge([0,1,z],[1,1,z]);for(const x of [0,1])edge([x,0,z],[x,1,z]);}
+  for(const x of [0,1])for(const y of [0,1])edge([x,y,0],[x,y,1],.3);
+  const node=[Q(.5,0,0),Q(.5,1,0),Q(.5,1,1),Q(.5,0,1)];filled(node,secondary,.12);p([...node,node[0]],.65,1,secondary,'3 3');
+  for(const z of [.18,.5,.82])curve(t=>Q(t,.5+.3*Math.sin(2*Math.PI*t),z),0,1,90,.86,1.6,z===.5?main:secondary);
+  text(61,126,'x',9);text(77,50,'y',9);text(264,101,'z',9);text(235,49,'n = (2,1,1)',9,secondary);
+  note('1D / 2D / 3D · boundaries select modes');
  }else if(id===3){
   for(const sign of [-1,1])for(const bend of [24,46,66]){
    const pts=Array.from({length:81},(_,i)=>{const t=i/80;return[80+160*t,96+sign*bend*Math.sin(Math.PI*t)];});p(pts,.48,1.1);arrow(pts[39],pts[42],main,.75);
@@ -112,13 +118,15 @@ function artwork(m){
   [0,1,2].forEach(i=>{const x=178+i*34;const k=[23,50,73][i];rect(x,57,18,81-k,.22,secondary);rect(x,138-k,18,k,.42);});
   l(170,57,273,57,.5,secondary,'3 3');text(214,47,'E = K + U',10);text(180,151,'U',9,secondary);text(260,151,'K',9);note('energy changes form, not total');
  }else if(id===6){
-  ellipse(160,96,86,25,.18);l(160,46,160,144,.2,secondary,'3 3');
-  for(const sign of [-1,1]){
-   const shape=Array.from({length:121},(_,i)=>{const t=i*Math.PI/60,r=58*Math.sin(t/2);return[160+sign*r*Math.sin(t/2),96+25*Math.sin(t)];});
-   filled(shape,sign<0?secondary:main,.12);p(shape,.8,1.5,sign<0?secondary:main);
-   for(const f of [.38,.65])p(shape.map(([x,y])=>[x,96+(y-96)*f]),.25,1,sign<0?secondary:main);
-  }
-  text(111,99,'+',13,secondary);text(209,99,'−',13);text(160,45,'nodal plane',9,secondary);note('opposite phase · zero at the node');
+  // One spatial axis; transverse axes are the complex amplitude components.
+  const H=(u,a,b)=>[48+218*u+13*b,97-24*a-10*b];
+  arrow(H(0,0,0),H(1.07,0,0),main,.28);arrow(H(0,0,0),H(0,1.65,0),secondary,.4);arrow(H(0,0,0),H(0,0,1.8),secondary,.4);
+  curve(t=>H(t,Math.cos(6*Math.PI*t),Math.sin(6*Math.PI*t)),0,1,220,.96,1.8);
+  for(const u of [.125,.375,.625,.875]){const a=6*Math.PI*u;p([H(u,0,0),H(u,Math.cos(a),Math.sin(a))],.3,1,secondary);}
+  const a=.37;p([H(a,0,0),H(a,Math.cos(6*Math.PI*a),Math.sin(6*Math.PI*a))],.95,1.6,secondary);
+  text(273,112,'x',9);text(47,49,'Re ψ',9,secondary);text(81,76,'Im ψ',9,secondary);text(154,53,'|ψ|',11);
+  curve(u=>[48+218*u,144-12*Math.exp(-(((u-.5)/.19)**2))],0,1,90,.65,1.3,secondary);
+  note('complex amplitude · density = |ψ|²');
  }else if(id===7){
   axes(48,134);const f=x=>{const u=(x-153)/58;return 98-30*Math.sin(u);};
   rect(120,48,66,89,.045);l(153,48,153,138,.22,main,'3 3');
@@ -244,6 +252,46 @@ function artwork(m){
   const A=[223,78],B=[183,143],C=[277,143];p([A,B,C,A],.7,1.3);
   const AB=[203,110.5],AC=[250,110.5],BC=[230,143];filled([AB,AC,BC],main,.16);p([AB,AC,BC,AB],.9,1.4);
   text(73,72,'a',9,blue);text(150,72,'b',9,violet);text(235,69,'c',9,amber);note('two cuts → three lengths → a triangle');
+ }
+ else if(id===39){
+  // The sign of a real 2p_z orbital is encoded in two colors; not an orbit.
+  const O=[160,98];
+  for(const sign of [-1,1]){
+   const color=sign<0?secondary:main;
+   const shape=Array.from({length:121},(_,i)=>{const t=i*Math.PI/60,r=47*(1-Math.cos(t))/2;return[O[0]+24*Math.sin(t),O[1]+sign*r];});
+   filled(shape,color,.13);p([...shape,shape[0]],.95,1.65,color);
+   for(const scale of [.55,.77])p(shape.map(([x,y])=>[160+(x-160)*scale,98+(y-98)*scale]),.3,1,color);
+   text(160,98+sign*28,sign<0?'−':'+',13,color);
+  }
+  ellipse(160,98,62,8,.35,secondary);l(160,40,160,150,.16,main,'3 4');dot(160,98,2.4);
+  text(231,68,'2p_z',12);text(232,84,'nodal plane',8,secondary);l(218,87,195,97,.45,secondary);
+  [0,1,2].forEach(i=>text(62,65+i*23,['s · sphere','p · lobes','d / f · nodes'][i],8,main,'start',.55));
+  note('hydrogen · shape, phase & radial nodes');
+ }else if(id===40){
+  // Coherent Gaussian density in a parabolic potential; separate visual scales.
+  axes(47,140,279,44);curve(x=>[x,140-.0059*(x-160)**2],48,272,110,.75,1.5,secondary);
+  for(const offset of [-43,0])curve(x=>[x,140-43*Math.exp(-(((x-(184+offset))/23)**2))],70,263,100,.18,1.2,main);
+  const f=x=>[x,140-49*Math.exp(-(((x-202)/23)**2))];filled([[142,140],...Array.from({length:81},(_,i)=>f(142+i*1.5)),[262,140]],main,.12);curve(f,142,262,100,1,1.8);
+  arrow([145,79],[192,79],main,.7);text(169,69,'q(t)',10);l(202,91,202,141,.3,main,'3 3');
+  text(160,48,'V = ½mω²x²',11,secondary);text(96,120,'σ',10);p([[83,127],[107,127]],.6,1.2);text(252,153,'x',9);
+  note('coherent motion · fixed Gaussian width');
+ }else if(id===41){
+  // Exact box-state interference at equal weights and relative phase zero.
+  const a=47,b=273,mid=139;
+  l(a,mid,b,mid,.25);l(a,91,a,mid,.5);l(b,91,b,mid,.5);
+  curve(t=>[a+(b-a)*t,65-12*Math.sin(Math.PI*t)],0,1,90,.72,1.4,secondary);
+  curve(t=>[a+(b-a)*t,65-12*Math.sin(2*Math.PI*t)],0,1,100,.72,1.4);
+  text(160,41,'ψ = (φ₁ + eⁱδ φ₂) / √2',11);text(286,62,'ψ',10);
+  const density=t=>Math.pow((Math.sin(Math.PI*t)+Math.sin(2*Math.PI*t))/Math.SQRT2,2);
+  const points=Array.from({length:151},(_,i)=>{const t=i/150;return[a+(b-a)*t,mid-24*density(t)];});
+  filled([[a,mid],...points,[b,mid]],main,.13);p(points,1,1.8);
+  curve(t=>[a+(b-a)*t,mid-12*(Math.sin(Math.PI*t)**2+Math.sin(2*Math.PI*t)**2)],0,1,120,.45,1.1,secondary);
+  text(239,96,'|ψ|²',11);text(234,111,'interference',8,secondary);
+  note('relative phase → interference → beating');
+ }else{
+  // A visible generic illustration prevents future catalog additions going blank.
+  axes();curve(t=>[52+220*t,112-27*Math.sin(2*Math.PI*t)],0,1,90,.85,1.6);
+  dot(162,112,4,secondary);note('explore · change a parameter · discover');
  }
  return `<svg viewBox="0 0 320 180" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">${parts.join('')}</svg>`;
 }
