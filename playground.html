@@ -87,7 +87,7 @@ foot a{color:var(--acc);text-decoration:none}
 <body data-atlas-page="playground.html"><a class="atlas-skip" href="#atlas-workspace">Skip to experiment</a>
 <div class="shell">
   <div class="top">
-    <span class="wm"><b>VISUALIZATION APP</b> · THE PLAYGROUND · MODULES 1&ndash;2 OF 29</span>
+    <span class="wm"><b>VISUALIZATION APP</b> · THE PLAYGROUND · DERIVATIVE</span>
     <nav>
       <a href="index.html">All modules</a>
     </nav>
@@ -95,11 +95,8 @@ foot a{color:var(--acc);text-decoration:none}
 
   <header class="h"><div class="atlas-eyebrow"><span class="atlas-dot"></span>MATHEMATICS <span>/</span> DIFFERENTIATION <span>/</span> EXPERIMENT 01</div>
     <h1>Drag it. Change it. Break it until it clicks.</h1>
-    <p class="sub">Two experiments in one workspace: compare a secant with a tangent, or fit standing waves into a quantum box. Choose a tab, then change a parameter.</p>
-    <div class="tabs">
-      <button id="tabD" class="on">Derivative Playground</button>
-      <button id="tabQ">Quantum Box</button>
-    </div>
+    <p class="sub">Move a point on the curve, shrink the secant step and zoom in to discover the tangent. Follow how the finite change approaches the local linear prediction.</p>
+    <p class="hint" style="margin-top:12px">Looking for the infinite well? <a href="quantum-box.html">Open Quantum Box ↗</a></p>
   </header>
 
   <!-- ================= MODULE 1 · DERIVATIVE ================= -->
@@ -145,49 +142,7 @@ foot a{color:var(--acc);text-decoration:none}
     </div>
   </div>
 
-  <!-- ================= MODULE 2 · QUANTUM BOX ================= -->
-  <div class="mod" id="modQ"><iframe id="quantum-unified" title="Quantum Box — one, two and three dimensions" data-src="quantum-box.html?embed=1" style="width:100%;height:1600px;border:0;border-radius:12px" loading="lazy"></iframe><div hidden><div class="mod" id="legacy-box"><div class="tabs" style="margin:14px 0"><button id="box1d" class="on">01 / One-dimensional well</button><button id="box3d">02 / Three-dimensional well</button></div><div id="box3dwrap" hidden><iframe id="box3dframe" title="Three-dimensional infinite well" data-src="quantum-box3d.html?embed=1" style="width:100%;height:1320px;border:0;border-radius:10px"></iframe></div><div id="box1dwrap">
-    <div class="grid">
-      <div class="cwrap"><canvas id="cvQ" width="760" height="520"></canvas>
-        <div class="eq"><span class="lbl">The solutions</span>
-          <span class="fx">\(\displaystyle \psi_n(x)=\sqrt{\tfrac{2}{L}}\,\sin\!\left(\frac{n\pi x}{L}\right) \)
-          <span class="mutx">&nbsp;·&nbsp;</span>
-          \(\displaystyle E_n=\frac{n^{2}\pi^{2}\hbar^{2}}{2mL^{2}} \)
-          <span class="mutx">&nbsp;(\(\displaystyle \hbar=m=1 \))</span></span>
-      </div>
-      </div>
-      <div class="side">
-        <div class="card">
-          <h3>Controls</h3>
-          <div class="ctl"><label><span>quantum number n</span><b id="rN">n = 1</b></label>
-            <input type="range" id="sN" min="1" max="6" value="1" step="1"></div>
-          <div class="ctl"><label><span>well width L</span><b id="rL">L = 8.0</b></label>
-            <input type="range" id="sL" min="40" max="100" value="80"></div>
-          <div class="ctl"><label class="tog"><input type="checkbox" id="tP2"> show |&psi;|&sup2;</label></div>
-          <div class="ctl"><label class="tog"><input type="checkbox" id="tAn" checked> play / pause phase evolution</label></div>
-        </div>
-        <div class="card">
-          <h3>Energy ladder (E&#8345; &prop; n&sup2;/L&sup2;)</h3>
-          <div class="lvl" id="ladder"></div>
-        </div>
-        <div class="mis">
-          <p class="mk">Change one parameter</p>
-          <p>Energy jumps as n&sup2;: the gap from n=1 to 2 is 3 units of E&#8321;, from 2 to 3 it is
-          5, from 3 to 4 it is 7. And shrink L: <b>every</b> level climbs as 1/L&sup2;, because
-          squeezing a wave into less room forces a shorter wavelength, and shorter wavelength is
-          higher energy. Confinement costs energy; that is why electrons do not fall into the
-          nucleus. Interior nodes: always n&minus;1 (count them: <span class="live" id="oNodes">0</span>).</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  </div>
-  </div></div><foot><details class="method-notes"><summary>Model notes &amp; numerical methods <span>+</span></summary><div class="method-body">Two linked quantum-box scenes: one-dimensional energy levels and a normalized three-dimensional volume. In 1D, the real part evolves with cos(Eₙt/ℏ); the density of a single eigenstate is time-independent. Natural time units are used.
-    <a href="index.html">All modules</a> live on the launcher.
-    Physics: f(x)=x&sup3;/3&minus;x+1 with exact f&prime;(x)=x&sup2;&minus;1; infinite square well
-    &psi;&#8345;(x)=&radic;(2/L)&middot;sin(n&pi;x/L), E&#8345;=n&sup2;&pi;&sup2;&#8463;&sup2;/2mL&sup2;
-    (natural units &#8463;=m=1). No libraries, no network: one file of vanilla JavaScript.</div></details><div class="atlas-bottom"><a href="index.html#explore">← Back to the collection</a><span>VISUALIZATION APP / EXPERIMENT 01</span></div></foot>
+<foot><details class="method-notes"><summary>Model notes &amp; numerical methods <span>+</span></summary><div class="method-body">The curve is f(x) = x³/3 − x + 1, with exact derivative f′(x) = x² − 1. The secant slope is Δy/h; the tangent predicts dy = f′(x₀)h. The gap is the exact remainder Δy − dy, so the experiment requires no numerical differentiation.</div></details><div class="atlas-bottom"><a href="index.html#explore">← Back to the collection</a><span>VISUALIZATION APP / EXPERIMENT 01</span></div></foot>
 </div>
 
 <script>
@@ -303,91 +258,11 @@ document.getElementById("sH").addEventListener("input", e=>{
 });
 document.getElementById("tDy").addEventListener("input", e=>{D.showDy=e.target.checked; drawD();});
 
-/* ================= MODULE 2: QUANTUM BOX ================= */
-const Q = { n:1, L:8, p2:false, anim:true, t:0, cv:document.getElementById("cvQ") };
-const En = (n,L)=> n*n*Math.PI*Math.PI/(2*L*L);
-const EMAXAXIS = En(6,4)*1.06;                       // fixed axis: ladder visibly climbs as L shrinks
-function drawQ(){
-  const {g,W,H} = fit(Q.cv);
-  const padL=56, padR=16, padT=16, padB=34;
-  const xw = x => padL + x/10*(W-padL-padR);         // world x: 0..10
-  const ye = E => H-padB - E/EMAXAXIS*(H-padT-padB); // energy axis
-  g.fillStyle=C.bg2; g.fillRect(0,0,W,H);
-  // energy axis
-  g.strokeStyle=C.axis; g.lineWidth=1.5;
-  g.beginPath(); g.moveTo(padL,padT); g.lineTo(padL,H-padB); g.lineTo(W-padR,H-padB); g.stroke();
-  g.font="11px ui-monospace,Menlo,monospace"; g.fillStyle=C.mut;
-  g.save(); g.translate(16,(H-padB+padT)/2); g.rotate(-Math.PI/2); g.textAlign="center";
-  g.fillText("energy E (natural units)",0,0); g.restore();
-  g.textAlign="center"; g.fillText("x",(padL+W-padR)/2,H-10);
-  // well walls (infinite) at 0 and L
-  g.fillStyle=C.mutA+".10)";
-  g.fillRect(xw(Q.L),padT,(W-padR)-xw(Q.L),H-padT-padB);
-  g.strokeStyle=C.mut; g.lineWidth=3;
-  g.beginPath(); g.moveTo(xw(0),padT); g.lineTo(xw(0),H-padB); g.stroke();
-  g.beginPath(); g.moveTo(xw(Q.L),padT); g.lineTo(xw(Q.L),H-padB); g.stroke();
-  g.fillStyle=C.mut; g.textAlign="left"; g.fillText("V=∞", xw(Q.L)+8, padT+14);
-  // all six levels
-  const lad = document.getElementById("ladder"); let ladHTML="";
-  for(let k=1;k<=6;k++){
-    const E=En(k,Q.L), y=ye(E), cur = k===Q.n;
-    g.strokeStyle = cur ? C.acc : C.hair; g.lineWidth = cur?2:1.2;
-    g.setLineDash(cur?[]:[4,4]);
-    g.beginPath(); g.moveTo(xw(0),y); g.lineTo(xw(Q.L),y); g.stroke(); g.setLineDash([]);
-    g.fillStyle = cur ? C.acc : C.dim; g.textAlign="right";
-    g.fillText("n="+k, padL-6, y+4);
-    ladHTML += `<div class="l${cur?" cur":""}"><span class="k">n=${k}</span>`+
-               `<span>E=${En(k,Q.L).toFixed(2)}</span><span class="k">=${k*k}·E₁</span></div>`;
-  }
-  lad.innerHTML = ladHTML;
-  // wavefunction on its energy level
-  const E=En(Q.n,Q.L), base=ye(E), amp=Math.sqrt(2/Q.L);
-  const phase = Math.cos(E*Q.t);
-  const scale = 62/Math.sqrt(2/4);                    // display gain, fixed so amp grows as L shrinks
-  g.lineWidth=2.6;
-  g.beginPath();
-  for(let px=0; px<=200; px++){
-    const x=Q.L*px/200, s=Math.sin(Q.n*Math.PI*x/Q.L);
-    let val;
-    if(Q.p2){ val = (amp*s)*(amp*s)*(Q.anim?1:1); g.strokeStyle=C.amber; }   // |ψ|² is time-independent
-    else    { val = amp*s*phase; g.strokeStyle=C.blue; }
-    const y = base - val*scale*(Q.p2?1.6:1);
-    px===0 ? g.moveTo(xw(x),y) : g.lineTo(xw(x),y);
-  }
-  g.stroke();
-  // baseline + labels
-  g.fillStyle = Q.p2 ? C.amber : C.blue; g.textAlign="left";
-  g.fillText(Q.p2 ? "|ψ|² (probability density)" : "Re ψₙ(x,t)", xw(0)+6, base-8-(Q.p2?0:0));
-  document.getElementById("oNodes").textContent = (Q.n-1);
-}
-let qLast=0;function loopQ(ts){const dt=qLast?Math.min(.05,(ts-qLast)/1000):0;qLast=ts;if(Q.anim&&!document.hidden&&modQ.classList.contains('on')&&!document.getElementById('box1dwrap').hidden){Q.t+=dt;if(!Q.p2)drawQ()}requestAnimationFrame(loopQ)}document.addEventListener('visibilitychange',()=>qLast=0);
-document.getElementById("sN").addEventListener("input", e=>{
-  Q.n = +e.target.value;Q.t=0; document.getElementById("rN").textContent = "n = "+Q.n; drawQ(); });
-document.getElementById("sL").addEventListener("input", e=>{
-  Q.L = e.target.value/10;Q.t=0; document.getElementById("rL").textContent = "L = "+Q.L.toFixed(1); drawQ(); });
-document.getElementById("tP2").addEventListener("input", e=>{Q.p2=e.target.checked; drawQ();});
-document.getElementById("tAn").addEventListener("input", e=>{Q.anim=e.target.checked; drawQ();});
-
-/* ================= tabs ================= */
-const tabD=document.getElementById("tabD"), tabQ=document.getElementById("tabQ");
-const modD=document.getElementById("modD"), modQ=document.getElementById("modQ");
-function show(which){
-  const d = which==="D";
-  tabD.classList.toggle("on",d); tabQ.classList.toggle("on",!d);
-  modD.classList.toggle("on",d); modQ.classList.toggle("on",!d);
-  d ? drawD() : drawQ(); const qf=document.getElementById('quantum-unified');if(!d&&!qf.getAttribute('src'))qf.src=qf.dataset.src;if(qf.contentWindow)qf.contentWindow.postMessage({type:'quantum-visibility',visible:!d},'*');const f=document.getElementById('box3dframe');if(f&&f.contentWindow)f.contentWindow.postMessage({type:'quantum-visibility',visible:!d&&!document.getElementById('box3dwrap').hidden},'*');
-}
-tabD.addEventListener("click",()=>show("D"));
-tabQ.addEventListener("click",()=>show("Q"));
-window.addEventListener("resize",()=>{ drawD(); drawQ(); });
-
-/* init */
-document.getElementById("rH").textContent = "h = 1.00";
-drawD(); drawQ(); requestAnimationFrame(loopQ);
-function boxScene(three){document.getElementById('box1dwrap').hidden=three;document.getElementById('box3dwrap').hidden=!three;document.getElementById('box1d').classList.toggle('on',!three);document.getElementById('box3d').classList.toggle('on',three);const f=document.getElementById('box3dframe');if(three&&!f.src)f.src=f.dataset.src; if(f.contentWindow)f.contentWindow.postMessage({type:'quantum-visibility',visible:three},'*');if(!three)drawQ();}
-document.getElementById('box1d').onclick=()=>boxScene(false);document.getElementById('box3d').onclick=()=>boxScene(true);
-if(location.hash==="#quantum") show("Q");
+window.addEventListener("resize",drawD);
+document.getElementById("rH").textContent="h = 1.00";
+drawD();
+// Keep old bookmarked quantum links useful without retaining the broken tab.
+if(location.hash==="#quantum")location.replace("quantum-box.html");
 </script>
 </body>
 </html>
-<script>addEventListener('message',e=>{const f=document.getElementById('quantum-unified');if(e.source===f.contentWindow&&e.data?.type==='quantum-height')f.style.height=e.data.height+'px'});</script>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diffusion Lab · Visualization App</title>
+<meta name="color-scheme" content="dark light"><link rel="icon" type="image/svg+xml" href="favicon.svg"><script defer src="atlas.js"></script>
+<style>
+:root{--bg:#101313;--panel:#171b1b;--panel2:#121716;--ink:#f1f1e9;--mut:#9ca6a1;--hair:#303935;--acc:#c7f5ba;--amber:#efbf74;--hot:#f58d85;--blue:#91bff5;--violet:#c4b7f3;--sans:"Helvetica Neue",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif;--mono:ui-monospace,"SF Mono",Menlo,monospace;color-scheme:dark}
+:root[data-theme=light]{--bg:#f2f1e8;--panel:#faf9f2;--panel2:#ecefe3;--ink:#1e2b25;--mut:#65746a;--hair:#d1d8c9;--acc:#326245;--amber:#926018;--hot:#ba453f;--blue:#315f9e;--violet:#795baf;color-scheme:light}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 var(--sans);-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer;color:inherit}a{color:var(--acc);text-decoration:none}.shell{max-width:1260px;margin:auto;padding:0 32px 52px}.top{min-height:76px;padding:18px 0;border-bottom:1px solid var(--hair);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font:10px var(--mono);letter-spacing:.08em}.brand{display:flex;align-items:center;gap:10px;color:var(--ink);letter-spacing:0;font:500 18px var(--sans)}.mark{width:24px;height:27px;display:inline-block;position:relative}.mark:before,.mark:after{content:"";position:absolute;inset:2px 5px;border:1px solid var(--acc);border-radius:50%;transform:rotate(42deg)}.mark:after{transform:rotate(-42deg)}nav{display:flex;gap:16px;align-items:center;flex-wrap:wrap}nav a{color:var(--mut);font-size:11px}nav a:hover{color:var(--acc)}.theme{border:1px solid var(--hair);background:transparent;border-radius:24px;padding:8px 12px;font:10px var(--mono)}header{padding:38px 0 25px}.eyebrow{display:flex;gap:9px;align-items:center;color:var(--acc);font:9px var(--mono);letter-spacing:1.4px;text-transform:uppercase;margin-bottom:16px}.dot{width:5px;height:5px;border-radius:50%;background:var(--acc);box-shadow:0 0 14px var(--acc)}h1{font:400 clamp(36px,4vw,58px)/1.08 var(--serif);letter-spacing:-1.7px;margin:0 0 14px}h1 span{color:var(--mut)}.sub{max-width:760px;color:var(--mut);margin:0;font-size:13px;line-height:1.8}.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}.panel,.card{background:var(--panel);border:1px solid var(--hair);border-radius:13px}.panel{padding:15px;overflow:hidden}.stagehead{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--hair);padding:0 2px 13px;margin-bottom:12px;font:9px var(--mono);letter-spacing:1.3px;color:var(--mut)}.stagehead b{font-weight:400;color:var(--acc)}canvas{display:block;width:100%;height:auto;background:var(--panel2);border-radius:8px}.eq{border-top:1px solid var(--hair);margin-top:13px;padding:14px 4px 2px;display:flex;gap:13px;align-items:center;flex-wrap:wrap;font:13px var(--mono)}.eq .label{font-size:8px;letter-spacing:1.2px;color:var(--amber)}.eq .formula{color:var(--ink)}.energy-chart{margin-top:16px;padding-top:15px;border-top:1px solid var(--hair)}.chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 4px 8px;font:9px var(--mono);letter-spacing:1.2px;color:var(--mut);text-transform:uppercase}.chart-head b{font-weight:400;color:var(--acc)}.chart-note{margin:0 4px 9px;color:var(--mut);font-size:10px;line-height:1.55}.energy-chart canvas{width:100%;height:auto;min-height:210px;background:var(--panel2);border-radius:8px}.chart-legend{display:flex;flex-wrap:wrap;gap:7px 14px;margin:9px 4px 0;color:var(--mut);font:9px var(--mono)}.legend-item{display:inline-flex;align-items:center;gap:6px}.legend-dot{width:7px;height:7px;border-radius:50%;display:inline-block}.legend-current{margin-left:auto;color:var(--amber)}.side{display:flex;flex-direction:column;gap:16px}.card{padding:19px}.card h2{margin:0 0 16px;font:9px var(--mono);letter-spacing:1.5px;color:var(--acc);text-transform:uppercase}.control{margin:0 0 15px}.control:last-child{margin-bottom:0}.control label{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font:11px var(--sans);margin-bottom:6px}.control label b{color:var(--ink);font:11px var(--mono);white-space:nowrap}input[type=range]{width:100%;height:20px;accent-color:var(--acc)}.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px;border:1px solid var(--hair);background:var(--panel2);border-radius:9px;margin-bottom:16px}.seg button{border:0;border-radius:6px;background:transparent;color:var(--mut);padding:9px 5px;font-size:11px}.seg button.on{background:var(--acc);color:var(--bg)}.species{display:grid;gap:9px;margin-top:7px}.gasrow{display:grid;grid-template-columns:20px 1fr 42px;gap:8px;align-items:center;font:10px var(--mono)}.gasrow input[type=checkbox]{accent-color:var(--acc);width:14px;height:14px}.gasrow .gasname{display:flex;align-items:center;gap:7px;color:var(--mut)}.swatch{width:8px;height:8px;border-radius:50%;display:inline-block}.gasrow output{text-align:right;color:var(--ink)}.gasrow input[type=range]{grid-column:2/4}.actions{display:flex;gap:8px;margin-top:15px}.btn{flex:1;border:1px solid var(--hair);background:var(--panel2);border-radius:8px;padding:10px;color:var(--acc);font:11px var(--mono)}.btn.primary{background:var(--acc);color:var(--bg);border-color:var(--acc)}.btn:hover{border-color:var(--acc)}.read{font:11px/1.9 var(--mono)}.read .r{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid color-mix(in srgb,var(--hair) 70%,transparent);padding:7px 0}.read .r:last-child{border:0}.read .k{color:var(--mut);font-family:var(--sans)}.read .v{color:var(--ink);font-weight:600}.read .acc{color:var(--acc)}.read .amber{color:var(--amber)}.mis{border-left:2px solid var(--amber);background:var(--panel2);border-radius:0 10px 10px 0;padding:17px 18px;font-size:12px;line-height:1.8}.mis strong{display:block;color:var(--amber);font:8px var(--mono);letter-spacing:1.2px;margin-bottom:7px}.mis p{margin:0;color:var(--mut)}.method{margin-top:27px;border-top:1px solid var(--hair);padding-top:15px;color:var(--mut);font:11px/1.8 var(--sans)}.method summary{cursor:pointer;color:var(--mut);font:9px var(--mono);letter-spacing:.5px}.method p{max-width:900px}.foot{margin-top:20px;border-top:1px solid var(--hair);padding-top:18px;display:flex;justify-content:space-between;gap:15px;color:var(--mut);font:9px var(--mono);letter-spacing:.6px}@media(max-width:900px){.grid{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.mis{grid-column:1/-1}}@media(max-width:600px){.shell{padding:0 18px 35px}.top{min-height:70px}.top nav a{display:none}header{padding:29px 0 21px}h1{font-size:37px}.side{display:flex}.panel{padding:10px}.card{padding:17px}.stagehead{font-size:8px}.foot{flex-wrap:wrap}}
+
+/* Shared collection navigation without changing the lab layout. */
+.atlas-jump{display:flex;align-items:center;gap:8px}.atlas-jump label{font:9px var(--mono);color:var(--mut);letter-spacing:.08em}.atlas-jump select{width:210px;max-width:100%;min-height:35px;border:1px solid var(--hair);border-radius:24px;padding:8px 12px;background:var(--panel);color:var(--mut);font:11px var(--sans)}
+[hidden]{display:none!important}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px}.seg button{min-height:36px}.grid>*{min-width:0}.eq{font-size:clamp(10px,1.2vw,13px)}
+@media(max-width:600px){.top nav{width:100%;justify-content:space-between;gap:8px}.atlas-jump{flex:1;min-width:0}.atlas-jump select{width:100%;max-width:235px}.atlas-jump label{display:none}.brand{font-size:18px}.top nav .theme{flex-shrink:0}.eq .formula{overflow-wrap:anywhere}}
+</style></head>
+<body data-atlas-page="diffusion.html"><div class="shell"><div class="top"><a class="brand" href="index.html"><span class="mark"></span>Visualization App</a><nav><a href="index.html#explore">All modules</a><a href="#notes">Model notes</a><button class="theme" id="theme">Light mode</button></nav></div>
+<header><div class="eyebrow"><span class="dot"></span>PHYSICS <span>/</span> KINETIC THEORY <span>/</span> EXPERIMENT 42</div><h1>Diffusion <span>Lab</span></h1><p class="sub">Inject different gases, change the container and temperature, then watch concentration gradients dissolve into motion. Hard spheres fly in straight lines between elastic collisions. Turn up the temperature to see faster thermal motion.</p></header>
+<div class="grid" id="experiment"><section class="panel"><div class="stagehead"><b>MOLECULAR MOTION / LIVE</b><span id="status">RUNNING</span></div><canvas aria-label="Live two-dimensional gas diffusion simulation" role="img" id="cv" width="900" height="590"></canvas><div class="eq"><span class="label">THE DEFINING RELATION</span><span class="formula">vᵣₘₛ ∝ √T &nbsp;·&nbsp; ⟨Eₖ⟩ = k<sub>B</sub>T (2D)</span></div><div class="energy-chart"><div class="chart-head"><b>MEAN KINETIC ENERGY / TEMPERATURE</b><span>2D EQUILIBRIUM PREDICTION</span></div><p class="chart-note">Theory: ⟨Eₖ⟩ = kBT per particle in this 2D model. At equilibrium all species share the same mean kinetic energy, so their colored lines coincide. Alternating colors identify the gases actually present; these are theoretical predictions, not instantaneous measurements of the particles.</p><canvas id="energyCv" width="860" height="270" aria-label="Theoretical mean kinetic energy per particle in joules versus temperature in kelvin"></canvas><div class="chart-legend" id="energyLegend"></div></div></section>
+<aside class="side"><section class="card"><h2>Container</h2><div class="seg" id="shapes"><button data-shape="rect" class="on">Rectangle</button><button data-shape="circle">Circle</button><button data-shape="capsule">Capsule</button></div><div class="control"><label><span>container size</span><b id="sizeOut">100%</b></label><input id="size" aria-label="Container size" type="range" min="70" max="125" value="100"></div><div class="control"><label><span>particle radius</span><b id="radiusOut">4 px</b></label><input id="radius" aria-label="Particle radius" type="range" min="2" max="9" value="4"></div></section>
+<section class="card"><h2>Inject gases</h2><div class="seg" id="amountMode"><button data-mode="equal" class="on">Equal amounts</button><button data-mode="custom">Custom mix</button></div><div class="species"><div class="gasrow"><input id="g0on" aria-label="Include Gas A" type="checkbox" checked><span class="gasname"><i class="swatch" style="background:#91bff5"></i>Gas A</span><output id="g0out">40</output><input id="g0" aria-label="Gas A particle count" type="range" min="5" max="70" value="40"></div><div class="gasrow"><input id="g1on" aria-label="Include Gas B" type="checkbox" checked><span class="gasname"><i class="swatch" style="background:#efbf74"></i>Gas B</span><output id="g1out">40</output><input id="g1" aria-label="Gas B particle count" type="range" min="5" max="70" value="40"></div><div class="gasrow"><input id="g2on" aria-label="Include Gas C" type="checkbox"><span class="gasname"><i class="swatch" style="background:#f58d85"></i>Gas C</span><output id="g2out">40</output><input id="g2" aria-label="Gas C particle count" type="range" min="5" max="70" value="40"></div><div class="gasrow"><input id="g3on" aria-label="Include Gas D" type="checkbox"><span class="gasname"><i class="swatch" style="background:#c4b7f3"></i>Gas D</span><output id="g3out">40</output><input id="g3" aria-label="Gas D particle count" type="range" min="5" max="70" value="40"></div></div><p id="packingNote" role="status" style="font-size:11px;color:var(--amber);margin:10px 0 0" hidden></p><div class="actions"><button class="btn primary" id="inject">Inject / reset</button><button class="btn" id="pause">Pause</button></div></section>
+<section class="card"><h2>Temperature</h2><div class="control"><label><span>system temperature</span><b id="tempOut">300 K</b></label><input id="temp" aria-label="System temperature" type="range" min="50" max="1500" step="10" value="300"></div><p style="margin:0;color:var(--mut);font-size:11px;line-height:1.7">50–1500 K · Speed scales as √T. Colors identify equal-mass model gases, not particular chemical species.</p></section>
+<section class="card"><h2>Readout</h2><div class="read"><div class="r"><span class="k">active particles</span><span class="v" id="nOut">80</span></div><div class="r"><span class="k">mean speed</span><span class="v" id="speedOut">—</span></div><div class="r"><span class="k">elastic collisions</span><span class="v" id="collisionOut">0</span></div><div class="r"><span class="k">mixing index</span><span class="v acc" id="mixOut">0%</span></div><div class="r"><span class="k">elapsed time</span><span class="v amber" id="timeOut">0.0 s</span></div></div></section><section class="mis"><strong>THE KEY IDEA</strong><p>Diffusion is not the gas “flowing toward empty space.” Random thermal motion creates a net transport only because more particles leave a crowded region than return from a sparse one.</p></section></aside></div>
+<div class="method" id="notes"><details><summary>MODEL NOTES &amp; NUMERICAL METHODS +</summary><p>A dilute, two-dimensional hard-disk teaching model: particles of equal mass travel at constant velocity between elastic disk–disk and specular wall collisions. Initial velocities follow a two-dimensional Maxwell distribution; there are no random kicks or drag. Changing temperature rescales velocities by √(Tnew/Told). The display slows molecular motion to a visible scale; px/s is a screen speed, not a physical molecular speed. In two dimensions ⟨Eₖ⟩ = kBT per particle; a real gas has mean translational kinetic energy 3kBT/2 in three dimensions. kB = 1.380649 × 10⁻²³ J/K. The graph shows the 2D equilibrium prediction at the selected temperature, not a speed distribution or a measurement from the displayed trajectories. A finite species sample can have a fluctuating instantaneous mean energy. Particle counts change total energy, not the equilibrium mean per particle; radius changes collisions, not this equilibrium relation. The 50–1500 K range is an idealized teaching range: phase changes, molecular rotation, chemistry and real-gas effects are omitted. The mixing score compares species concentrations across four spatial bands and fluctuates for finite samples. Large disks in small containers may limit the number that can be injected; any shortfall is shown. Geometry and size edits re-inject the gas; temperature edits preserve particle positions.</p></details></div><div class="foot"><a href="index.html#explore">← Back to the collection</a><span>VISUALIZATION APP / EXPERIMENT 42</span></div></div>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const colors=['#91bff5','#efbf74','#f58d85','#c4b7f3'],lightColors=['#315f9e','#926018','#ba453f','#795baf'];
+let theme='dark';try{theme=localStorage.getItem('pia-theme')==='light'?'light':'dark'}catch(e){}
+const requestedTheme=new URLSearchParams(location.search).get('theme');if(requestedTheme==='light'||requestedTheme==='dark')theme=requestedTheme;
+document.documentElement.dataset.theme=theme;
+$('#theme').textContent=theme==='dark'?'Light mode':'Dark mode';
+$('#theme').onclick=()=>{theme=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;$('#theme').textContent=theme==='dark'?'Light mode':'Dark mode';try{localStorage.setItem('pia-theme',theme)}catch(e){}};
+const cv=$('#cv'),ctx=cv.getContext('2d'),energyCv=$('#energyCv'),energyCtx=energyCv.getContext('2d');
+let W=900,H=590,shape='rect',paused=false,elapsed=0,last=0,particles=[],seed=8,amountMode='equal',collisions=0,accumulator=0,readClock=0;
+const state={temp:300,size:100,radius:4};
+function rng(){seed=(seed*1664525+1013904223)>>>0;return(seed+.5)/4294967296}
+function normal(){return Math.sqrt(-2*Math.log(rng()))*Math.cos(2*Math.PI*rng())}
+function fit(){W=cv.clientWidth||900;H=Math.max(410,Math.round(W*590/900));const dpr=Math.min(devicePixelRatio||1,2);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+function box(){const s=state.size/100,w=Math.min(W*.84*s,W-32),h=Math.min(H*.79*s,H-58);return{x:(W-w)/2,y:(H-h)/2+5,w,h}}
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+// All walls use the radius-eroded container, so disks never cross its edge.
+function boundary(p,b,reflect=true){
+ const r=state.radius,cx=b.x+b.w/2,cy=b.y+b.h/2;
+ if(shape==='rect'){
+  if(p.x<b.x+r){p.x=b.x+r;if(reflect&&p.vx<0)p.vx=-p.vx}
+  if(p.x>b.x+b.w-r){p.x=b.x+b.w-r;if(reflect&&p.vx>0)p.vx=-p.vx}
+  if(p.y<b.y+r){p.y=b.y+r;if(reflect&&p.vy<0)p.vy=-p.vy}
+  if(p.y>b.y+b.h-r){p.y=b.y+b.h-r;if(reflect&&p.vy>0)p.vy=-p.vy}
+  return;
+ }
+ const R=Math.min(b.w,b.h)/2;
+ const ax=shape==='circle'?0:b.w/2-R,ay=shape==='circle'?0:b.h/2-R;
+ const qx=cx+clamp(p.x-cx,-ax,ax),qy=cy+clamp(p.y-cy,-ay,ay);
+ const dx=p.x-qx,dy=p.y-qy,d=Math.hypot(dx,dy),limit=R-r;
+ if(d>limit){const nx=dx/d,ny=dy/d;p.x=qx+nx*limit;p.y=qy+ny*limit;const vn=p.vx*nx+p.vy*ny;if(reflect&&vn>0){p.vx-=2*vn*nx;p.vy-=2*vn*ny}}
+}
+function inside(x,y,b){const p={x,y,vx:0,vy:0};boundary(p,b,false);return Math.hypot(x-p.x,y-p.y)<1e-7}
+function makeParticles(){
+ seed=8;particles=[];collisions=0;elapsed=0;accumulator=0;
+ let active=[0,1,2,3].filter(i=>$('#g'+i+'on').checked);
+ if(!active.length){$('#g0on').checked=true;active=[0]}
+ const counts=active.map(i=>+$('#g'+i).value),b=box(),r=state.radius;
+ const R=Math.min(b.w,b.h)/2,span=shape==='circle'?2*R:b.w,left=shape==='circle'?b.x+(b.w-2*R)/2:b.x;
+ const jobs=[];for(let n=0;n<Math.max(...counts);n++)active.forEach((gas,k)=>{if(n<counts[k])jobs.push({gas,k})});
+ for(const {gas,k} of jobs){
+  let placed=false,x=0,y=0;
+  for(let a=0;a<1600;a++){
+   // Begin in separated bands; broaden the band only if it is crowded.
+   const local=a<900,xmin=local?left+span*k/active.length:left,xmax=local?left+span*(k+1)/active.length:left+span;
+   x=xmin+(xmax-xmin)*rng();y=b.y+b.h*rng();
+   if(!inside(x,y,b))continue;
+   if(particles.some(p=>(p.x-x)**2+(p.y-y)**2<(2*r+.08)**2))continue;
+   placed=true;break;
+  }
+  if(placed)particles.push({gas,x,y,vx:normal(),vy:normal()});
+ }
+ // Normalize the initial mean kinetic energy to the selected temperature.
+ const target=430*Math.max(.62,W/900)*Math.sqrt(state.temp/300);
+ const rms=Math.sqrt(particles.reduce((s,p)=>s+p.vx*p.vx+p.vy*p.vy,0)/Math.max(1,particles.length));
+ for(const p of particles){p.vx*=target/rms;p.vy*=target/rms}
+ const requested=counts.reduce((s,n)=>s+n,0),note=$('#packingNote');note.hidden=particles.length===requested;note.textContent=`Space limit: ${particles.length} of ${requested} particles fit. Reduce radius or enlarge the container.`;
+ updateReadout();draw();
+}
+function collide(a,b){
+ const dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy,min=2*state.radius;if(d2>=min*min)return;
+ const d=Math.sqrt(d2),nx=d>1e-9?dx/d:1,ny=d>1e-9?dy/d:0,shift=(min-d)*.5+1e-6;
+ a.x-=nx*shift;a.y-=ny*shift;b.x+=nx*shift;b.y+=ny*shift;
+ const relative=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
+ if(relative<0){a.vx+=relative*nx;a.vy+=relative*ny;b.vx-=relative*nx;b.vy-=relative*ny;collisions++}
+}
+function step(dt){
+ const b=box(),cell=2*state.radius,hash=new Map();
+ for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;boundary(p,b)}
+ for(const p of particles){
+  const ix=Math.floor(p.x/cell),iy=Math.floor(p.y/cell);
+  for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){const list=hash.get(`${ix+dx},${iy+dy}`);if(list)for(const q of list)collide(p,q)}
+  const key=`${ix},${iy}`;if(!hash.has(key))hash.set(key,[]);hash.get(key).push(p);
+ }
+ for(const p of particles)boundary(p,b);
+ elapsed+=dt;
+}
+function containerPath(b){ctx.beginPath();if(shape==='circle')ctx.arc(b.x+b.w/2,b.y+b.h/2,Math.min(b.w,b.h)/2,0,2*Math.PI);else if(shape==='capsule')ctx.roundRect(b.x,b.y,b.w,b.h,Math.min(b.w,b.h)/2);else ctx.rect(b.x,b.y,b.w,b.h)}
+// SI Boltzmann constant (exact); graph energies are in units of 10^-21 J.
+const BOLTZMANN=1.380649e-23;
+let energyChartKey='';
+function energyPlotGeometry(ew,eh){
+ const x0=61,x1=ew-20,y0=eh-43,y1=30,maxT=1500,maxE=22;
+ return {x0,x1,y0,y1,X:t=>x0+(x1-x0)*t/maxT,Y:e=>y0-(y0-y1)*e/maxE};
+}
+function meanEnergy21(t){return BOLTZMANN*t/1e-21}
+function drawEnergy(){
+ const ew=energyCv.clientWidth||860,eh=Math.max(240,Math.round(ew*300/860)),edpr=Math.min(devicePixelRatio||1,2);
+ const counts=[0,0,0,0];for(const p of particles)counts[p.gas]++;
+ const active=[0,1,2,3].filter(i=>counts[i]>0),palette=theme==='dark'?colors:lightColors;
+ const key=[ew,eh,edpr,theme,state.temp,counts.join(',')].join('|');
+ if(key===energyChartKey)return;energyChartKey=key;
+ energyCv.width=Math.round(ew*edpr);energyCv.height=Math.round(eh*edpr);energyCtx.setTransform(edpr,0,0,edpr,0,0);
+ const css=getComputedStyle(document.documentElement),bg=css.getPropertyValue('--panel2'),ink=css.getPropertyValue('--ink'),mut=css.getPropertyValue('--mut'),hair=css.getPropertyValue('--hair'),amber=css.getPropertyValue('--amber');
+ energyCtx.fillStyle=bg;energyCtx.fillRect(0,0,ew,eh);
+ const {x0,x1,y0,y1,X,Y}=energyPlotGeometry(ew,eh);
+ energyCtx.strokeStyle=hair;energyCtx.lineWidth=1;energyCtx.setLineDash([2,5]);
+ for(let t=0;t<=1500;t+=300){energyCtx.beginPath();energyCtx.moveTo(X(t),y1);energyCtx.lineTo(X(t),y0);energyCtx.stroke()}
+ for(let e=0;e<=20;e+=5){energyCtx.beginPath();energyCtx.moveTo(x0,Y(e));energyCtx.lineTo(x1,Y(e));energyCtx.stroke()}
+ energyCtx.setLineDash([]);energyCtx.strokeStyle=mut;energyCtx.lineWidth=1.2;energyCtx.beginPath();energyCtx.moveTo(x0,y1);energyCtx.lineTo(x0,y0);energyCtx.lineTo(x1,y0);energyCtx.stroke();
+ energyCtx.font='10px ui-monospace,monospace';energyCtx.fillStyle=mut;energyCtx.textAlign='center';
+ for(let t=0;t<=1500;t+=300)energyCtx.fillText(t,X(t),y0+17);
+ energyCtx.textAlign='right';for(let e=0;e<=20;e+=5)energyCtx.fillText(e,x0-9,Y(e)+3);
+ energyCtx.textAlign='center';energyCtx.fillText('Temperature T (K)',(x0+x1)/2,eh-8);
+ energyCtx.save();energyCtx.translate(15,(y0+y1)/2);energyCtx.rotate(-Math.PI/2);energyCtx.fillText('Mean KE (×10⁻²¹ J / particle)',0,0);energyCtx.restore();
+ // Complementary dash phases occupy the same physical line, without offsets.
+ active.forEach((gas,idx)=>{
+  energyCtx.save();energyCtx.strokeStyle=palette[gas];energyCtx.lineWidth=2.5;
+  if(active.length>1){energyCtx.setLineDash([10,10*(active.length-1)]);energyCtx.lineDashOffset=-10*idx}
+  energyCtx.beginPath();energyCtx.moveTo(X(0),Y(0));energyCtx.lineTo(X(1500),Y(meanEnergy21(1500)));energyCtx.stroke();energyCtx.restore();
+ });
+ const px=X(state.temp),py=Y(meanEnergy21(state.temp));
+ energyCtx.strokeStyle=amber;energyCtx.lineWidth=1.3;energyCtx.setLineDash([4,4]);energyCtx.beginPath();energyCtx.moveTo(px,y1);energyCtx.lineTo(px,y0);energyCtx.stroke();energyCtx.setLineDash([]);
+ energyCtx.fillStyle=amber;energyCtx.textAlign='center';const labelX=clamp(px,x0+30,x1-30);energyCtx.fillText(state.temp+' K',labelX,17);
+ // Nested rings keep every present gas visible at the shared prediction.
+ active.forEach((gas,idx)=>{energyCtx.strokeStyle=palette[gas];energyCtx.lineWidth=2;energyCtx.beginPath();energyCtx.arc(px,py,3.3+idx*2.8,0,2*Math.PI);energyCtx.stroke()});
+ const legend=$('#energyLegend');legend.innerHTML=active.map(gas=>`<span class="legend-item"><i class="legend-dot" style="background:${palette[gas]}"></i>Gas ${String.fromCharCode(65+gas)} · ${counts[gas]} particles</span>`).join('')+`<span class="legend-current">${state.temp} K → ⟨KE⟩ = ${meanEnergy21(state.temp).toFixed(3)} × 10⁻²¹ J / particle</span>`;
+}
+ function draw(){
+ const b=box(),css=getComputedStyle(document.documentElement),hair=css.getPropertyValue('--hair'),mut=css.getPropertyValue('--mut');
+ ctx.globalAlpha=1;ctx.fillStyle=css.getPropertyValue('--panel2');ctx.fillRect(0,0,W,H);
+ containerPath(b);ctx.fillStyle=theme==='dark'?'rgba(199,245,186,.025)':'rgba(50,98,69,.03)';ctx.fill();
+ ctx.save();containerPath(b);ctx.clip();ctx.setLineDash([3,7]);ctx.lineWidth=1;ctx.strokeStyle=hair;
+ for(let i=1;i<4;i++){const x=b.x+b.w*i/4;ctx.beginPath();ctx.moveTo(x,b.y);ctx.lineTo(x,b.y+b.h);ctx.stroke()}ctx.setLineDash([]);
+ for(const p of particles){
+  const c=(theme==='dark'?colors:lightColors)[p.gas],speed=Math.hypot(p.vx,p.vy),tail=Math.min(14,speed*.012);
+  ctx.strokeStyle=c;ctx.lineWidth=Math.max(1,state.radius*.42);ctx.globalAlpha=.27;
+  ctx.beginPath();ctx.moveTo(p.x-p.vx/speed*tail,p.y-p.vy/speed*tail);ctx.lineTo(p.x,p.y);ctx.stroke();
+  ctx.globalAlpha=1;ctx.fillStyle=c;ctx.beginPath();ctx.arc(p.x,p.y,state.radius,0,Math.PI*2);ctx.fill();
+  if(state.radius>=4){ctx.globalAlpha=.35;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p.x-state.radius*.25,p.y-state.radius*.3,state.radius*.22,0,2*Math.PI);ctx.fill()}
+ }
+ ctx.restore();ctx.globalAlpha=1;containerPath(b);ctx.strokeStyle=css.getPropertyValue('--acc');ctx.lineWidth=1.5;ctx.stroke();
+ ctx.fillStyle=mut;ctx.font='10px ui-monospace,monospace';ctx.fillText('BALLISTIC FLIGHT · ELASTIC COLLISIONS',14,20);ctx.fillText('Short streaks indicate direction; trajectories are straight between impacts.',14,H-12);
+ drawEnergy();
+}
+function updateReadout(){
+ $('#nOut').textContent=particles.length;$('#speedOut').textContent=(particles.reduce((s,p)=>s+Math.hypot(p.vx,p.vy),0)/Math.max(1,particles.length)).toFixed(0)+' px/s';$('#timeOut').textContent=elapsed.toFixed(1)+' s';$('#collisionOut').textContent=collisions.toLocaleString();
+ const counts=[0,0,0,0],bins=Array.from({length:4},()=>[0,0,0,0]),b=box();
+ for(const p of particles){counts[p.gas]++;bins[clamp(Math.floor((p.x-b.x)/b.w*4),0,3)][p.gas]++}
+ const n=particles.length,weights=counts.map(c=>c/Math.max(1,n)),den=1-weights.reduce((s,w)=>s+w*w,0);let variation=0;
+ for(const bin of bins){const total=bin.reduce((s,c)=>s+c,0);if(total)variation+=total/n*.5*bin.reduce((s,c,i)=>s+Math.abs(c/total-weights[i]),0)}
+ $('#mixOut').textContent=den>1e-9?Math.round(clamp(1-variation/den,0,1)*100)+'%':'—';
+}
+function sync(){
+ const old=state.temp;state.temp=+$('#temp').value;state.size=+$('#size').value;state.radius=+$('#radius').value;
+ if(old!==state.temp)for(const p of particles){p.vx*=Math.sqrt(state.temp/old);p.vy*=Math.sqrt(state.temp/old)}
+ $('#tempOut').textContent=state.temp+' K';$('#sizeOut').textContent=state.size+'%';$('#radiusOut').textContent=state.radius+' px';
+ for(let i=0;i<4;i++)$('#g'+i+'out').textContent=$('#g'+i).value;
+ updateReadout();
+}
+function tick(now){
+ const dt=last?Math.min((now-last)/1000,.035):0;last=now;
+ if(!paused&&particles.length){
+  accumulator+=dt;const maxSpeed=Math.max(...particles.map(p=>Math.hypot(p.vx,p.vy))),h=Math.min(1/240,state.radius*.55/Math.max(1,maxSpeed));
+  let steps=0;while(accumulator>=h&&steps<160){step(h);accumulator-=h;steps++}
+  if(steps===160)accumulator=0;
+ }
+ readClock+=dt;if(readClock>.1){updateReadout();readClock=0}draw();requestAnimationFrame(tick);
+}
+$$('#shapes button').forEach(b=>b.onclick=()=>{$$('#shapes button').forEach(x=>x.classList.remove('on'));b.classList.add('on');shape=b.dataset.shape;makeParticles()});
+$$('#amountMode button').forEach(b=>b.onclick=()=>{$$('#amountMode button').forEach(x=>x.classList.remove('on'));b.classList.add('on');amountMode=b.dataset.mode;if(amountMode==='equal')for(let i=1;i<4;i++)$('#g'+i).value=$('#g0').value;sync();makeParticles()});
+$('#temp').oninput=sync;
+for(const id of ['size','radius'])$('#'+id).oninput=()=>{sync();makeParticles()};
+for(let i=0;i<4;i++){$('#g'+i).oninput=()=>{if(amountMode==='equal')for(let j=0;j<4;j++)$('#g'+j).value=$('#g'+i).value;sync();makeParticles()};$('#g'+i+'on').onchange=makeParticles}
+$('#inject').onclick=makeParticles;$('#pause').onclick=()=>{paused=!paused;$('#pause').textContent=paused?'Resume':'Pause';$('#status').textContent=paused?'PAUSED':'RUNNING'};
+addEventListener('resize',()=>{fit();makeParticles()});document.addEventListener('visibilitychange',()=>{last=0;accumulator=0});fit();sync();makeParticles();requestAnimationFrame(tick);
+
+})();
+</script></body></html>
