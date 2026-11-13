@@ -44,3 +44,82 @@ function ready(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready);else ready();
 })();
+
+/* Scene transitions: capture only explicit scene changes, before their handlers run. */
+(function(){
+ 'use strict';
+ const page=document.body.dataset.atlasPage||location.pathname.split('/').pop();
+ const rules={
+ 'chain.html':'.seg [data-f],#bGo', 'complex.html':'.seg [data-k]',
+ 'concavity.html':'.seg [data-f],#bGo','epsilon.html':'#segF [data-k],#bGo',
+ 'hyperbolic.html':'.seg [data-v]','integral.html':'.seg [data-f],#bGo',
+ 'inverse.html':'#segF [data-k],#bGo','jacobian.html':'.seg [data-m],#bGo',
+ 'matrix.html':'#scene-linear,#scene-svd,.seg [data-k]',
+ 'mechanics.html':'.seg [data-sc]','normal.html':'.seg [data-k]',
+ 'phasespace.html':'#bPend,#bSpr','polar.html':'.seg [data-c],#bGo',
+ 'revolution.html':'#segF [data-f],#segM [data-m],#bGo',
+ 'sequences.html':'#segM [data-m]','symmetry.html':'#tV,#tW,#tH',
+ 'taylor.html':'.seg [data-f],#bGo','transform.html':'#segF [data-f],#segO button,#segAbs button,#bGo',
+ 'vectors.html':'.seg [data-v]','waves.html':'#pSq,#pTr,#pSw,#pZe',
+ 'hairyball.html':'#bEast,#bSouth','doubleslit.html':'[data-view]',
+ 'mechanics-lab.html':'[data-module],#presets [data-preset]',
+ 'broken-stick.html':'#explore,#reveal,#equilateral,#boundary,#impossible',
+ 'diffusion.html':'#shapes [data-shape]',
+ 'standing-waves.html':'#controls select#kind,#controls select#end',
+ 'vector-fields.html':'#controls select#field',
+ 'complex-maps.html':'#controls select#map','noether.html':'#controls select#case'
+ };
+ const quantum='#scene-choice,#dim-switch [data-dimension],#orbital-family,#orbital,#hybridaxis,#pair,#orbital-prev,#orbital-next,#representation,#view,#orbital-render';
+ const selector=document.body.dataset.quantum?quantum:rules[page];
+ if(!selector)return;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let active=[],generation=0,count=0;
+ const remembered=new Map();
+ function clear(){for(const item of active){item.animation?.cancel();item.layer.remove()}active=[]}
+ function capture(){
+  if(reduced.matches)return;
+  clear();const current=++generation;
+  const visuals=page==='broken-stick.html'?document.querySelectorAll('#stick,#triangle,#space'):document.querySelectorAll('canvas');
+  for(const source of visuals){
+   const rect=source.getBoundingClientRect(),style=getComputedStyle(source);
+   if(rect.width<2||rect.height<2||style.visibility==='hidden'||rect.bottom<0||rect.top>innerHeight||rect.right<0||rect.left>innerWidth)continue;
+   const layer=document.createElement('div');layer.setAttribute('aria-hidden','true');layer.className='atlas-scene-snapshot';
+   Object.assign(layer.style,{position:'fixed',left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px',zIndex:'1000',pointerEvents:'none',overflow:'hidden',borderRadius:style.borderRadius,transformOrigin:'center',background:getComputedStyle(source.parentElement).backgroundColor});
+   if(source instanceof HTMLCanvasElement){const image=document.createElement('canvas');image.width=source.width;image.height=source.height;image.style.cssText='width:100%;height:100%;display:block;max-width:none;aspect-ratio:auto';try{image.getContext('2d').drawImage(source,0,0)}catch(_){continue}layer.append(image)}
+   else{const copy=source.cloneNode(true);copy.removeAttribute('id');copy.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));copy.style.cssText='width:100%;height:100%;display:block';layer.append(copy)}
+   document.body.append(layer);active.push({layer,animation:null});
+  }
+  count++;document.documentElement.dataset.sceneTransition=String(count);
+  // Two frames let synchronous handlers and the next simulation paint settle underneath.
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(current!==generation)return;
+   for(const item of active){item.animation=item.layer.animate([{opacity:1,filter:'blur(0px)',transform:'scale(1)'},{opacity:0,filter:'blur(2px)',transform:'scale(1.008)'}],{duration:420,easing:'cubic-bezier(.22,.61,.36,1)',fill:'forwards'});item.animation.finished.then(()=>{item.layer.remove();active=active.filter(x=>x!==item)}).catch(()=>{})}
+  }));
+ }
+ function handle(e){
+  if(!(e.target instanceof Element))return;
+  const control=e.target.closest(selector);if(!control||control.disabled)return;
+  if(control.matches('select')){
+   if(e.type!=='input'&&e.type!=='change')return;
+   const prior=remembered.get(control.id);if(prior===control.value)return;
+   remembered.set(control.id,control.value);
+  }else{
+   if(e.type==='keydown'){
+    if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)||!control.closest('[role=tablist]'))return;
+   }else if(e.type!=='click')return;
+   const apply=control.id==='bGo',step=/orbital-(prev|next)/.test(control.id);
+   if(!apply&&!step&&(control.classList.contains('on')||control.getAttribute('aria-selected')==='true'||control.getAttribute('aria-pressed')==='true'))return;
+  }
+  capture();
+ }
+ // Window capture precedes document delegation and target onclick/oninput handlers.
+ for(const type of ['click','input','change','keydown'])window.addEventListener(type,handle,true);
+ window.addEventListener('submit',e=>{if(e.target.matches('#custom-form'))capture()},true);
+ window.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('#fIn,#fX,#fY,#fZ,#f,#g,#h'))capture()},true);
+ if(page==='mechanics-lab.html')window.addEventListener('hashchange',capture,true);
+ function remember(){document.querySelectorAll(selector).forEach(el=>{if(el.matches('select'))remembered.set(el.id,el.value)})}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',remember);else remember();
+ window.addEventListener('scroll',clear,{passive:true,capture:true});window.addEventListener('resize',clear);
+ reduced.addEventListener('change',clear);
+ window.atlasSceneTransitions={get count(){return count},get active(){return active.length},selector};
+})();

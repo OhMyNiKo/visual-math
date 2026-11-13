@@ -79,7 +79,7 @@ function setup(){const d=dimension();center=[0,0,0];metrics={};if(kind==='free'&
  if(kind==='box'){const nn=[S.nx,S.ny,S.nz].slice(0,d),ll=[S.lx,S.ly,S.lz].slice(0,d);extent=Math.max(...ll)*.65;metrics={'Energy':(PI*PI/2*nn.reduce((a,n,i)=>a+n*n/ll[i]**2,0)).toFixed(5),'Interior nodal sets':nn.reduce((a,n)=>a+n-1,0),'Nodes by active axis':nn.map(n=>n-1).join(', '),'Boundary':'ψ = 0 at every wall','Density':'time independent','Normalization':'∫ρ d'+d+'r = 1'}}
  if(kind==='oscillator'){const w=S.omega,nn=[S.nx,S.ny,S.nz].slice(0,d);extent=Math.max(4/Math.sqrt(w),S.scene==='coherent'?S.displace+3/Math.sqrt(w):Math.sqrt(2*Math.max(...nn)+1)/Math.sqrt(w)+2);metrics={'Energy':(S.scene==='coherent'?d*w/2+.5*w*w*S.displace**2:w*(nn.reduce((a,n)=>a+n,0)+d/2)).toFixed(4),'Zero-point energy':(d*w/2).toFixed(3),'Position width σₓ':(Math.sqrt(S.scene==='eigen'?2*S.nx+1:1)/Math.sqrt(2*w)).toFixed(3),'Center x':S.scene==='coherent'?(S.displace*Math.cos(w*S.time)).toFixed(3):'0','Mean momentum pₓ':S.scene==='coherent'?(-w*S.displace*Math.sin(w*S.time)).toFixed(3):'0','Classical period':(2*PI/w).toFixed(3)}}
  if(kind==='superposition'){extent=S.pair==='hydrogen'?13:S.pair==='box'?2.6:4;const de=S.pair==='hydrogen'?.375:S.pair==='box'?3*PI**2/32:1;metrics={'Population 1':(1-S.weight).toFixed(2),'Population 2':S.weight.toFixed(2),'Energy gap ΔE':de.toFixed(4),'Beat period':(2*PI/de).toFixed(3),'Relative phase / rad':((S.phase*PI/180-de*S.time)%(2*PI)).toFixed(3)}}
- metrics['Spatial dimensions']=d;metrics['Physical time']=S.time.toFixed(2);metrics['Window half-width']=extent.toFixed(2);$('read').innerHTML=Object.entries(metrics).map(([k,v])=>`<div class="row"><span>${k}</span><b>${v}</b></div>`).join('');$('time').textContent='t = '+S.time.toFixed(2);$('slice-position').textContent=(S.slice*extent+center[S.plane==='xy'?2:S.plane==='xz'?1:0]).toFixed(2);updateFormula();}
+ metrics['Spatial dimensions']=d;metrics['Physical time']=S.time.toFixed(2);metrics['Window half-width']=extent.toFixed(2);const readHTML=Object.entries(metrics).map(([k,v])=>`<div class="row"><span>${k}</span><b>${v}</b></div>`).join('');if($('read').innerHTML!==readHTML)$('read').innerHTML=readHTML;$('time').textContent='t = '+S.time.toFixed(2);$('slice-position').textContent=(S.slice*extent+center[S.plane==='xy'?2:S.plane==='xz'?1:0]).toFixed(2);updateFormula();}
 function updateFormula(){const key=[kind,S.scene,S.orbital,S.hybridaxis,dimension(),S.pair].join(':');if(formulaKey===key)return;formulaKey=key;const d=dimension();let psi='',rho='',extra='',note='Natural units ℏ = m = 1 unless mass is adjustable. ρ is probability density, not a second wavefunction.';
  if(kind==='free'&&!isOrbital()){note='ℏ = 1. Mass m applies to both free-particle scenes. The ideal plane wave is not normalizable on infinite space; A = 1 is a relative reference.';if(S.scene==='plane'){psi=String.raw`\psi(\mathbf r,t)=A\exp\!\left[i\left(\mathbf k\cdot\mathbf r-\frac{k^2t}{2m}\right)\right]`;rho=String.raw`\rho(\mathbf r,t)=|A|^2,\qquad \mathbf j=\frac{\mathbf k}{m}|A|^2`;extra=String.raw`d=${d},\quad \mathbf p=\mathbf k,\quad |\psi|=|A|`}
  else{psi=String.raw`\psi(\mathbf r,t)=\frac{\exp\!\left[-\frac{|\mathbf r-\mathbf k_0t/m|^2}{4\sigma_0^2(1+i\tau)}+i\mathbf k_0\cdot\mathbf r-\frac{i k_0^2t}{2m}\right]}{(2\pi\sigma_0^2)^{d/4}(1+i\tau)^{d/2}}`;rho=String.raw`\rho=\frac{\exp[-|\mathbf r-\mathbf k_0t/m|^2/(2\sigma(t)^2)]}{[2\pi\sigma(t)^2]^{d/2}}`;extra=String.raw`d=${d},\quad\tau=\frac{t}{2m\sigma_0^2},\quad\sigma(t)=\sigma_0\sqrt{1+\tau^2},\quad\Delta p_a=\frac1{2\sigma_0}`}}
@@ -96,10 +96,15 @@ function prepare(cv,w,h){const d=Math.min(devicePixelRatio||1,2);if(cv.width!==w
 function project(x,y,z){x=(x-center[0])/extent;y=(y-center[1])/extent;z=(z-center[2])/extent;const ca=Math.cos(S.yaw),sa=Math.sin(S.yaw),cp=Math.cos(S.pitch),sp=Math.sin(S.pitch),a=x*ca+z*sa,b=-x*sa+z*ca;return[450+215*S.zoom*a,320-215*S.zoom*(y*cp-b*sp),y*sp+b*cp]}
 function stroke(g,a,b,color,width=1){g.strokeStyle=color;g.lineWidth=width;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}
 function color(p,alpha=1){if(S.view==='density'||S.view==='flow')return C.acc;const a=S.view==='real'?p[0]:S.view==='imag'?p[1]:null;if(a!==null)return a>=0?C.acc:C.blue;return `hsl(${((Math.atan2(p[1],p[0])*180/PI+360)%360).toFixed(0)} 60% ${C.theme==='light'?43:70}%)`}
+let orbitalCloud=null;
 function drawScene(){const g=prepare($('cv'),900,600);g.save();g.beginPath();g.rect(0,0,900,600);g.clip();for(let axis=0;axis<3;axis++){const a=[...center],b=[...center];a[axis]-=extent;b[axis]+=extent;stroke(g,project(...a),project(...b),C.axis);const p=project(...b);g.fillStyle=[C.hot,C.acc,C.blue][axis];g.font='13px Georgia';g.fillText(['x','y','z'][axis],p[0]+7,p[1]+5)}
  if(kind==='free'&&S.scene==='gaussian'){for(let axis=0;axis<3;axis++){const a=[...center],b=[...center];a[axis]-=S.sigma;b[axis]+=S.sigma;stroke(g,project(...a),project(...b),C.amber,4)}g.fillStyle=C.amber;g.font='11px Helvetica Neue';g.fillText('Amber cross: initial ±σ₀, fixed physical length',18,552)}
  if(isOrbital()&&S.render==='solid'){drawOrbitalSurface(g);g.restore();return}
- const n=isOrbital()?29:21,vals=[];let max=1e-16;for(let i=0;i<n;i++)for(let j=0;j<n;j++)for(let k=0;k<n;k++){const x=center[0]+extent*(2*(i+.5)/n-1),y=center[1]+extent*(2*(j+.5)/n-1),z=center[2]+extent*(2*(k+.5)/n-1),p=evaluate(x,y,z),d=norm(p);max=Math.max(max,d);vals.push({x,y,z,p,d})}
+ const n=isOrbital()?29:21,cloudKey=isOrbital()?[S.orbital,S.hybridaxis,extent].join(':'):null;let vals=[],max=1e-16;
+ if(cloudKey&&orbitalCloud?.key===cloudKey){vals=orbitalCloud.vals;max=orbitalCloud.max}else{
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++)for(let k=0;k<n;k++){const x=center[0]+extent*(2*(i+.5)/n-1),y=center[1]+extent*(2*(j+.5)/n-1),z=center[2]+extent*(2*(k+.5)/n-1),p=isOrbital()?evaluate(x,y,z,0):evaluate(x,y,z),d=norm(p);max=Math.max(max,d);vals.push({x,y,z,p,d,base:p})}
+ if(cloudKey)orbitalCloud={key:cloudKey,vals,max}}
+ if(cloudKey){const phase=cis(1,S.time/(2*orbital().n**2));for(const p of vals)p.p=mul(p.base,phase)}
  points=vals.filter(p=>p.d>max*.003);points.forEach(p=>p.q=project(p.x,p.y,p.z));points.sort((a,b)=>b.q[2]-a.q[2]);
  for(const p of points){const normal=p.d/max;if(S.clip){const axis=S.plane==='xy'?'z':S.plane==='xz'?'y':'x';if(p[axis]>center[['x','y','z'].indexOf(axis)]+S.slice*extent)continue}if(S.view==='real'&&Math.abs(p.p[0])<Math.sqrt(max)*.04)continue;if(S.view==='imag'&&Math.abs(p.p[1])<Math.sqrt(max)*.04)continue;g.globalAlpha=cl(Math.pow(normal,.6)*.58,.015,.58);g.fillStyle=color(p.p);g.beginPath();g.arc(p.q[0],p.q[1],cl(1.2+normal*2,1.2,3.2)*Math.sqrt(S.zoom),0,2*PI);g.fill()}g.globalAlpha=1;
  if(kind==='box'||kind==='superposition'&&S.pair==='box'){const dims=kind==='box'?[S.lx,S.ly,S.lz]:[4,4,4];for(let a=0;a<3;a++)for(const u of [-1,1])for(const v of [-1,1]){let p=[0,0,0],q=[0,0,0];p[a]=-dims[a]/2;q[a]=dims[a]/2;const other=[0,1,2].filter(i=>i!==a);for(let j=0;j<2;j++)p[other[j]]=q[other[j]]=[u,v][j]*dims[other[j]]/2;stroke(g,project(...p),project(...q),C.mut,.9)}}
@@ -108,10 +113,26 @@ function drawScene(){const g=prepare($('cv'),900,600);g.save();g.beginPath();g.r
  g.restore();g.fillStyle=C.mut;g.font='11px Helvetica Neue, Arial';g.fillText('Drag to orbit · scroll / two-finger slide to zoom · arrows rotate',18,575);g.fillText('Axes: '+(isOrbital()||kind==='superposition'&&S.pair==='hydrogen'?'Bohr radii a₀':'natural length units')+' · marker size is illustrative',18,594);$('density-note').textContent=S.view==='flow'?'Amber arrows show probability current j, not particle paths. Arrow lengths are compressed.':'Cloud opacity is scaled to the current window maximum; compare physical values in the plots.';
 }
 function slicePoint(u,v){if(dimension()<3)return [u*extent+center[0],dimension()===2?v*extent+center[1]:0,0];const a=S.plane==='xy'?[u,v,S.slice]:S.plane==='xz'?[u,S.slice,v]:[S.slice,u,v];return a.map((q,i)=>q*extent+center[i])}
-function drawSlice(){if(dimension()===1){drawLinePlot();return}const g=prepare($('slice-cv'),400,235),n=76;let max=1e-20;const data=[];for(let j=0;j<n;j++)for(let i=0;i<n;i++){const p=evaluate(...slicePoint(2*(i+.5)/n-1,1-2*(j+.5)/n)),d=norm(p);max=Math.max(d,max);data.push([i,j,p,d])}for(const [i,j,p,d]of data){g.globalAlpha=Math.pow(d/max,.5);g.fillStyle=color(p);g.fillRect(40+i*320/n,12+j*190/n,320/n+1,190/n+1)}g.globalAlpha=1;g.strokeStyle=C.axis;g.strokeRect(40,12,320,190);g.font='10px Helvetica Neue';g.fillStyle=C.mut;g.fillText(S.plane[0]+' / '+S.plane[1]+' · relative brightness',45,223);g.fillText('peak |ψ|² = '+max.toExponential(2),45,10);$('slice-label').textContent=dimension()===1?'1D AMPLITUDE / DENSITY PROFILE':dimension()===2?'2D FIELD · X–Y':('SLICE · '+S.plane.toUpperCase()+' · fixed '+({xy:'z',xz:'y',yz:'x'}[S.plane])+' = '+$('slice-position').textContent)}
+let orbitalSlice=null;
+function drawSlice(){if(dimension()===1){drawLinePlot();return}const g=prepare($('slice-cv'),400,235),n=76;let max=1e-20;const data=[];const key=isOrbital()?[S.orbital,S.hybridaxis,S.plane,S.slice,extent].join(':'):null;
+ if(key&&orbitalSlice?.key===key){max=orbitalSlice.max;const phase=cis(1,S.time/(2*orbital().n**2));for(const [i,j,p,d]of orbitalSlice.data)data.push([i,j,mul(p,phase),d])}
+ else{for(let j=0;j<n;j++)for(let i=0;i<n;i++){const xyz=slicePoint(2*(i+.5)/n-1,1-2*(j+.5)/n),p=isOrbital()?evaluate(...xyz,0):evaluate(...xyz),d=norm(p);max=Math.max(d,max);data.push([i,j,p,d])}
+ if(key){orbitalSlice={key,max,data:data.map(p=>p.slice())};const phase=cis(1,S.time/(2*orbital().n**2));for(const row of data)row[2]=mul(row[2],phase)}}for(const [i,j,p,d]of data){g.globalAlpha=Math.pow(d/max,.5);g.fillStyle=color(p);g.fillRect(40+i*320/n,12+j*190/n,320/n+1,190/n+1)}g.globalAlpha=1;g.strokeStyle=C.axis;g.strokeRect(40,12,320,190);g.font='10px Helvetica Neue';g.fillStyle=C.mut;g.fillText(S.plane[0]+' / '+S.plane[1]+' · relative brightness',45,223);g.fillText('peak |ψ|² = '+max.toExponential(2),45,10);$('slice-label').textContent=dimension()===1?'1D AMPLITUDE / DENSITY PROFILE':dimension()===2?'2D FIELD · X–Y':('SLICE · '+S.plane.toUpperCase()+' · fixed '+({xy:'z',xz:'y',yz:'x'}[S.plane])+' = '+$('slice-position').textContent)}
 function drawProfile(){const g=prepare($('profile-cv'),400,235),arr=[],n=160;let max=1e-10;const momentum=kind==='free'&&S.scene==='gaussian';for(let i=0;i<=n;i++){const u=(i/n*2-1)*extent;let d;if(momentum){const dp=1/(2*S.sigma),p=S.k+u/extent*4*dp;d=Math.exp(-((p-S.k)**2)/(2*dp**2))/(Math.sqrt(2*PI)*dp)}else d=norm(evaluate(center[0]+u,dimension()>1?center[1]+.65*u:0,dimension()>2?center[2]+.8*u:0));max=Math.max(max,d);arr.push(d)}g.strokeStyle=C.hair;g.strokeRect(38,22,335,175);g.beginPath();arr.forEach((v,i)=>{const x=38+i/n*335,y=197-155*v/max;i?g.lineTo(x,y):g.moveTo(x,y)});g.strokeStyle=C.acc;g.lineWidth=2;g.stroke();g.font='10px Helvetica Neue';g.fillStyle=C.mut;g.fillText(momentum?'p∥ : k₀ ± 4Δp (fixed momentum distribution)':(dimension()===1?'x cross-section · density':dimension()===2?'r = center + s(1, 0.65) · density':'r = center + s(1, 0.65, 0.8) · density'),38,222);g.fillText('peak = '+max.toExponential(3),38,15);$('profile-label').textContent=momentum?'MOMENTUM MARGINAL · NORMALIZED':dimension()===1?'POSITION PROBABILITY DENSITY · 1D':'DENSITY CROSS-SECTION · NOT A MARGINAL'}
-function paint(){if(!window.C)return;setup();updateCaptions();if(dimension()<3)drawLower();else drawScene();drawSlice();drawProfile()}
-const cv=$('cv');cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(!drag)return;S.yaw-=(e.clientX-drag[0])*.008;S.pitch=cl(S.pitch-(e.clientY-drag[1])*.008,-1.4,1.4);drag=[e.clientX,e.clientY];paint()});for(const ev of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(ev,()=>drag=null);cv.oncontextmenu=e=>e.preventDefault();cv.addEventListener('wheel',e=>{e.preventDefault();const dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?600:1);S.zoom=cl(S.zoom*Math.exp(-dy*.0015),.4,3);$('zoom').value=S.zoom;$('zoom-out').textContent=S.zoom.toFixed(2)+'×';paint()},{passive:false});cv.tabIndex=0;cv.onkeydown=e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();S.yaw+=(e.key==='ArrowLeft'?-.1:e.key==='ArrowRight'?.1:0);S.pitch=cl(S.pitch+(e.key==='ArrowUp'?-.1:e.key==='ArrowDown'?.1:0),-1.4,1.4);paint()}};
+let auxiliaryKey='',captionKey='',cameraFrame=0;
+function paint(cameraOnly=false){
+ if(!window.C)return;
+ if(cameraOnly===true&&isOrbital()){drawScene();return}
+ setup();
+ const ck=[kind,S.scene,S.orbital,S.hybridaxis,dimension(),S.view,S.render,S.surfaceLevel,C.theme].join(':');
+ if(ck!==captionKey){captionKey=ck;updateCaptions()}
+ if(dimension()<3)drawLower();else drawScene();
+ const ak=isOrbital()?[S.orbital,S.hybridaxis,S.plane,S.slice,S.view,C.theme,devicePixelRatio,S.view==='density'||S.view==='flow'?'stationary':S.time].join(':'):'';
+ if(!isOrbital()||ak!==auxiliaryKey){drawSlice();drawProfile();auxiliaryKey=ak}
+}
+function requestCameraPaint(){if(cameraFrame)return;cameraFrame=requestAnimationFrame(()=>{cameraFrame=0;paint(true)})}
+
+const cv=$('cv');cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(!drag)return;S.yaw-=(e.clientX-drag[0])*.008;S.pitch=cl(S.pitch-(e.clientY-drag[1])*.008,-1.4,1.4);drag=[e.clientX,e.clientY];requestCameraPaint()});for(const ev of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(ev,()=>drag=null);cv.oncontextmenu=e=>e.preventDefault();cv.addEventListener('wheel',e=>{e.preventDefault();const dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?600:1);S.zoom=cl(S.zoom*Math.exp(-dy*.0015),.4,3);$('zoom').value=S.zoom;$('zoom-out').textContent=S.zoom.toFixed(2)+'×';requestCameraPaint()},{passive:false});cv.tabIndex=0;cv.onkeydown=e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();S.yaw+=(e.key==='ArrowLeft'?-.1:e.key==='ArrowRight'?.1:0);S.pitch=cl(S.pitch+(e.key==='ArrowUp'?-.1:e.key==='ArrowDown'?.1:0),-1.4,1.4);paint()}};
 addEventListener('resize',()=>paint());addEventListener('themechange',()=>paint());document.addEventListener('visibilitychange',()=>last=0);
 function tick(now){const dt=last?Math.min(.05,(now-last)/1000):0;last=now;if(!S.paused&&!document.hidden)S.time+=dt*S.speed;if(!S.paused&&now-frame>65){paint();frame=now}requestAnimationFrame(tick)}
 
@@ -147,9 +168,12 @@ function updateCaptions(){
 
 // Extract a density isosurface from the analytic state; geometry is time independent.
 let orbitalSurfaceCache=null;
+const orbitalMeshes=new Map();
+let surfaceProjection=null;
 function orbitalSurface(){
  const key=[S.orbital,S.hybridaxis,S.surfaceLevel,extent].join(':');
  if(orbitalSurfaceCache?.key===key)return orbitalSurfaceCache;
+ if(orbitalMeshes.has(key)){orbitalSurfaceCache=orbitalMeshes.get(key);orbitalMeshes.delete(key);orbitalMeshes.set(key,orbitalSurfaceCache);return orbitalSurfaceCache}
  const n=orbital().n>=3?72:52,step=2*extent/n,size=n+1,values=new Float64Array(size**3),vertices=[],triangles=[];
  const index=(i,j,k)=>(i*size+j)*size+k;
  let peak=0;
@@ -175,20 +199,113 @@ function orbitalSurface(){
    else{const [a,b]=inside,[c,d]=outside,u=crossing(v[a],v[c]),w=crossing(v[a],v[d]),x=crossing(v[b],v[c]),y=crossing(v[b],v[d]);triangles.push([u,w,x],[w,y,x])}
   }
  }
- orbitalSurfaceCache={key,vertices,triangles,peak,level};return orbitalSurfaceCache;
+ const faces=triangles.map(ids=>({ids,normal:[0,1,2].map(a=>ids.reduce((sum,id)=>sum+vertices[id].normal[a],0)/3)}));
+ orbitalSurfaceCache={key,vertices,triangles,faces,peak,level};orbitalMeshes.set(key,orbitalSurfaceCache);
+ while(orbitalMeshes.size>3)orbitalMeshes.delete(orbitalMeshes.keys().next().value);
+ return orbitalSurfaceCache;
 }
+
+// GPU acceleration keeps the exact analytic mesh, per-face colors and lighting.
+// The original Canvas painter remains available when WebGL is unavailable.
+let orbitalGPU;
+function gpuOrbitalSurface(g,mesh){
+ if(orbitalGPU===false)return false;
+ try{
+  if(!orbitalGPU){
+   const canvas=document.createElement('canvas'),gl=canvas.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:false,preserveDrawingBuffer:false});
+   if(!gl){orbitalGPU=false;return false}
+   const vertex=`#version 300 es
+   precision highp float;
+   in vec3 position;in vec3 normal;in vec2 psi;
+   uniform vec4 camera;uniform vec2 phase;uniform float extent;uniform vec2 viewport;
+   out vec3 world;flat out vec2 amplitude;flat out float shade;
+   void main(){
+    float ca=cos(camera.x),sa=sin(camera.x),cp=cos(camera.y),sp=sin(camera.y);
+    vec3 q=position/extent;float a=q.x*ca+q.z*sa,b=-q.x*sa+q.z*ca;
+    vec2 pixel=vec2(450.+215.*camera.z*a,320.-215.*camera.z*(q.y*cp-b*sp));
+    gl_Position=vec4(pixel.x/450.-1.,1.-pixel.y/300.,0.,1.);
+    float na=normal.x*ca+normal.z*sa,nb=-normal.x*sa+normal.z*ca;
+    vec3 nv=vec3(na,normal.y*cp-nb*sp,normal.y*sp+nb*cp);
+    shade=clamp(.42+.58*abs(dot(nv,vec3(-.35,.65,-.68))),.35,1.);
+    amplitude=vec2(psi.x*phase.x-psi.y*phase.y,psi.x*phase.y+psi.y*phase.x);world=position;
+   }`;
+   const fragment=`#version 300 es
+   precision highp float;
+   in vec3 world;flat in vec2 amplitude;flat in float shade;
+   uniform int view;uniform bool lightTheme;uniform bool clipped;uniform int axis;uniform float cut;
+   uniform vec3 positiveColor;uniform vec3 negativeColor;
+   out vec4 outputColor;
+   vec3 hsl(float hue,float l){vec3 a=clamp(abs(mod(hue*6.+vec3(0.,4.,2.),6.)-3.)-1.,0.,1.);return l+.6*(a-.5)*(1.-abs(2.*l-1.));}
+   void main(){
+    if(clipped&&world[axis]>cut)discard;
+    vec3 base;
+    if(view==0||view==1)base=positiveColor;
+    else if(view==2||view==3)base=(view==2?amplitude.x:amplitude.y)>=0.?positiveColor:negativeColor;
+    else{float hue=floor(mod(atan(amplitude.y,amplitude.x)*180./3.141592653589793+360.,360.)+.5)/360.;base=hsl(hue,lightTheme?.43:.70);}
+    outputColor=vec4(base*(1.-(1.-shade)*.7),1.);
+   }`;
+   function compile(type,source){const shader=gl.createShader(type);gl.shaderSource(shader,source);gl.compileShader(shader);if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader));return shader}
+   const program=gl.createProgram();gl.attachShader(program,compile(gl.VERTEX_SHADER,vertex));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('Orbital shader link failed');gl.useProgram(program);
+   const buffer=gl.createBuffer(),indices=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indices);
+   for(const [name,size,offset]of [['position',3,0],['normal',3,12],['psi',2,24]]){const loc=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,size,gl.FLOAT,false,32,offset)}
+   const uniforms={};for(const name of ['camera','phase','extent','viewport','view','lightTheme','clipped','axis','cut','positiveColor','negativeColor'])uniforms[name]=gl.getUniformLocation(program,name);
+   orbitalGPU={canvas,gl,program,buffer,indices,uniforms,mesh:null,cameraKey:'',order:null};
+   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();orbitalGPU=false;surfaceProjection=null;requestCameraPaint()});
+  }
+  const r=orbitalGPU,{gl,uniforms:u}=r;
+  if(r.canvas.width!==g.canvas.width||r.canvas.height!==g.canvas.height){r.canvas.width=g.canvas.width;r.canvas.height=g.canvas.height}
+  gl.viewport(0,0,r.canvas.width,r.canvas.height);gl.useProgram(r.program);
+  if(r.mesh!==mesh){
+   const data=new Float32Array(mesh.triangles.length*3*8);let k=0;
+   for(const face of mesh.faces)for(const id of face.ids){const xyz=mesh.vertices[id].xyz,psi=mesh.vertices[face.ids[0]].psi;data.set([...xyz,...face.normal,...psi],k);k+=8}
+   gl.bindBuffer(gl.ARRAY_BUFFER,r.buffer);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);r.mesh=mesh;r.cameraKey='';
+  }
+  const key=[mesh.key,S.yaw,S.pitch].join(':');
+  if(key!==r.cameraKey){
+   const ca=Math.cos(S.yaw),sa=Math.sin(S.yaw),cp=Math.cos(S.pitch),sp=Math.sin(S.pitch),depth=mesh.vertices.map(v=>v.xyz[1]/extent*sp+(-v.xyz[0]*sa+v.xyz[2]*ca)/extent*cp);
+   const order=mesh.faces.map((face,i)=>({i,z:face.ids.reduce((sum,id)=>sum+depth[id],0)})).sort((a,b)=>b.z-a.z),indices=new Uint32Array(order.length*3);let k=0;
+   for(const {i}of order){indices[k++]=i*3;indices[k++]=i*3+1;indices[k++]=i*3+2}
+   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,r.indices);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,indices,gl.DYNAMIC_DRAW);r.cameraKey=key;r.count=indices.length;
+  }
+  const rgb=hex=>{const v=hex.trim().slice(1);return[0,2,4].map(i=>parseInt(v.slice(i,i+2),16)/255)};
+  gl.uniform4f(u.camera,S.yaw,S.pitch,S.zoom,0);gl.uniform2f(u.phase,Math.cos(S.time/(2*orbital().n**2)),Math.sin(S.time/(2*orbital().n**2)));gl.uniform1f(u.extent,extent);
+  gl.uniform1i(u.view,S.view==='density'?0:S.view==='flow'?1:S.view==='real'?2:S.view==='imag'?3:4);gl.uniform1i(u.lightTheme,C.theme==='light');
+  gl.uniform1i(u.clipped,S.clip);gl.uniform1i(u.axis,S.plane==='xy'?2:S.plane==='xz'?1:0);gl.uniform1f(u.cut,S.slice*extent);
+  gl.uniform3fv(u.positiveColor,rgb(C.acc));gl.uniform3fv(u.negativeColor,rgb(C.blue));
+  gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawElements(gl.TRIANGLES,r.count,gl.UNSIGNED_INT,0);
+  g.drawImage(r.canvas,0,0,900,600);return true;
+ }catch(error){console.warn('Orbital GPU fallback:',error.message);orbitalGPU=false;return false}
+}
+
 function drawOrbitalSurface(g){
  const mesh=orbitalSurface(),phase=cis(1,S.time/(2*orbital().n**2)),axis=S.plane==='xy'?2:S.plane==='xz'?1:0,cut=S.slice*extent;
- const projected=mesh.vertices.map(v=>project(...v.xyz));
- const faces=mesh.triangles.map(ids=>({ids,z:ids.reduce((sum,id)=>sum+projected[id][2],0)})).sort((a,b)=>b.z-a.z);
- const light=[-.35,.65,-.68],toCamera=n=>{const a=n[0]*Math.cos(S.yaw)+n[2]*Math.sin(S.yaw),b=-n[0]*Math.sin(S.yaw)+n[2]*Math.cos(S.yaw);return[a,n[1]*Math.cos(S.pitch)-b*Math.sin(S.pitch),n[1]*Math.sin(S.pitch)+b*Math.cos(S.pitch)]};
- for(const {ids}of faces){
-  let polygon=ids.map(i=>mesh.vertices[i].xyz);
-  if(S.clip){const clipped=[];for(let i=0;i<polygon.length;i++){const a=polygon[i],b=polygon[(i+1)%polygon.length],ain=a[axis]<=cut,bin=b[axis]<=cut;if(ain)clipped.push(a);if(ain!==bin){const f=(cut-a[axis])/(b[axis]-a[axis]);clipped.push(a.map((v,j)=>v+(b[j]-v)*f))}}polygon=clipped;if(polygon.length<3)continue}
-  const points=polygon.map(v=>project(...v)),normal=[0,1,2].map(a=>ids.reduce((sum,id)=>sum+mesh.vertices[id].normal[a],0)/3),nv=toCamera(normal),shade=cl(.42+.58*Math.abs(nv.reduce((sum,v,i)=>sum+v*light[i],0)),.35,1);
-  const psi=mul(mesh.vertices[ids[0]].psi,phase);
-  g.fillStyle=color(psi);g.beginPath();points.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill();
-  g.fillStyle='rgba(0,0,0,'+(1-shade)*.7+')';g.fill();
+ if(!gpuOrbitalSurface(g,mesh)){
+ // Retain every original face; cache camera-space paths, normals and painter order.
+ const projectionKey=[mesh.key,S.yaw,S.pitch,S.zoom,S.clip,S.plane,S.slice].join(':');
+ if(surfaceProjection?.key!==projectionKey){
+  const ca=Math.cos(S.yaw),sa=Math.sin(S.yaw),cp=Math.cos(S.pitch),sp=Math.sin(S.pitch),scale=215*S.zoom;
+  const fastProject=xyz=>{const x=xyz[0]/extent,y=xyz[1]/extent,z=xyz[2]/extent,a=x*ca+z*sa,b=-x*sa+z*ca;return[450+scale*a,320-scale*(y*cp-b*sp),y*sp+b*cp]};
+  const projected=mesh.vertices.map(v=>fastProject(v.xyz));
+  const faces=mesh.faces.map(face=>({face,z:face.ids.reduce((sum,id)=>sum+projected[id][2],0)})).sort((a,b)=>b.z-a.z),paths=[];
+  for(const {face}of faces){
+   const {ids,normal}=face;let points;
+   if(S.clip){let polygon=ids.map(i=>mesh.vertices[i].xyz),clipped=[];
+    for(let i=0;i<polygon.length;i++){const a=polygon[i],b=polygon[(i+1)%polygon.length],ain=a[axis]<=cut,bin=b[axis]<=cut;if(ain)clipped.push(a);if(ain!==bin){const f=(cut-a[axis])/(b[axis]-a[axis]);clipped.push(a.map((v,j)=>v+(b[j]-v)*f))}}
+    if(clipped.length<3)continue;points=clipped.map(fastProject);
+   }else points=ids.map(i=>projected[i]);
+   const a=normal[0]*ca+normal[2]*sa,b=-normal[0]*sa+normal[2]*ca,nv=[a,normal[1]*cp-b*sp,normal[1]*sp+b*cp],light=[-.35,.65,-.68];
+   const shade=cl(.42+.58*Math.abs(nv.reduce((sum,v,i)=>sum+v*light[i],0)),.35,1),path=new Path2D();
+   points.forEach((p,i)=>i?path.lineTo(p[0],p[1]):path.moveTo(p[0],p[1]));path.closePath();
+   paths.push({path,psi:mesh.vertices[ids[0]].psi,shadow:'rgba(0,0,0,'+(1-shade)*.7+')'});
+  }
+  surfaceProjection={key:projectionKey,paths};
+ }
+ const colors=new Map();
+ for(const face of surfaceProjection.paths){
+  const psi=mul(face.psi,phase),key=S.view==='density'||S.view==='flow'?'density':S.view==='real'?String(psi[0]>=0):S.view==='imag'?String(psi[1]>=0):String(((Math.atan2(psi[1],psi[0])*180/PI+360)%360).toFixed(0));
+  if(!colors.has(key))colors.set(key,color(psi));
+  g.fillStyle=colors.get(key);g.fill(face.path);g.fillStyle=face.shadow;g.fill(face.path);
+ }
  }
  if(S.view==='flow')for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){
   const xyz=slicePoint(i/3,j/3),v=current(...xyz),length=Math.hypot(...v);if(length<1e-10||norm(evaluate(...xyz))<mesh.peak*.002)continue;
