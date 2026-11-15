@@ -102,7 +102,7 @@ foot a{color:var(--acc);text-decoration:none}
     <div class="side">
       <div class="card">
         <h3>Function (type it, like Desmos)</h3>
-        <div class="fin"><input type="text" id="fIn" value="sin(x)+2" spellcheck="false">
+        <div class="fin"><input type="text" aria-label="Function expression" id="fIn" value="sin(x)+2" spellcheck="false">
           <button id="bGo">Plot</button></div>
         <div class="err" id="err"></div>
         <div class="seg">
@@ -111,20 +111,20 @@ foot a{color:var(--acc);text-decoration:none}
           <button data-f="3exp(-x^2/4)">gauss</button>
           <button data-f="x^3/16-x/2">odd</button>
         </div>
-        <div class="ctl"><label><span>number of rectangles N</span><b id="rN">N = 8</b></label>
+        <div class="ctl"><label for="sN"><span>number of rectangles N</span><b id="rN">N = 8</b></label>
           <input type="range" id="sN" min="1" max="300" value="8"></div>
         <div class="seg" style="margin-top:2px">
           <button id="mL">left</button>
           <button id="mM" class="on">midpoint</button>
           <button id="mR">right</button>
         </div>
-        <p class="hint">Drag the amber walls on the canvas to move a and b. Area below the axis
+        <div class="fin"><label for="bound-a">a <input id="bound-a" type="number" min="-6.1" max="6.1" step="0.1" style="width:90px" value="-3"></label><label for="bound-b">b <input id="bound-b" type="number" min="-6.1" max="6.1" step="0.1" style="width:90px" value="4"></label></div><p class="hint" id="integral-status" role="status"></p><p class="hint">Drag the amber walls on the canvas to move a and b. Area below the axis
         counts negative and is shown in red: the integral is a signed sum, not a paint bucket.</p>
       </div>
       <div class="card">
         <h3>Readout</h3>
         <div class="read">
-          <div class="r"><span class="k">exact &int;&#8336;&#7495; f dx</span><span class="v acc" id="oI">?</span></div>
+          <div class="r"><span class="k">numerical reference ∫ f dx</span><span class="v acc" id="oI">?</span></div>
           <div class="r"><span class="k">rectangle total &Sigma;</span><span class="v blue" id="oS">?</span></div>
           <div class="r"><span class="k">difference |&int; &minus; &Sigma;|</span><span class="v amber" id="oD">?</span></div>
           <div class="r"><span class="k">same, at double N</span><span class="v" id="oD2">?</span></div>
@@ -132,17 +132,12 @@ foot a{color:var(--acc);text-decoration:none}
       </div>
       <div class="mis">
         <p class="mk">The misconception this kills</p>
-        <p>Integration is not an area <i>formula</i> that exists by magic; the integral <b>is</b>
-        the limit of these rectangle totals. Right now the gap is
-        <span class="live" id="oLive">?</span>; double N and it falls to roughly half (midpoint
-        rule: a quarter). Push N to 300 and the two numbers become one. Every &int; you will
-        ever write is shorthand for exactly this stampede of rectangles.</p>
+        <p id="integral-explanation">Rectangle sums approximate the integral when it exists. Compare the measured errors at N and 2N; convergence rates depend on smoothness and the sampling rule. A finite rectangle count does not guarantee equality.</p>
       </div>
     </div>
   </div>
 
-  <foot><details class="method-notes"><summary>Model notes &amp; numerical methods <span>+</span></summary><div class="method-body">Mathematics: exact value by composite Simpson on 4,000 subintervals (error far below the last
-    printed digit for these smooth functions); rectangle totals by left, midpoint, or right rule.
+  <foot><details class="method-notes"><summary>Model notes &amp; numerical methods <span>+</span></summary><div class="method-body">Mathematics: numerical reference by composite Simpson on 4,000 subintervals, compared with 2,000 panels as a stability check, not an error bound. Singularity checks inspect denominators, negative powers and tangent poles; finite sampling cannot prove integrability or find every singularity. Unsupported improper integrals are not assigned a finite reference. Rectangle totals use left, midpoint, or right sampling.
     Parser supports + &minus; * / ^ ( ), implicit products, sin cos tan atan exp ln sqrt sinh cosh
     tanh, pi and e.</div></details><div class="atlas-bottom"><a href="index.html#explore">← Back to the collection</a><span>VISUALIZATION APP / EXPERIMENT 14</span></div></foot>
 </div>
@@ -249,6 +244,27 @@ function riemann(N){
   return s;
 }
 
+
+let referenceCache=null;
+function integralReference(){
+ const key=[S.txt,S.a,S.b].join(':');if(referenceCache?.key===key)return referenceCache;
+ let issue='';const lo=S.a,hi=S.b;
+ function crosses(fn){let prev=fn(lo);if(!Number.isFinite(prev)||Math.abs(prev)<1e-12)return true;
+  for(let i=1;i<=2048;i++){const val=fn(lo+(hi-lo)*i/2048);if(!Number.isFinite(val)||Math.abs(val)<1e-12||val*prev<0)return true;prev=val;}return false;}
+ function inspect(n){if(!n||issue)return;
+  if(n.t==='bin'&&n.op==='/'&&crosses(x=>evalN(n.b,x)))issue='A denominator is zero in this interval. A finite integral cannot be certified; removable singularities and improper limits require separate analysis.';
+  if(n.t==='bin'&&n.op==='^'&&n.b.t==='num'&&n.b.v<0&&crosses(x=>evalN(n.a,x)))issue='A negative power reaches zero in this interval. Improper integration is not supported.';
+  if(n.t==='call'&&n.fn==='tan'&&crosses(x=>Math.cos(evalN(n.a,x))))issue='A tangent pole lies in this interval; no finite numerical reference is shown.';
+  inspect(n.a);inspect(n.b);
+ }
+ if(S.ast)inspect(S.ast);else issue='Enter a valid function.';
+ if(S.txt.replace(/\s/g,'')==='1/x'&&lo<=0&&hi>=0)issue='1/x has a pole at x = 0. This improper integral diverges; a Cauchy principal value is a different quantity.';
+ if(!issue){for(let i=0;i<=2048;i++)if(!Number.isFinite(F(lo+(hi-lo)*i/2048))){issue='The function is not finite throughout the sampled interval. Integrability is unconfirmed; no finite reference is shown.';break;}}
+ let value=NaN;
+ if(!issue){const a=simpson(lo,hi,2000),b=simpson(lo,hi,4000);if(Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=1e-6*(1+Math.abs(b)))value=b;else issue='Numerical refinement is unstable. Integrability is unconfirmed; no reference or error is shown.';}
+ return referenceCache={key,value,issue};
+}
+
 function draw(){
   const{g,W,H}=fit();
   const X=x=>(x-V.xmin)/(V.xmax-V.xmin)*W;
@@ -301,14 +317,14 @@ function draw(){
 
   /* readout */
   document.getElementById("err").textContent=S.err||"";
-  if(S.ast){
-    const I=simpson(S.a,S.b,4000),R1=riemann(S.N),R2=riemann(S.N*2);
-    document.getElementById("oI").textContent=fmt(I);
-    document.getElementById("oS").textContent=fmt(R1);
-    document.getElementById("oD").textContent=fmt(Math.abs(I-R1));
-    document.getElementById("oD2").textContent=fmt(Math.abs(I-R2));
-    document.getElementById("oLive").textContent=fmt(Math.abs(I-R1));
-  }
+  const ref=integralReference(),I=ref.value,R1=S.ast?riemann(S.N):NaN,R2=S.ast?riemann(S.N*2):NaN;
+  document.getElementById("oI").textContent=fmt(I);
+  document.getElementById("oS").textContent=fmt(R1);
+  document.getElementById("oD").textContent=fmt(Math.abs(I-R1));
+  document.getElementById("oD2").textContent=fmt(Math.abs(I-R2));
+  document.getElementById("integral-status").textContent=ref.issue||'Numerical estimate · Simpson refinement is stable at the displayed precision; this is not a proof of integrability.';
+  document.getElementById("integral-explanation").textContent=ref.issue?'The displayed rectangle total is a finite sampled sum, not a finite value for this integral. Reference-dependent errors are withheld.':`At N = ${S.N}, the measured difference from the numerical reference is ${fmt(Math.abs(I-R1))}; at 2N it is ${fmt(Math.abs(I-R2))}. Smooth functions often converge faster with midpoint sampling, but finite N does not guarantee equality.`;
+  document.getElementById('bound-a').value=+S.a.toFixed(3);document.getElementById('bound-b').value=+S.b.toFixed(3);
 }
 
 /* interaction */
@@ -351,6 +367,7 @@ document.querySelectorAll(".seg button[data-f]").forEach(b=>b.addEventListener("
   this.classList.add("on");recompile();draw();
 }));
 window.addEventListener("resize",draw);
+for(const id of ['bound-a','bound-b'])document.getElementById(id).addEventListener('change',e=>{const v=Number(e.target.value);if(e.target.value===''||!Number.isFinite(v)){draw();return;}if(id==='bound-a')S.a=Math.max(-6.1,Math.min(S.b-.2,v));else S.b=Math.min(6.1,Math.max(S.a+.2,v));draw();});
 recompile();draw();
 </script>
 </body>

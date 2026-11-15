@@ -107,18 +107,14 @@ foot a{color:var(--acc);text-decoration:none}
         <h3>Readout</h3>
         <div class="read">
           <div class="r"><span class="k">peak of the sum</span><span class="v acc" id="oMax">0.000</span></div>
-          <div class="r"><span class="k">square target height</span><span class="v">1.000</span></div>
+          <div class="r"><span class="k">square reference height</span><span class="v">1.000</span></div>
           <div class="r"><span class="k">overshoot, % of the jump</span><span class="v amber" id="oOver">&ndash;</span></div>
-          <div class="r"><span class="k">theory, first harmonic 4/&pi;</span><span class="v">1.273</span></div>
+          <div class="r"><span class="k">square reference, first harmonic 4/&pi;</span><span class="v">1.273</span></div>
         </div>
       </div>
       <div class="mis">
         <p class="mk">The misconception this kills</p>
-        <p>Adding more waves does not smooth the overshoot away. On the square preset the sum
-        spikes to <span class="live" id="oLive">?</span> beside every jump, an overshoot of about
-        9 percent of the jump size, and adding harmonics only makes the spike <b>narrower</b>, never shorter.
-        That stubborn 9 percent is the Gibbs phenomenon: a perfectly sharp corner genuinely
-        needs infinitely many smooth waves.</p>
+        <p id="wave-explanation"></p>
       </div>
     </div>
   </div>
@@ -234,7 +230,7 @@ function draw(){
   /* readouts */
   document.getElementById("oMax").textContent=fmt(mx);
   document.getElementById("oOver").textContent=preset==="square"?("+"+over.toFixed(1)+"%"):"–";
-  document.getElementById("oLive").textContent=fmt(mx);
+  document.getElementById('wave-explanation').textContent=preset==='square'?`The square-wave sum peaks at ${fmt(mx)}. At a jump discontinuity, the limiting Gibbs overshoot is about 8.95% of the jump height. Increasing the harmonic count narrows this region; it does not remove the limiting overshoot.`:preset==='triangle'?`The triangle wave is continuous with sharp corners. Its coefficients decay as 1/n². The current peak is ${fmt(mx)}; the fixed 8.95% jump overshoot does not apply to this continuous target.`:preset==='sawtooth'?'The sawtooth has jump discontinuities. A finite Fourier sum rounds each jump and produces Gibbs oscillations. The overshoot readout above is reserved for the square reference.':'Each coefficient controls one smooth sine wave. The square-wave reference values are not predictions for this custom combination.';
 }
 
 function setPreset(name,btn){

@@ -96,17 +96,17 @@ foot a{color:var(--acc);text-decoration:none}
     <div class="side">
       <div class="card">
         <h3>Controls</h3>
-        <div class="ctl"><label><span>central kinetic energy E₀</span><b id="rE">E = 1.00</b></label>
+        <div class="ctl"><label for="sE"><span>central kinetic energy E₀</span><b id="rE">E = 1.00</b></label>
           <input type="range" id="sE" min="20" max="450" value="100"></div>
-        <div class="ctl"><label><span>barrier height V&#8320;</span><b id="rV">V&#8320; = 2.00</b></label>
+        <div class="ctl"><label for="sV"><span>barrier height V&#8320;</span><b id="rV">V&#8320; = 2.00</b></label>
           <input type="range" id="sV" min="50" max="600" value="200"></div>
-        <div class="ctl"><label><span>barrier width w</span><b id="rW">w = 2.0</b></label>
+        <div class="ctl"><label for="sW"><span>barrier width w</span><b id="rW">w = 2.0</b></label>
           <input type="range" id="sW" min="5" max="60" value="20"></div>
-        <div class="ctl"><label class="tog"><input type="checkbox" id="tLog"> log axis (see the exponential)</label></div>
+        <div class="ctl"><label class="tog"><input type="checkbox" id="tLog"> log axis (probability density)</label></div>
         <button class="btn" id="bRe">&#8635; Relaunch the packet</button>
         <button class="btn" id="bGo">Pause</button>
         <p class="hint">The faint blue curve is Re&thinsp;&psi;; teal is |&psi;|&sup2;. On the log
-        axis the dashed red guide has slope &minus;2&kappa;: the wave inside the wall follows it.</p>
+        axis, a dashed red −2κ guide appears only for E₀ &lt; V₀. It is a monochromatic evanescent reference, not an exact transient-packet envelope.</p>
       </div>
       <div class="card">
         <h3>Readout</h3>
@@ -119,11 +119,7 @@ foot a{color:var(--acc);text-decoration:none}
       </div>
       <div class="card"><h3>Probability ledger</h3><div class="read" id="ledger"></div><label class="tog"><input type="checkbox" id="absorber" checked> Absorbing boundary layers</label><p class="hint">Left-side probability includes the incoming packet. It becomes reflected probability only after the packet has separated. The absorbed budget tracks removed density, not missing probability.</p></div><div class="mis">
         <p class="mk">The misconception this kills</p>
-        <p>The particle does not "jump over" the wall &mdash; it has no extra energy to borrow.
-        The wave <b>extends into</b> the classically forbidden region. The current right-side probability is
-        <span class="live" id="oLive">?</span>. For an opaque barrier the leading exponential depends on width as exp(−2κw); the exact prefactor and the packet energy spread matter. This that
-        brutal sensitivity is why alpha decay half-lives span 30 orders of magnitude, why the
-        sun can fuse protons at a mere 15 million kelvin, and why your flash drive remembers.</p>
+        <p id="tunneling-explanation"></p>
       </div>
     </div>
   </div>
@@ -314,7 +310,7 @@ function draw(){
       g.fillStyle=C.hot;g.textAlign="left";
       g.fillText("slope −2κ",X(XB+S.w)+6,YL(l0+slope*S.w));
     }
-    g.fillStyle=C.acc;g.textAlign="left";g.fillText("log₁₀ |ψ|²  — exponential decay = straight line",8,16);
+    g.fillStyle=C.acc;g.textAlign="left";g.fillText("log₁₀ |ψ|² — probability density",8,16);
   }
   g.fillStyle=C.dim;g.textAlign="center";g.fillText("x",W/2,H-8);
 
@@ -322,11 +318,13 @@ function draw(){
   const under=S.V0>S.E;
   const kap=under?Math.sqrt(2*(S.V0-S.E)):NaN;
   const Tp=exactTransmission(S.E,S.V0,S.w);
-  document.getElementById("oK").textContent=under?kap.toFixed(3):"— (over the barrier)";
+  const atThreshold=Math.abs(S.E-S.V0)<1e-9;
+  document.getElementById('oK').textContent=under?kap.toFixed(3):atThreshold?'0 (barrier threshold)':'not applicable (over the barrier)';
+  document.getElementById('tunneling-explanation').textContent=(under?'The central energy E₀ is below the barrier: a monochromatic component has an evanescent field inside the barrier and can transmit through a finite width.':atThreshold?'The central energy equals the barrier height. This is the threshold limit, not exponential attenuation with a positive κ.':'The central energy is above the barrier: the monochromatic field oscillates inside it. Reflection can still occur, and certain widths give resonant transmission.')+' The packet has an energy spread. The probability currently to the right is time-dependent and is not an asymptotic transmission measurement until the scattered packet separates.';
   document.getElementById("oTp").textContent=fmtE(Tp);
   document.getElementById("oTm").textContent=fmtE(pT);
   document.getElementById("oRm").textContent=fmtE(pR);
-  document.getElementById("oLive").textContent=fmtE(pT);
+  
   document.getElementById('ledger').innerHTML=[['Time',S.time.toFixed(2)],['Present norm',nrm.toFixed(6)],['Inside barrier',Math.max(0,nrm-pR-pT).toFixed(6)],['Absorbed budget',Math.max(0,1-nrm).toFixed(6)],['Mean initial kinetic energy',(S.E+1/(8*1.8**2)).toFixed(4)]].map(([k,v])=>`<div class="r"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
 }
 

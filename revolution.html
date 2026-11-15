@@ -97,7 +97,7 @@ foot a{color:var(--acc);text-decoration:none}
       <div class="eq"><span class="lbl">The defining equation</span>
         <span class="fx">\(\displaystyle V = \pi \int_a^b [f(x)]^2\,dx \)
         <span class="mutx">· disc sum \(\displaystyle \sum_{k=1}^{n} \pi\,[f(x_k)]^2\,\Delta x \) · washer with a hole of radius c:
-        \(\displaystyle V=\pi\int_a^b \big|[f(x)]^2-c^2\big|\,dx \)</span></span>
+        \(\displaystyle V=\pi\int_a^b \max([f(x)]^2-c^2,0)\,dx \)</span></span>
       </div>
     </div>
     <div class="side">
@@ -117,19 +117,19 @@ foot a{color:var(--acc);text-decoration:none}
           <button data-m="disc" class="on">Solid (discs)</button>
           <button data-m="washer">Washer (hole c)</button>
         </div>
-        <div class="ctl"><label><span>lower bound</span><b id="rA">a = 0.00</b></label>
+        <div class="ctl"><label for="sA"><span>lower bound</span><b id="rA">a = 0.00</b></label>
           <input type="range" id="sA" min="0" max="350" value="0"></div>
-        <div class="ctl"><label><span>upper bound</span><b id="rB">b = 4.00</b></label>
+        <div class="ctl"><label for="sB"><span>upper bound</span><b id="rB">b = 4.00</b></label>
           <input type="range" id="sB" min="50" max="400" value="400"></div>
-        <div class="ctl"><label><span>number of discs</span><b id="rN">n = 8</b></label>
+        <div class="ctl"><label for="sN"><span>number of discs</span><b id="rN">n = 8</b></label>
           <input type="range" id="sN" min="2" max="80" value="8" step="1"></div>
-        <div class="ctl"><label><span>rotation of the profile</span><b id="rR">φ = 50°</b></label>
+        <div class="ctl"><label for="sR"><span>rotation of the profile</span><b id="rR">φ = 50°</b></label>
           <input type="range" id="sR" min="0" max="360" value="50" step="1"></div>
-        <div class="ctl off" id="cC"><label><span>hole radius (washer)</span><b id="rC">c = 0.60</b></label>
+        <div class="ctl off" id="cC"><label for="sC"><span>hole radius (washer)</span><b id="rC">c = 0.60</b></label>
           <input type="range" id="sC" min="0" max="250" value="60"></div>
         <button class="btn" id="bRe">&#8635; Replay</button>
         <p class="hint">Supported: + − * / ^ ( ), implicit products, sin cos tan atan exp ln sqrt sinh cosh
-        tanh, pi and e. The radius used is |f(x)|.</p>
+        tanh, pi and e. The radius used is |f(x)|. A hole removes material only where the outer radius exceeds c. Non-finite sampled functions receive no numerical reference.</p>
       </div>
       <div class="card">
         <h3>Solved live</h3>
@@ -137,16 +137,13 @@ foot a{color:var(--acc);text-decoration:none}
       </div>
       <div class="mis">
         <p class="mk">The misconception this kills</p>
-        <p>"Twice the height, twice the volume." No: a disc's volume goes with the <b>square</b> of its
-        radius, \( \pi r^2\,\Delta x \), so doubling \( f \) everywhere multiplies every disc, and the whole
-        solid, by four, not two. Recomputing the integral right now with \( 2f \) in place of \( f \)
-        multiplies V by <span class="live" id="oLive">?</span>.</p>
+        <p id="volume-explanation">For a solid, doubling all radii quadruples the volume. With a fixed hole, the scale factor depends on which cross-sections survive.</p>
       </div>
     </div>
   </div>
 
-  <foot><details class="method-notes"><summary>Model notes &amp; numerical methods <span>+</span></summary><div class="method-body">Mathematics: the disc sum uses midpoints \( x_k=a+(k-\tfrac12)\Delta x \); the exact volume is
-    \( \pi\int_a^b |f^2-c^2|\,dx \) by composite Simpson with 2000 panels (error \( O(h^4) \) on smooth
+  <foot><details class="method-notes"><summary>Model notes &amp; numerical methods <span>+</span></summary><div class="method-body">Mathematics: the disc sum uses midpoints \( x_k=a+(k-\tfrac12)\Delta x \); the numerical reference is
+    \( \pi\int_a^b \max(f^2-c^2,0)\,dx \) by composite Simpson with 2000 panels (error \( O(h^4) \) on smooth
     stretches); the picture is an oblique orthographic projection with the axis of revolution horizontal
     and each disc drawn as an ellipse. One file of vanilla JavaScript, no libraries beyond the shared
     KaTeX layer, no network.</div></details><div class="atlas-bottom"><a href="index.html#explore">← Back to the collection</a><span>VISUALIZATION APP / EXPERIMENT 22</span></div></foot>
@@ -243,14 +240,14 @@ const S={txt:"sqrt(x)",ast:null,err:"",a:0,b:4,n:8,rot:50,c:0.6,mode:"disc",t:0,
 function F(x){try{const v=evalNum(S.ast,x);return isFinite(v)?v:NaN;}catch(e){return NaN;}}
 const R=x=>{const v=Math.abs(F(x));return isFinite(v)?v:0;};
 const hole=()=>S.mode==="washer"?S.c:0;
-function integrand(x,scale){const r=scale*R(x),c=hole();return Math.PI*Math.abs(r*r-c*c);}
+function integrand(x,scale){const r=scale*R(x),c=hole();return Math.PI*Math.max(r*r-c*c,0);}
 function simpson(scale){
-  const N=2000,h=(S.b-S.a)/N;let s=integrand(S.a,scale)+integrand(S.b,scale);
+  const N=2000,h=(S.b-S.a)/N;for(let i=0;i<=N;i++)if(!Number.isFinite(F(S.a+i*h)))return NaN;let s=integrand(S.a,scale)+integrand(S.b,scale);
   for(let i=1;i<N;i++)s+=(i%2?4:2)*integrand(S.a+i*h,scale);
   return s*h/3;
 }
 function discSum(){
-  const dx=(S.b-S.a)/S.n;let s=0;
+  const dx=(S.b-S.a)/S.n;for(let i=0;i<=2000;i++)if(!Number.isFinite(F(S.a+(S.b-S.a)*i/2000)))return NaN;let s=0;
   for(let k=0;k<S.n;k++)s+=integrand(S.a+(k+0.5)*dx,1)*dx;
   return s;
 }
@@ -290,12 +287,13 @@ function draw(){
   if(S.ast){
     /* end caps hint at the whole solid */
     g.strokeStyle=C.dim;g.lineWidth=1;g.setLineDash([3,3]);
-    ell(S.a,R(S.a));g.stroke();ell(S.b,R(S.b));g.stroke();g.setLineDash([]);
+    for(const x of [S.a,S.b])if(R(x)>hole()){ell(x,R(x));g.stroke();}g.setLineDash([]);
 
     /* swept surface: faint longitudinal profiles from 0 to phi, then the two live profiles */
     const prof=(ang,col,wd)=>{
       g.strokeStyle=col;g.lineWidth=wd;g.beginPath();let pen=false;
       for(let i=0;i<=160;i++){const x=S.a+(S.b-S.a)*i/160,r=R(x);
+        if(!Number.isFinite(r)||r<=hole()){pen=false;continue;}
         const[px,py]=P(x,r*Math.cos(ang),r*Math.sin(ang));pen?g.lineTo(px,py):g.moveTo(px,py);pen=true;}
       g.stroke();
     };
@@ -304,12 +302,14 @@ function draw(){
     /* the discs, sweeping in one by one */
     for(let k=0;k<cvis;k++){
       const xk=S.a+(k+0.5)*dx,r=R(xk),x1=xk-dx/2,x2=xk+dx/2,last=k===cvis-1&&cvis<S.n;
+      if(r<=hole())continue;
       const[t1x,t1y]=P(x1,r,0),[t2x,t2y]=P(x2,r,0),[b1x,b1y]=P(x1,-r,0),[b2x,b2y]=P(x2,-r,0);
-      g.fillStyle=C.accA+"0.18)";g.beginPath();g.moveTo(t1x,t1y);g.lineTo(t2x,t2y);g.lineTo(b2x,b2y);g.lineTo(b1x,b1y);g.closePath();g.fill();
+      g.fillStyle=C.accA+"0.18)";
+      for(const [upper,lower] of (hole()>0?[[r,hole()],[-hole(),-r]]:[[r,-r]])){const a=P(x1,upper,0),b=P(x2,upper,0),c=P(x2,lower,0),d=P(x1,lower,0);g.beginPath();g.moveTo(...a);g.lineTo(...b);g.lineTo(...c);g.lineTo(...d);g.closePath();g.fill();}
       g.strokeStyle=C.accA+"0.5)";g.lineWidth=1;g.beginPath();g.moveTo(t1x,t1y);g.lineTo(t2x,t2y);g.stroke();
       g.beginPath();g.moveTo(b1x,b1y);g.lineTo(b2x,b2y);g.stroke();
-      ell(x2,r);g.fillStyle=C.accA+"0.28)";g.fill();g.strokeStyle=last?C.amber:C.acc;g.lineWidth=last?2:1.2;g.stroke();
-      if(S.mode==="washer"&&S.c>0){ell(x2,Math.min(S.c,r));g.fillStyle=C.hotA+"0.25)";g.fill();g.strokeStyle=C.hot;g.lineWidth=1;g.stroke();}
+      ell(x2,r);if(hole()>0){const [cx,cy]=P(x2,0,0);g.ellipse(cx,cy,Math.max(.01,hole()*SZ),Math.max(.01,hole()*SY),0,0,2*Math.PI);}g.fillStyle=C.accA+"0.28)";g.fill('evenodd');g.strokeStyle=last?C.amber:C.acc;g.lineWidth=last?2:1.2;g.stroke();
+      if(S.mode==="washer"&&S.c>0){ell(x2,Math.min(S.c,r));g.strokeStyle=C.hot;g.lineWidth=1;g.stroke();}
     }
     /* the generating curve (phi = 0) and its spun copy at phi and phi + pi */
     g.strokeStyle=C.dim;g.lineWidth=1.2;g.beginPath();let pen=false;
@@ -343,15 +343,15 @@ function draw(){
   const Vd=S.ast?discSum():NaN,Ve=S.ast?simpson(1):NaN,V2=S.ast?simpson(2):NaN;
   rows([
     ["Δx = (b − a)/n",fmt(dx,4)],
-    ["disc sum Σ π f(xₖ)² Δx",fmt(Vd,4),"acc"],
-    ["exact V = π∫f² dx",fmt(Ve,4),"amber"],
+    ["cross-section sum Σ A(xₖ) Δx",fmt(Vd,4),"acc"],
+    ["numerical reference V",fmt(Ve,4),"amber"],
     ["error |sum − V|",isFinite(Vd)?Math.abs(Vd-Ve).toExponential(2):"—","hot"],
     ["relative error",isFinite(Vd)&&Ve>0?fmt(100*Math.abs(Vd-Ve)/Ve,3)+" %":"—","hot"],
     ["max radius of the solid",fmt(rmax,4),"blue"],
     ["V with 2f instead of f",fmt(V2,4)],
     [S.mode==="washer"?"hole radius c":"hole radius c (solid)",S.mode==="washer"?fmt(S.c,2):"0"]
   ]);
-  document.getElementById("oLive").textContent=Ve>0?fmt(V2/Ve,3)+"×":"—";
+  document.getElementById('volume-explanation').textContent=S.mode==='washer'?`A(x) = π max(|f(x)|² − c², 0). The cylinder removes material; where c ≥ |f(x)| no cross-section remains. Keeping c fixed while doubling f gives ${Ve>0?fmt(V2/Ve,3)+'× the numerical volume':'an undefined ratio because the current volume is zero'}.`:'For a solid, A(x) = π|f(x)|². Doubling every radius multiplies the volume by four. This also applies to a washer only when both inner and outer radii double.';
 }
 
 /* ---------- animation loop ---------- */

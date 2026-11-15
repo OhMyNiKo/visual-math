@@ -113,20 +113,20 @@ html[data-theme="light"] .v.violet{color:#795baf}
           <button data-v="cross">Cross product</button>
         </div>
         <div class="two">
-          <div class="ctl"><label><span>aₓ</span><b id="rAx">3.00</b></label>
+          <div class="ctl"><label for="sAx"><span>aₓ</span><b id="rAx">3.00</b></label>
             <input type="range" id="sAx" min="-500" max="500" value="300"></div>
-          <div class="ctl"><label><span>a_y</span><b id="rAy">1.00</b></label>
+          <div class="ctl"><label for="sAy"><span>a_y</span><b id="rAy">1.00</b></label>
             <input type="range" id="sAy" min="-500" max="500" value="100"></div>
-          <div class="ctl"><label><span>bₓ</span><b id="rBx">1.50</b></label>
+          <div class="ctl"><label for="sBx"><span>bₓ</span><b id="rBx">1.50</b></label>
             <input type="range" id="sBx" min="-500" max="500" value="150"></div>
-          <div class="ctl"><label><span>b_y</span><b id="rBy">3.00</b></label>
+          <div class="ctl"><label for="sBy"><span>b_y</span><b id="rBy">3.00</b></label>
             <input type="range" id="sBy" min="-500" max="500" value="300"></div>
-          <div class="ctl"><label><span>a_z (3-D only)</span><b id="rAz">0.00</b></label>
+          <div class="ctl"><label for="sAz"><span>a_z (3-D only)</span><b id="rAz">0.00</b></label>
             <input type="range" id="sAz" min="-500" max="500" value="0"></div>
-          <div class="ctl"><label><span>b_z (3-D only)</span><b id="rBz">0.00</b></label>
+          <div class="ctl"><label for="sBz"><span>b_z (3-D only)</span><b id="rBz">0.00</b></label>
             <input type="range" id="sBz" min="-500" max="500" value="0"></div>
         </div>
-        <div class="ctl"><label><span>view yaw (drag 3-D panel)</span><b id="rY">ψ = −35°</b></label>
+        <div class="ctl"><label for="sY"><span>view yaw (drag 3-D panel)</span><b id="rY">ψ = −35°</b></label>
           <input type="range" id="sY" min="-180" max="180" value="-35" step="1"></div>
         <p class="hint">Drag the arrowheads in the left panel to move a and b; the sliders do the same
         thing with numbers. z-components only show in the 3-D panel.</p>
@@ -244,8 +244,8 @@ function drawDot(g,x0,y0,w,h){
   /* drag handles */
   [[a,C.acc],[b,C.ink]].forEach(([v,c])=>{g.strokeStyle=c;g.lineWidth=1;g.setLineDash([2,2]);
     g.beginPath();g.arc(X(v[0]),Y(v[1]),14,0,7);g.stroke();g.setLineDash([]);});
-  g.fillStyle=C.dim;g.textAlign="left";g.fillText("dot product · plane view (drag the tips)",x0+8,y0+14);
-  g.fillStyle=col;g.fillText("a·b = "+fmt(ab,2)+(right?"  right angle":ab>0?"  acute":ab<0?"  obtuse":""),x0+8,y0+28);
+  g.fillStyle=C.dim;g.textAlign="left";g.fillText("dot product · xy projections (drag the tips)",x0+8,y0+14);
+  g.fillStyle=col;g.fillText("a_xy·b_xy = "+fmt(ab,2)+(right?"  right angle":ab>0?"  acute":ab<0?"  obtuse":""),x0+8,y0+28);
   g.restore();
   S.lay=Object.assign(S.lay||{},{dot:{x0,y0,w,h,s,cx,cy}});
   return{ab,na,nb,th};
@@ -310,20 +310,21 @@ function draw(){
   const a=S.a,b=S.b,ab=dot(a,b),na=norm(a),nb=norm(b),c=cross(a,b),nc=norm(c);
   const th=(na>1e-9&&nb>1e-9)?Math.atan2(nc,ab):NaN,deg=th*180/Math.PI;
   const kind=!isFinite(th)?"undefined (zero vector)":Math.abs(deg-90)<0.5?"right angle":ab>0?"acute":"obtuse";
+  const axy=Math.hypot(a[0],a[1]),bxy=Math.hypot(b[0],b[1]),dotxy=a[0]*b[0]+a[1]*b[1],thetaxy=axy*bxy>1e-12?Math.acos(Math.max(-1,Math.min(1,dotxy/(axy*bxy))))*180/Math.PI:NaN;
   rows([
+    ['xy · a·b',fmt(dotxy,3)],['xy · θ',isFinite(thetaxy)?fmt(thetaxy,2)+'°':'undefined (zero projection)'],['xy · signed projection on b',bxy>1e-9?fmt(dotxy/bxy,3):'undefined'],
     ["a",`(${fmt(a[0],2)}, ${fmt(a[1],2)}, ${fmt(a[2],2)})`,"acc"],
     ["b",`(${fmt(b[0],2)}, ${fmt(b[1],2)}, ${fmt(b[2],2)})`],
-    ["a·b (a scalar)",fmt(ab,3),kind==="right angle"?"blue":ab>0?"acc":"hot"],
-    ["|a|, |b|",fmt(na,3)+", "+fmt(nb,3)],
-    ["|a||b|cos θ",isFinite(th)?fmt(na*nb*Math.cos(th),3):"—"],
-    ["θ",isFinite(th)?fmt(deg,2)+"° ("+kind+")":"—",kind==="right angle"?"blue":ab>0?"acc":"hot"],
-    ["projection (a·b)/|b|",nb>1e-9?fmt(ab/nb,3):"—","amber"],
+    ["3D · a·b (a scalar)",fmt(ab,3),kind==="right angle"?"blue":ab>0?"acc":"hot"],
+    ["3D · |a|, |b|",fmt(na,3)+", "+fmt(nb,3)],
+    ["3D · |a||b|cos θ",isFinite(th)?fmt(na*nb*Math.cos(th),3):"—"],
+    ["3D · θ",isFinite(th)?fmt(deg,2)+"° ("+kind+")":"—",kind==="right angle"?"blue":ab>0?"acc":"hot"],
+    ["3D · projection (a·b)/|b|",nb>1e-9?fmt(ab/nb,3):"—","amber"],
     ["a×b (a vector)",`(${fmt(c[0],2)}, ${fmt(c[1],2)}, ${fmt(c[2],2)})`,"violet"],
     ["|a×b| = area = |a||b|sin θ",fmt(nc,3),"blue"],
     ["(a×b)·a, (a×b)·b",fmt(dot(c,a),2)+", "+fmt(dot(c,b),2)]
   ]);
-  document.getElementById("oLive").textContent=isFinite(th)?
-    "θ = "+fmt(deg,1)+"°, a·b = "+fmt(ab,2)+", |a| = "+fmt(na,2)+", |b| = "+fmt(nb,2):"a or b is the zero vector";
+  document.getElementById('oLive').textContent=isFinite(thetaxy)?`xy projection: θ = ${fmt(thetaxy,1)}°, a·b = ${fmt(dotxy,2)}, |a| = ${fmt(axy,2)}, |b| = ${fmt(bxy,2)}`:'xy angle undefined: a projected vector is zero';
 }
 
 /* ---------- interaction ---------- */

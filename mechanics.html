@@ -109,31 +109,31 @@ foot a{color:var(--acc);text-decoration:none}
           <button data-sc="I">Three balls</button>
           <button data-sc="J">Projectile</button>
         </div>
-        <div class="ctl" id="cM1"><label><span>mass m&#8321;</span><b id="rM1">m&#8321; = 2.0 kg</b></label>
+        <div class="ctl" id="cM1"><label for="sM1"><span>mass m&#8321;</span><b id="rM1">m&#8321; = 2.0 kg</b></label>
           <input type="range" id="sM1" min="5" max="100" value="20"></div>
-        <div class="ctl" id="cM2"><label><span>mass m&#8322;</span><b id="rM2">m&#8322; = 1.5 kg</b></label>
+        <div class="ctl" id="cM2"><label for="sM2"><span>mass m&#8322;</span><b id="rM2">m&#8322; = 1.5 kg</b></label>
           <input type="range" id="sM2" min="5" max="100" value="15"></div>
-        <div class="ctl" id="cM3"><label><span>mass m&#8323;</span><b id="rM3">m&#8323; = 3.0 kg</b></label>
+        <div class="ctl" id="cM3"><label for="sM3"><span>mass m&#8323;</span><b id="rM3">m&#8323; = 3.0 kg</b></label>
           <input type="range" id="sM3" min="5" max="100" value="30"></div>
-        <div class="ctl" id="cTh1"><label><span>slope angle &theta;&#8321;</span><b id="rTh1">&theta;&#8321; = 30&deg;</b></label>
+        <div class="ctl" id="cTh1"><label for="sTh1"><span>slope angle &theta;&#8321;</span><b id="rTh1">&theta;&#8321; = 30&deg;</b></label>
           <input type="range" id="sTh1" min="10" max="70" value="30"></div>
-        <div class="ctl" id="cTh2"><label><span>slope angle &theta;&#8322;</span><b id="rTh2">&theta;&#8322; = 45&deg;</b></label>
+        <div class="ctl" id="cTh2"><label for="sTh2"><span>slope angle &theta;&#8322;</span><b id="rTh2">&theta;&#8322; = 45&deg;</b></label>
           <input type="range" id="sTh2" min="10" max="70" value="45"></div>
-        <div class="ctl" id="cMu"><label><span>friction &mu;</span><b id="rMu">&mu; = 0.20</b></label>
+        <div class="ctl" id="cMu"><label for="sMu"><span>friction &mu;</span><b id="rMu">&mu; = 0.20</b></label>
           <input type="range" id="sMu" min="0" max="80" value="20"></div>
-        <div class="ctl" id="cE"><label><span>restitution e (1 = bouncy)</span><b id="rE">e = 0.80</b></label>
+        <div class="ctl" id="cE"><label for="sE"><span>restitution e (1 = bouncy)</span><b id="rE">e = 0.80</b></label>
           <input type="range" id="sE" min="0" max="100" value="80"></div>
-        <div class="ctl" id="cU1"><label><span id="lU1">initial u&#8321; (&rarr;)</span><b id="rU1">u&#8321; = 4.0 m/s</b></label>
+        <div class="ctl" id="cU1"><label for="sU1"><span id="lU1">initial u&#8321; (&rarr;)</span><b id="rU1">u&#8321; = 4.0 m/s</b></label>
           <input type="range" id="sU1" min="0" max="120" value="40"></div>
-        <div class="ctl" id="cU2"><label><span>initial u&#8322;</span><b id="rU2">u&#8322; = &minus;1.0 m/s</b></label>
+        <div class="ctl" id="cU2"><label for="sU2"><span>initial u&#8322;</span><b id="rU2">u&#8322; = &minus;1.0 m/s</b></label>
           <input type="range" id="sU2" min="-50" max="50" value="-10"></div>
-        <div class="ctl" id="cU3"><label><span>initial u&#8323;</span><b id="rU3">u&#8323; = 0.0 m/s</b></label>
+        <div class="ctl" id="cU3"><label for="sU3"><span>initial u&#8323;</span><b id="rU3">u&#8323; = 0.0 m/s</b></label>
           <input type="range" id="sU3" min="-50" max="50" value="0"></div>
-        <div class="ctl" id="cU"><label><span>launch speed u</span><b id="rU">u = 16 m/s</b></label>
+        <div class="ctl" id="cU"><label for="sU"><span>launch speed u</span><b id="rU">u = 16 m/s</b></label>
           <input type="range" id="sU" min="20" max="300" value="160"></div>
-        <div class="ctl" id="cAl"><label><span>launch angle &alpha;</span><b id="rAl">&alpha; = 45&deg;</b></label>
+        <div class="ctl" id="cAl"><label for="sAl"><span>launch angle &alpha;</span><b id="rAl">&alpha; = 45&deg;</b></label>
           <input type="range" id="sAl" min="0" max="85" value="45"></div>
-        <div class="ctl" id="cH0"><label><span>launch height h&#8320;</span><b id="rH0">h&#8320; = 0.0 m</b></label>
+        <div class="ctl" id="cH0"><label for="sH0"><span>launch height h&#8320;</span><b id="rH0">h&#8320; = 0.0 m</b></label>
           <input type="range" id="sH0" min="0" max="100" value="0"></div>
         <button class="btn" id="bRe">&#8635; Replay</button>
       </div>
@@ -216,7 +216,9 @@ const MIS={
   I:'A collision is never "one event": momentum passes down the line one impact at a time, and the total never changes. Impacts so far: <span class="live" id="oLive">?</span>.',
   J:'At the top of the flight the velocity is <b>not</b> zero: the horizontal part never changes. Only the vertical part goes through zero. Speed at the apex right now: <span class="live" id="oLive">?</span>.'
 };
+let textRegime="";
 function setTexts(){
+  textRegime="";
   const e=document.getElementById("eqTxt");e.innerHTML=EQ[S.sc];window.piaRenderMath&&piaRenderMath(e);
   document.getElementById("misTxt").innerHTML=MIS[S.sc];
 }
@@ -468,10 +470,23 @@ function phaseMsg(p,t,nameLand,nameFree){
 }
 
 /* ---------- scenario painters ---------- */
+
+function syncRegimeText(sol){
+ const key=S.sc+':'+!!sol.stat;if(textRegime===key)return;textRegime=key;
+ const e=document.getElementById('eqTxt'),m=document.getElementById('misTxt');
+ if(sol.stat&&['A','B','C','E','F'].includes(S.sc)){
+  e.innerHTML=S.sc==='A'?String.raw`\(a=0,\quad N=mg\cos\theta,\quad f_s=mg\sin\theta\leq\mu_sN\)`:'a = 0 · static friction balances the drive, within its limiting value μₛN.';
+  m.textContent='The system remains at rest. Static friction takes the value needed for balance; μₛN is an upper limit, not the friction force in every static state. This model assumes μₛ = μₖ.';
+ }else if(S.sc==='G'&&sol.stat){e.innerHTML=EQ.G;m.textContent='The two equal hanging masses balance: a = 0 and each tension equals the supported weight.';}
+ else{e.innerHTML=EQ[S.sc];m.innerHTML=MIS[S.sc];}
+ window.piaRenderMath&&piaRenderMath(e);
+}
+
 function draw(){
   const{g,W,H}=fit();
   g.fillStyle=C.bg2;g.fillRect(0,0,W,H);
   const sol=solve();
+  syncRegimeText(sol);
   const t1=S.th1*R,t2=S.th2*R;
   const mmax=Math.max(S.m1,S.sc==="A"?S.m1:S.m2,(S.sc==="F"||S.sc==="I")?S.m3:0);
   const FS=46/(G*mmax);                                     // px per newton, one common scale

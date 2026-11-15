@@ -111,9 +111,9 @@ foot a{color:var(--acc);text-decoration:none}
           <button data-f="ln(1+x)">ln(1+x)</button>
           <button data-f="1/(1-x)">1/(1&minus;x)</button>
         </div>
-        <div class="ctl"><label><span>order of the expansion</span><b id="rN">n = 4</b></label>
+        <div class="ctl"><label for="sN"><span>order of the expansion</span><b id="rN">n = 4</b></label>
           <input type="range" id="sN" min="0" max="10" value="4" step="1"></div>
-        <div class="ctl"><label><span>expansion point (drag the green dot)</span><b id="rA">a = 0.00</b></label>
+        <div class="ctl"><label for="sA"><span>expansion point (drag the green dot)</span><b id="rA">a = 0.00</b></label>
           <input type="range" id="sA" min="-300" max="300" value="0"></div>
         <p class="hint">Supported: + &minus; * / ^ ( ), implicit products like 2x or x&thinsp;sin(x),
         and sin cos tan atan exp ln sqrt sinh cosh tanh, with pi and e.</p>
@@ -129,12 +129,7 @@ foot a{color:var(--acc);text-decoration:none}
       </div>
       <div class="mis">
         <p class="mk">The misconception this kills</p>
-        <p>"More terms always make it better" is <b>false</b>. A Taylor polynomial is the best
-        local impostor, unbeatable near a and possibly nonsense far away. Load ln(1+x), crank n
-        up, and watch the fit improve inside |x&minus;a| &lt; 1 while it gets <b>worse</b>
-        beyond: right now the probe error is <span class="live" id="oLive">?</span>.
-        Convergence has a radius, and stepping outside it is how perturbation theory quietly
-        lies to physicists.</p>
+        <p id="taylor-explanation"></p>
       </div>
     </div>
   </div>
@@ -400,7 +395,10 @@ function draw(){
   document.getElementById("oT").textContent=fmt(yt);
   const er=Math.abs(yf-yt);
   document.getElementById("oE").textContent=fmt(er);
-  document.getElementById("oLive").textContent=fmt(er,3);
+  const logarithm=S.txt.replace(/\s/g,'')==='ln(1+x)';
+  document.getElementById('taylor-explanation').textContent=logarithm?(S.a<=-1?'No real Taylor expansion exists at this centre: ln(1+a) requires a > −1.':`For ln(1+x), R = 1 + a = ${fmt(1+S.a)}. The series converges for |x − a| < R; on the real line it also converges at x = 2a + 1, but not at x = −1. Probe error: ${fmt(er)}. Outside the convergence interval, more terms need not improve the result.`):`A Taylor polynomial is a local approximation. Its convergence depends on the function and centre; more terms need not improve the fit everywhere. Probe error: ${fmt(er)}.`;
+  if(logarithm&&S.probe<=-1)document.getElementById('oF').textContent='outside real domain';
+  if(logarithm&&S.a<=-1)document.getElementById('err').textContent='Centre outside real domain: choose a > −1.';
   document.getElementById("oC").textContent=S.coef?
     [0,1,2,3].map(k=>fmt(S.coef[k],2)).join(", "):"—";
 }
