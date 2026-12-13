@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Discovery of Antimatter · Visualization App</title>
+<style>
+:root{color-scheme:dark;--bg:#101313;--panel:#191e1c;--ink:#f1f1e9;--mut:#a4b1aa;--hair:#333e39;--acc:#c7f5ba;--blue:#99ceff;--gold:#f5c27c;--hot:#ffa493;--serif:Georgia,'Times New Roman',serif;--mono:ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light;--bg:#f2f1e8;--panel:#e8ebe1;--ink:#1e2b25;--mut:#56695d;--hair:#c9d4c8;--acc:#22633e;--blue:#185989;--gold:#905511;--hot:#a03625}
+*{box-sizing:border-box;letter-spacing:0}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.53 'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}main{max-width:1440px;margin:auto;padding:0 4% 54px}nav,header,.row,.line,.tools,.tabs,.brand,.player,.switch,.options,button{display:flex;align-items:center;gap:9px}nav,header,.row{justify-content:space-between}nav{height:60px;border-bottom:1px solid var(--hair)}.brand{font-size:18px;font-weight:500}.brand span,small,p,.quiet{color:var(--mut)}.brand span{font-weight:400}.brand svg{width:27px;height:27px;color:var(--acc)}svg{width:17px;height:17px;stroke-width:1.65;flex-shrink:0}button,input,select{color:inherit;font:inherit;accent-color:var(--acc);cursor:pointer}button,select{border:1px solid var(--hair);background:transparent;border-radius:5px;padding:7px 11px;justify-content:center;font-size:13px;min-height:35px}button:hover,select:hover{background:var(--panel);border-color:var(--mut)}button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--blue);outline-offset:2px}button:disabled{opacity:.4;cursor:default}.icon{border:0;padding:7px;min-width:34px}.meta,output,.tiny,.value{font:12px/1.5 var(--mono);font-variant-numeric:tabular-nums}.meta{color:var(--mut)}.law{font:italic 21px var(--serif);color:var(--acc);white-space:nowrap}header{padding:20px 0 17px}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400}h1{font-size:40px;line-height:1.2}h2{font-size:26px;line-height:1.2}h3{font-size:22px}header p{margin-top:5px;font-size:15px}.tabs{gap:22px;border-bottom:1px solid var(--hair);margin-bottom:16px}.tabs button{color:var(--mut);padding:10px 0;border:0;border-bottom:2px solid transparent;border-radius:0;font-size:14px}.tabs button:hover{color:var(--ink);background:none}.tabs button[aria-pressed=true]{color:var(--acc);border-color:var(--acc)}.bench{display:grid;grid-template-columns:minmax(0,1fr) 328px;gap:28px;align-items:start}section,aside{min-width:0}.stage{background:#080e11;position:relative;isolation:isolate;overflow:hidden;color:#e4ecea}canvas{display:block;width:100%;height:clamp(460px,57vh,680px);touch-action:none;cursor:grab;user-select:none}.ghost{position:absolute;inset:0;height:100%;pointer-events:none;z-index:3}canvas:active{cursor:grabbing}.tools{position:absolute;right:10px;bottom:10px;gap:3px}.tools button{background:#0c171bec;color:#e6f4f5;border:1px solid #3b5056}.tools button:hover{border-color:#a1d8d6}.player{padding:8px 0;border-bottom:1px solid var(--hair);gap:6px}.player output{min-width:82px;text-align:center;color:var(--mut)}input[type=range]{width:100%;height:22px;margin:0;min-width:25px}.player input{flex:1}.player select{padding:4px}.tiny{font-size:11px}.tip{font-size:13px;min-height:38px;padding-top:9px;display:flex;align-items:flex-start;gap:8px;color:var(--mut)}.tip svg{color:var(--acc);margin-top:1px}aside{display:grid;align-content:start;gap:16px}.switch{padding:3px;gap:3px;background:var(--panel);border-radius:6px}.switch button,.options button{flex:1;padding:6px 7px}.switch button{border-color:transparent;color:var(--mut)}.switch button[aria-pressed=true]{background:var(--bg);border-color:var(--hair);color:var(--acc)}.options{gap:7px;flex-wrap:wrap}.options button[aria-pressed=true],button.selected{border-color:var(--acc);color:var(--acc)}.block{border-top:1px solid var(--hair);padding-top:14px}.block>*+*,.stack>*+*{margin-top:10px}p{line-height:1.58}.primary{background:var(--acc);border-color:var(--acc);color:var(--bg);width:100%;min-height:41px;font-weight:550}.primary:hover{background:var(--acc);filter:brightness(.92);border-color:transparent}.wide{width:100%}.line{cursor:pointer}.line input{margin:0;width:16px;height:16px}.line small{margin-left:auto;font-size:12px}.line+.line{margin-top:12px}label,summary{cursor:pointer}output,.pos,a{color:var(--acc)}.blue{color:var(--blue)}.gold{color:var(--gold)}.hot{color:var(--hot)}.group{display:grid;gap:4px}.group output{font-size:13px}.feedback{padding-left:12px;border-left:2px solid var(--acc);font-size:13px;color:var(--ink)}.feedback.bad{border-color:var(--hot)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border-top:1px solid var(--hair);padding:12px 0 5px}.stats span{display:block;font-size:12px;color:var(--mut)}.stats b{display:block;font:15px/1.8 var(--mono)}.below{border-top:1px solid var(--hair);margin-top:21px;padding-top:19px;display:grid;grid-template-columns:1fr 1fr;gap:5%}.below p,details p{margin-top:8px;max-width:72ch}.math{font:italic 19px/1.65 var(--serif);color:var(--acc)}details{margin-top:20px;border-top:1px solid var(--hair);padding:14px 0}details p{max-width:94ch}summary{color:var(--ink)}a{text-underline-offset:3px}.bars{display:grid;grid-template-columns:48px 1fr;gap:8px;align-items:center;font-size:12px}.bars i{height:5px;border-radius:2px;background:currentColor;display:block}.tag{color:var(--mut);font-size:12px}.row strong{font-weight:500}.stack select{width:100%;background:var(--panel)}[hidden]{display:none!important}button svg{pointer-events:none}
+@media(max-width:1030px){.bench{grid-template-columns:minmax(0,1fr) 295px;gap:18px}main{padding:0 2.8% 38px}.stats b{font-size:13px}}
+@media(max-width:820px){main{padding:0 4% 40px}.bench,.below{grid-template-columns:minmax(0,1fr);gap:18px}nav{height:49px}header{padding:15px 0 9px}h1{font-size:32px}.law{display:none}header p{font-size:14px}.tabs{justify-content:space-between;gap:6px;margin-bottom:10px}.tabs button{font-size:13px;gap:5px}.stats{padding-top:9px}.meta{display:none}canvas{height:clamp(360px,105vw,510px)}.tip{min-height:0;padding-bottom:8px}.player{gap:1px}.player output{font-size:11px;min-width:68px}.player select{min-height:30px}.brand{font-size:16px}.tools{right:6px;bottom:6px}.bench{gap:14px}.tabs svg{width:15px}}
+@media(max-width:530px){h1{font-size:28px}.tabs svg{display:none}.tabs button{font-size:12px}.stats{grid-template-columns:1fr 1fr;gap:4px 12px}.stats div{display:flex;flex-direction:column}.stats b{font-size:14px}.player .icon{padding:6px;min-width:28px}.tools .icon{min-width:30px;min-height:31px;padding:5px}.tip{font-size:12px}.stats span{font-size:11px}}
+@media(max-width:365px){.brand span{display:none}.tabs button{font-size:11px}.player select{font-size:11px}.player output{min-width:56px;font-size:10px}h1{font-size:25px}}
+.tabs{flex-wrap:wrap;row-gap:0}.bench:has(.live){gap:22px}.live canvas{height:clamp(515px,65vh,750px)}.live .tools{bottom:105px}.live .tools .icon{min-width:31px}.live .tools{flex-direction:column}.live .tools button{background:#0c171bbd}.live .tools button[aria-pressed=true]{border-color:var(--acc)}.live .tools button:hover{color:#fff}.legendLine{display:flex;flex-wrap:wrap;gap:3px 15px;font:12px/1.5 var(--mono)}.stack .group+.group{margin-top:6px}.actions{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}.actions button{padding-inline:6px}.actions button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}.feedback{min-height:42px}#panel{gap:13px}#panel select{background:var(--panel)}.tip{min-height:35px}.live .tools{bottom:117px}#quick{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--hair);padding:7px 0;flex-wrap:wrap}#quick .switch{flex:auto}#quick button{min-height:32px;padding:5px 9px}#quick button[aria-pressed=true]{color:var(--acc);border-color:var(--acc)}#quick .switch button{white-space:nowrap}#quick .switch button[aria-pressed=true]{border-color:var(--hair)}#quick:empty{display:none}#savedParams{font:11px/1.5 var(--mono)}
+@media(max-width:820px){.live canvas{height:clamp(430px,111vw,550px)}.tabs{gap:0 16px;justify-content:flex-start}.tabs button{padding:8px 0}.tools{gap:2px}.live .tools{flex-direction:row;bottom:101px}.live .tools button{min-height:30px;padding:4px}.tabs svg{display:none}.live .tools button:nth-child(n+3){display:none}#quick{gap:4px}#quick button{font-size:12px;padding:5px 6px}.bench:has(.live){gap:12px}}
+@media(max-width:505px){.tabs{display:grid;grid-template-columns:1fr 1fr;gap:0 9px}.tabs button{font-size:13px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.stats b{font-size:11px;overflow-wrap:anywhere}.stats span{font-size:10px}.live .tools{right:3px}#quick .switch{min-width:111px}#quick>button svg{display:none}}
+#panel button[aria-pressed=true],#quick button[aria-pressed=true]{color:var(--acc);border-color:var(--acc)}#lampToggle,#wetToggle,#resample,#lens{font-size:12px;gap:4px;padding:5px 7px;min-height:35px}#panel .stack>.row:has(#resample){gap:4px}#opticsText{min-height:62px}#panel .stack>.row button svg{width:15px}.stage.micro canvas{height:clamp(460px,60vh,680px)}#quick .phasebar{display:flex;width:100%;gap:4px}#quick .phasebar button{flex:1;font-size:13px}#quick .phasebar button[aria-pressed=true]{background:var(--panel)}.micro .tools{display:none}button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}#panel button:disabled{opacity:.5}.stage.live canvas,.stage.micro canvas{touch-action:none}
+@media(max-width:520px){.stage.micro canvas{height:420px}#quick .phasebar button{font-size:11px;padding-inline:2px}#opticsText{min-height:44px}#panel .row:has(#resample){flex-wrap:wrap}#quick .phasebar svg{display:none}}
+</style><script>try{document.documentElement.dataset.theme=localStorage.getItem('pia-theme')==='light'?'light':'dark'}catch{}</script><link rel="stylesheet" href="atlas.css?edition=90"><link rel="stylesheet" href="studio.css"><script defer src="atlas.js"></script></head><body class="studio" data-atlas-page="positron-discovery.html"><main class="shell">
+<div class="top"><span class="wm">Visualization App</span><nav><a href="index.html#explore">All modules</a><button class="icon" id="theme" aria-label="Light theme" title="Light theme"><i data-lucide="sun"></i></button></nav></div><div id="studio-storage" hidden><div class="brand"><i data-lucide="orbit"></i>Visualization <span>App</span></div><div class="line"><span class="meta">Physics / Particle physics</span><button class="icon" id="reset" aria-label="Reset experiment" title="Reset experiment"><i data-lucide="rotate-ccw"></i></button></div></div>
+<header><div><div class="atlas-eyebrow"><i class="atlas-dot"></i>Physics / Particle physics</div><h1>The Discovery of Antimatter</h1><p id="question"></p></div><div class="law" id="law"></div></header>
+<div class="tabs" id="tabs" role="group" aria-label="Experiment"><button data-tab="3"><i data-lucide="orbit"></i>Free chamber</button><button data-tab="0"><i data-lucide="aperture"></i>The 1932 track</button><button data-tab="1"><i data-lucide="microscope"></i>Inside the mist</button><button data-tab="2"><i data-lucide="git-fork"></i>Bubble chamber</button></div>
+<div class="bench"><section><div class="stage" id="stage"><canvas id="plot" tabindex="0" aria-label="Cloud chamber reconstruction"></canvas><div class="tools" id="tools"></div></div>
+<div id="quick"></div><div class="player"><button class="icon" id="play" title="Play" aria-label="Play"><i data-lucide="play"></i></button><button class="icon" id="replay" aria-label="Replay" title="Replay"><i data-lucide="rotate-ccw"></i></button><input type="range" id="time" min="0" max="1000" value="1000" aria-label="Animation progress"><output id="clock"></output><select aria-label="Playback speed" id="rate"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+<div class="tip"><i data-lucide="mouse-pointer-2"></i><span id="tip"></span></div><div id="stats" class="stats"></div>
+</section><aside id="panel"></aside></div>
+<div class="below"><section><h3 id="insight"></h3><p id="explain"></p></section><section><div class="math" id="formula"></div><p id="notation"></p></section></div>
+<details><summary>Model limits &amp; historical record</summary><p>This is a synthetic reconstruction, not a photograph or a fit to archival pixels. Carl Anderson recorded the famous track in a Wilson cloud chamber on 2 August 1932. A 6 mm lead plate divided the chamber; the magnetic field was 15,000 gauss (1.5 T). The drawing uses a round viewing window and a specified field into the initial front view.</p><p>The two arcs use rounded transverse momenta of 63 and 23 MeV/c, inspired by the historical energy estimates for an electron-mass particle. We assume a single track in a plane perpendicular to B, ignore gas losses, and approximate scattering in lead by a straight connection. Removing the plate keeps the larger momentum throughout. This is a controlled comparison, not a stopping-power calculation. A different incident particle would not necessarily lose the same energy.</p><p>In Free chamber, positive B points into the front view. The green arrow sets initial momentum, not velocity. The plane is normal to B. Gas paths use analytic circular steps (straight at zero field), with straight traversal in lead and a chosen fractional momentum loss for each complete crossing, independent of angle. The linear interpolation inside lead is schematic. The model stops at the window boundary, after a closed turn or below 1 MeV/c after a crossing. It does not simulate stopping powers or multiple scattering. Distance is animated at a uniform rate; a full flight is normalized to the playback interval. The colored path is a calculation, not a photograph.</p><p>The animation separates processes on very different timescales. Droplet sizes, reaction times, event vertices and the later bubble-chamber examples are illustrative. The exact mass cannot be read from curvature alone. Anderson combined range, ionization and energy-loss evidence across a series of tracks.</p><p><a href="https://link.aps.org/doi/10.1103/PhysRev.43.491" target="_blank" rel="noopener">C. D. Anderson, The Positive Electron (1933)</a> · <a href="https://www.nobelprize.org/uploads/2018/06/anderson-lecture.pdf" target="_blank" rel="noopener">Nobel lecture, Fig. 1 (1936)</a></p></details>
+<footer class="footer"></footer></main><script src="studio-three.js"></script><script src="studio-icons.js"></script><script>
+'use strict';
+const $=id=>document.getElementById(id),cv=$('plot'),g=cv.getContext('2d'),{PI,sin,cos,atan2,sqrt,abs,hypot,min,max,round,floor}=Math,TAU=PI*2;
+const blue='#92d4ff',gold='#ffcb81',mint='#c4f6bf',white='#f3fcff',dim='#95aeb5',red='#ffa396';
+const clamp=(x,a=0,b=1)=>min(b,max(a,x)),linear=(x,y,t)=>x+(y-x)*t,blend=(a,b,t)=>a.map((v,i)=>linear(v,b[i],t)),length2=(a,b)=>hypot(a[0]-b[0],a[1]-b[1]),series=(n,f)=>Array.from({length:n},(_,i)=>f(i)),samples=(n,f)=>series(n+1,i=>f(i/n)),smooth=x=>clamp(x)**2*(3-2*clamp(x)),fmt=(v,d=1)=>v.toFixed(d);
+function generator(seed){return ()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');let W,H,R,dpr,drag,previous=0,active=false,dirty=true,t=1,tab=0,angle=.32,tilt=-.17,zoom=1,target=null,mode=0,lead=true,polarity=1,choice=0,fit=[9,9],answers=false,probe=.46,cloud=true,ions=true,ev=0,reveal=false,density=.55,trackFocus=0,handles=[],hotspots=[],sceneCenter;
+const camera=new THREE.OrthographicCamera(-1,1,1,-1,.1,120),model=new THREE.Matrix4(),projection=new THREE.Matrix4(),vector=new THREE.Vector3();camera.position.z=48;camera.updateMatrixWorld();
+function setupCamera(){R=min((H-(tab===3?141:61))/19.6,(W-16)/20.5)*zoom;camera.left=-W/(2*R);camera.right=-camera.left;camera.top=H/(2*R);camera.bottom=-camera.top;camera.updateProjectionMatrix();model.makeRotationFromEuler(new THREE.Euler(tilt,angle,0,'YXZ'));projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(model)}
+function P(x,y,z=0){vector.set(x,y,z).applyMatrix4(projection);return [(1+vector.x)*W/2,(1-vector.y)*H/2-2-(tab===3?40:0),vector.z]}
+function path(ps,close=false){g.beginPath();for(let i=0;i<ps.length;i++)i?g.lineTo(ps[i][0],ps[i][1]):g.moveTo(ps[i][0],ps[i][1]);if(close)g.closePath()}
+function stroke(ps,c,w=1,dash=[]){if(!ps.length)return;path(ps);g.strokeStyle=c;g.lineWidth=w;g.setLineDash(dash);g.stroke();g.setLineDash([])}
+function fill(ps,c){path(ps,true);g.fillStyle=c;g.fill()}
+function dot(p,r,c,edge,w=1){g.beginPath();g.arc(p[0],p[1],max(0,r),0,TAU);if(c){g.fillStyle=c;g.fill()}if(edge){g.strokeStyle=edge;g.lineWidth=w;g.stroke()}}
+function text(s,x,y,c=dim,align='left',size=11,font='monospace'){g.fillStyle=c;g.font=`${size}px ${font}`;g.textBaseline='middle';g.textAlign=align;g.fillText(s,x,y)}
+function shaft(a,b,c,label=''){let v=atan2(b[1]-a[1],b[0]-a[0]);stroke([a,b],c,2);fill([b,...[-.42,.42].map(j=>[b[0]-9*cos(v+j),b[1]-9*sin(v+j)])],c);if(label)text(label,b[0]+9,b[1]-7,c,'center',14,'Georgia')}
+function gradient(x,y,u,v,...colors){let f=g.createLinearGradient(x,y,u,v);colors.forEach((c,i)=>f.addColorStop(i/(colors.length-1),c));return f}
+function haze(x,y,r,col){let f=g.createRadialGradient(x,y,0,x,y,r);f.addColorStop(0,col);f.addColorStop(1,col.slice(0,7)+'00');dot([x,y],r,f)}
+function marker(p,c){dot(p,12,c+'24');dot(p,7,'#0d191d',c,1.6);dot(p,3,c)}
+function ring(r,z,a=0,b=TAU){return samples(144,u=>P(r*cos(linear(a,b,u)),r*sin(linear(a,b,u)),z))}
+const grain=generator(1932),vapor=series(1050,()=>{let a=grain()*TAU,r=8.35*sqrt(grain());return [r*cos(a),r*sin(a),2.6*(grain()-.5),grain()]});
+let backdrop=document.createElement('canvas'),paper='';
+function ground(){if(paper!==[W,H,dpr].join()){paper=[W,H,dpr].join();backdrop.width=cv.width;backdrop.height=cv.height;let b=backdrop.getContext('2d');b.scale(dpr,dpr);let f=b.createRadialGradient(W*.49,H*.48,0,W/2,H/2,max(W,H)*.68);f.addColorStop(0,'#1c3238');f.addColorStop(.6,'#0c161b');f.addColorStop(1,'#070e10');b.fillStyle=f;b.fillRect(0,0,W,H);let rng=generator(4);for(let i=0;i<W*H*.08;i++){b.fillStyle=i%2?'#d5f6ff0c':'#02070830';b.fillRect(W*rng(),H*rng(),.85,.85)}for(let x of [16,W-16])for(let y of [48,H-51]){b.fillStyle='#81a0a675';b.fillRect(x-3,y,7,1);b.fillRect(x,y-3,1,7)}}g.drawImage(backdrop,0,0,W,H)}
+function glass(){let metal=gradient(W/2-R*9,H/2-R*6,W/2+R*9,H/2+R*6,'#586a71','#b4c3c1','#34464a','#819198','#26363b','#a4b2b5','#3b4c52');let back=ring(9,-1.5),front=ring(9,1.5);fill(back,'#0b161c');stroke(back,metal,3);stroke(ring(8.55,-1.5),'#91acb777',1.2);
+for(let i=0;i<144;i++){let j=i+1;fill([front[i],front[j],back[j],back[i]],i%3?'#b5e6f00d':'#cedee72a')}for(let i=0;i<16;i++)stroke([front[i*9],back[i*9]],'#aecdd04a');
+fill(ring(8.45,0),gradient(W/2-R*6,H/2-R*7,W/2+R*6,H/2+R*7,'#1d3942','#102329','#091318','#101f27'));stroke(ring(8.45,0),'#a8dbea39');
+for(let [x,y,z,r] of vapor){let p=P(x,y,z);dot(p,.2+r*.64,r>.9?'#f4ffff77':'#cef1fe33')}
+for(let a of [-2.5,.52,2.2])stroke(ring(8.15,-.6,a,a+.56),'#d4f7ff23',2.7);
+}
+function rim(){let steel=gradient(W/2-8*R,H*.3,W/2+8*R,H*.7,'#c4d1d0','#4f646b','#263940','#aabcbc','#445258','#899595','#30434b');stroke(ring(9.06,1.5),steel,R*.39);stroke(ring(9.29,1.5),'#acc2c999',1);stroke(ring(8.82,1.5),'#e9f5ff8c',.9);stroke(ring(8.47,1.5),'#80999e85');for(let i=0;i<180;i++){let a=i*TAU/180;stroke([P(8.7*cos(a),8.7*sin(a),1.5),P((i%5?8.61:8.45)*cos(a),(i%5?8.61:8.45)*sin(a),1.5)],i%5?'#badbd879':'#c0dbde',.8)}for(let i=0;i<12;i++){let a=(i+.5)*TAU/12,p=P(9.04*cos(a),9.04*sin(a),1.5);dot(p,.119*R,'#101e24','#e0ece9aa');stroke([[p[0]-1,p[1]+1],[p[0]+1,p[1]-1]],'#879a9f',.9)}
+for(let a of [.42,3.6]){stroke(ring(8.97,1.5,a,a+.72),'#efffff88',1.8);stroke(ring(8.26,1.5,a+.11,a+.63),'#e6fbff1b',3)}}
+function plate(){let pts=(d,z)=>[P(-8.4,d,z),P(8.4,d,z)],top=pts(.3,1.23),bot=pts(-.3,1.23);for(let y of [-.3,.3])fill([...pts(y,-1.23),...pts(y,1.23).reverse()],'#4a5358');fill([...top,...bot.slice().reverse()],gradient(...top[0].slice(0,2),...top[1].slice(0,2),'#5a6568','#b3babc','#758489','#c7cacc','#616a70'));stroke(top,'#e1e6e5',1.1);stroke(bot,'#344551',1.6);for(let j=1;j<8;j++)stroke(pts(.3-j*.075,1.23),j%3?'#111b2226':'#ffffff20',.6);let p=P(-6.25,0,1.23);if(R>18)text('Pb',p[0],p[1],'#1b2c30','center',10)}
+// A stationary photograph develops nearly all at once. Never use the development order as evidence.
+function trail(ps,seed,amount=1,bubbles=false){if(amount<=0)return;let random=generator(seed),screen=ps.map(v=>P(...v)),w=clamp(R/24,.7,2.6);g.save();g.globalAlpha=clamp(amount);stroke(screen,'#a8eaff12',8*w);stroke(screen,'#d0faff29',3.5*w);stroke(screen,'#ebffff7a',.94*w);for(let i=0;i<ps.length;i++){let p=screen[i],n=bubbles?1:4;for(let j=0;j<n;j++){let u=random(),v=random(),r=random(),a=random();if(a>amount)continue;let q=[p[0]+(u-.5)*w*(1+6*r),p[1]+(v-.5)*w*(1+6*r)];if(bubbles)dot(q,.65*w+u,null,'#defaffeb',.88);else dot(q,(.28+.77*r)*w,r>.8?'#faffffeb':'#dbfaff9a')}}g.restore()}
+function label(s,x,y,c=dim,align='left'){text(s,x,y,c,align,W<430?10:11)}
+function scaleBar(){let w=2*R,x=15,y=H-23;stroke([[x,y-4],[x,y],[x+w,y],[x+w,y-4]],dim);label('2 cm',x+w+7,y-1)}
+
+const factor=2.99792458*1.5,theta=1.17;
+function actual(i){return (i===0&&lead?23:63)/factor}
+function arc(i,s,r=actual(i)){
+ let sign=i?-1:1,off=lead?sign*.3/sin(theta):0,a=theta+sign*s/r;
+ return [polarity*(off*cos(theta)+r*(sin(a)-sin(theta))),off*sin(theta)+r*(cos(theta)-cos(a)),0]
+}
+function extent(i,r=actual(i)){let s=0;while(s<10.8&&hypot(...arc(i,s,r))<8.32)s+=.025;return s-.025}
+// Candidates share the measured tangent where the track meets the plate.
+function track(i,r=actual(i)){let n=extent(i,r);return samples(240,u=>arc(i,n*u,r))}
+function grip(i,r){return P(...arc(i,6.55,r))}
+function matchGrip(i,p){let q=Infinity,val=fit[i];for(let n=40;n<=210;n++){let gap=length2(p,grip(i,n/10));if(gap<q){q=gap;val=n/10}}setFit(i,val)}
+function setFit(i,v){fit[i]=v;let a=$('r'+i);if(a){a.value=v;write('valr'+i,fmt(v)+' cm')}dirty=true}
+function showFit(i){let c=i?gold:blue,r=fit[i],p=grip(i,r),center=P(polarity*((lead?(i?-1:1)*.3/Math.tan(theta):0)-r*sin(theta)),(lead?(i?-1:1)*.3:0)+r*cos(theta));
+ let n=arc(i,0,r),a=P(...n);stroke([center,p],c+'80',1,[4,5]);stroke([center,a],c+'50',1,[4,5]);dot(center,3,c);stroke(track(i,r).map(v=>P(...v)),c,2.1,[6,4]);marker(p,c);handles[i]=p;
+ let dir=p[0]>W*.56?-1:1;let x=clamp(p[0]+dir*36,68,W-68),y=clamp(p[1]+(i?23:-23),43,H-54);stroke([p,[x,y]],c+'ba');text(fmt(r)+' cm',x+dir*5,y,c,dir>0?'left':'right',12)
+}
+function isMatched(){return fit.every((v,i)=>abs(v-actual(i))<=.32)}
+function moving(){let sign=choice||1,u=sign>0?t:1-t,lo=extent(1),hi=extent(0),gap=lead?.6/sin(theta):0,s=(lo+gap+hi)*u-lo;
+ if(s>0&&s<gap)return;
+ let i=s<0?1:0,d=i?-s:s-gap,p=arc(i,d),a=theta+(i?-1:1)*d/actual(i),q=P(...p),l=clamp(56/R,1.1,2.2);
+ function add(x,y){return P(p[0]+polarity*l*x,p[1]+l*y)}
+ haze(...q.slice(0,2),20,'#c8fff799');dot(q,4,mint);shaft(q,add(sign*cos(a),sign*sin(a)),mint,'v');shaft(q,add(-sin(a),cos(a)),gold,'F');
+}
+function drawCase(){glass();let photo=mode===0;let amount=photo?.12+.88*smooth(t):1;
+ for(let i=0;i<2;i++)plateEmulsion(track(i),1932+i,amount);if(lead)plate();rim();if(mode===1)for(let i=0;i<2;i++)showFit(i);
+ if(mode===2&&choice)drawTrial();
+ label(['Wilson chamber','Circle fit','Test flight'][mode],14,20,white);label((polarity===1?'⊗':'⊙')+' B  1.50 T'+(abs(angle)+abs(tilt)>.01?' · front':''),W-14,20,mint,'right');if(mode>0||abs(angle)+abs(tilt)<.01)scaleBar();else label('3D reconstruction',15,H-21);
+ if(photo){stats([['Exposure',lead&&polarity===1?'1932 model':'Comparison'],['Medium','Vapor'],['Lead',lead?'6 mm':'Absent'],['Direction','Unknown']])}
+ if(mode===1){stats([['Upper radius',fmt(fit[0])+' cm','blue'],['Lower radius',fmt(fit[1])+' cm','gold'],['Upper p⊥',fmt(fit[0]*factor,0)+' MeV/c','blue'],['Lower p⊥',fmt(fit[1]*factor,0)+' MeV/c','gold']]);write('fitStatus',isMatched()?lead?'Both arcs match. The lower segment carries more momentum.':'Both arcs fit a single circle. Neither end looks slower.':'Match the dashed arcs to the white trace. Both start tangent to the track at the plate plane.');$('proceed').disabled=!isMatched()}
+ if(mode===2&&!choice)stats([['Travel','?'],['Charge','?'],['Entry p','?'],['Exit p','?']]);
+}
+function fitValid(){return choice===1&&lead&&abs(63*(1-testLoss)-23)<.32}
+function trialBeam(){let o=reference(lead,polarity);if(choice<0){let d=extent(0)-.25,v=arc(0,d),a=theta+d/actual(0);Object.assign(o,{x:v[0],y:v[1],a:atan2(-sin(a),-polarity*cos(a)),p:lead?23:63,q:-1})}o.loss=testLoss;return o}
+function trialPath(){let f=flight(trialBeam());if(f.jumps.length>1){f.pts=f.pts.filter(v=>v.s<=f.jumps[1].start.s);f.length=endOf(f).s}return f}
+function scrubTrial(p){let f=trialPath();run(false);t=f.pts[getScreenHit(p,f).ix].s/(f.length||1);dirty=true}
+function drawTrial(){let o=trialBeam(),f=trialPath(),after=o.p*(lead?1-testLoss:1),need=choice>0&&lead?23:63,delta=after-need,col=abs(delta)<.32?mint:red;
+ traceLine(f,col,2,[5,4]);let n=atDistance(f,t*f.length);segments(f,n,ps=>stroke(ps.map(q=>P(...q)),col+'a0',2));movingPoint(f,o,t*f.length);
+ write('deviation',!lead?'No plate: both signs fit if the direction is reversed.':choice<0?'The upper arc starts at 23 MeV/c. To match the lower arc, the particle must gain 40 MeV/c in passive lead. No nonnegative loss can do that.':abs(delta)<.32?'Both arcs align. Upward motion and the field imply a positive charge. What rules out a proton?':delta>0?'The prediction turns too gently. More momentum must be lost.':'The predicted turn is too tight. Try a smaller loss.');
+ $('deviation').classList.toggle('bad',abs(delta)>=.32);stats([['Entry p',fmt(o.p)+' MeV/c'],['Predicted p',fmt(after)+' MeV/c','gold'],['Required p',fmt(need)+' MeV/c','blue'],['Mismatch',fmt(abs(delta))+' MeV/c',abs(delta)<.32?'pos':'hot']]);
+}
+const button=(id,title,icon='',cls='')=>`<button id="${id}" class="${cls}">${icon?`<i data-lucide="${icon}"></i>`:''}${title}</button>`,check=(id,l,v,sub='')=>`<label class="line"><input id="${id}" type="checkbox" ${v?'checked':''}>${l}<small>${sub}</small></label>`,range=(id,name,lo,hi,step,v,val,cls='')=>`<div class="group"><div class="row"><label class="${cls}" for="${id}">${name}</label><output class="${cls}" id="val${id}">${val}</output></div><input id="${id}" type="range" min="${lo}" max="${hi}" step="${step}" value="${v}"></div>`;
+const group=(items,val,key)=>`<div class="switch">${items.map((s,i)=>`<button data-${key}="${i}" aria-pressed="${i===val}">${s}</button>`).join('')}</div>`;
+function casePanel(){let field=polarity===1?'into':'out of',turn=polarity===1?'left':'right';let b=group(['Observe','Measure','Infer'],mode,'mode');
+ b+=`<div class="stack"><h2>${['Which way did it go?','Fit the two arcs','Test a direction'][mode]}</h2>`;
+ if(!mode)b+=`<p>Two white arcs meet a strip of lead. They could be one particle passing through. A still photograph gives us no arrow of time.</p>${button('measure','Measure the track','scan-line','primary')}`;
+ if(mode===1)b+=range('r0','Upper radius',4,21,.1,fit[0],fmt(fit[0])+' cm','blue')+range('r1','Lower radius',4,21,.1,fit[1],fmt(fit[1])+' cm','gold')+`<p id="fitStatus" class="feedback" aria-live="polite"></p><div class="options">${button('auto','Fit both','scan')}${button('proceed','Infer','arrow-right','primary')}</div>`;
+ if(mode===2){b+=`<p>Field ${field} the page. An upward positive charge and a downward negative charge can trace the very same curve.</p><div class="options"><button id="up" aria-pressed="${choice===1}">↑ Up · +e</button><button id="down" aria-pressed="${choice===-1}">↓ Down · −e</button></div>`;
+ if(choice)b+=(lead?range('hypLoss','Predicted momentum loss',0,85,.1,100*testLoss,fmt(100*testLoss)+'%'):'')+`<p id="deviation" class="feedback"></p><div class="options">${lead?button('matchPb','1932 loss','rotate-ccw'):''}${button('caseLab','Edit in chamber','orbit')}</div>`;
+ if(choice===1&&lead){b+='<div id="proof"'+(fitValid()?'':' hidden')+'>';b+=answers?`<div class="block"><h3 class="pos">A positron, e⁺</h3><p>At 23 MeV/c, a proton has just ${fmt(hypot(938.272,23)-938.272,2)} MeV of kinetic energy. Its range in the chamber gas would be far too short for the upper arc. The light ionization also favors an electron-like particle.</p><p class="tag">Same momentum, different kinetic energy</p><div class="bars"><span>p⁺</span><i class="gold" style="width:1.26%"></i><span>e⁺</span><i class="pos"></i></div><div class="row tiny"><span>p⁺ 0.28 MeV</span><span>e⁺ 22.49 MeV</span></div></div>`:button('identity','Test the proton hypothesis','scale','primary');b+='</div>'}
+ }
+ b+=`</div><div class="block">${check('lead','Lead plate',lead,lead?'6 mm':'removed')}${check('flip','Reverse magnetic field',polarity===-1,polarity===1?'⊗ into page':'⊙ out of page')}<p class="tag">${lead?'A particle can lose energy in lead. A magnetic field alone bends the path without changing its speed.':'With gas losses neglected, removing the plate leaves a single continuous arc.'}</p></div>`;
+ if(!mode)b+=`<div class="block stack"><div class="row"><strong>From a track to a droplet</strong></div><p>What remains in the chamber long after the particle has gone?</p>${button('micro','Look inside the mist','microscope','wide')}</div>`;
+ $('panel').innerHTML=b;
+ describe('Can a single curved track distinguish matter from antimatter?',mode===2?'F = q v × B':'p⊥ = |q| B r',mode===0?'Drag to rotate. Tap the central strip to compare the track with and without lead.':mode===1?'Drag each colored handle until the dashed arc follows the track.':'White is the recorded geometry. The colored curve is a new calculation, stopped at a second plate encounter.',mode===2?'Curvature gives charge sign only after direction is known':'The magnetic field is a momentum ruler',mode===2?'Reversing both velocity and charge leaves the magnetic force unchanged. The lead plate breaks that ambiguity if the two arcs belong to one particle losing energy.':'At fixed field and charge magnitude, a tighter turn means less transverse momentum. A light particle can lose much of its energy in the plate while still moving close to the speed of light.',answers&&mode===2?'K = √(p²c² + m²c⁴) − mc²':'p⊥ [MeV/c] ≈ 2.998 |q/e| B [T] r [cm]',answers&&mode===2?'These are kinetic energies, not momenta. The historical identification also relied on range and ionization, not this equation alone.':'The readout assumes one elementary charge and motion perpendicular to the magnetic field. The radius is measured in the front view.');
+}
+
+function microPanel(){
+ $('panel').innerHTML=`<div class="stack"><h2>What makes the line?</h2><p>A charged particle knocks electrons out of gas molecules. In supersaturated vapor, ions can seed droplets that scatter light.</p>${group(['Passage','Ions','Droplets'],t<.32?0:t<.58?1:2,'step')}</div><div class="block stack">${range('probe','Focus along track',0,100,1,round(probe*100),round(probe*100)+'%')}${range('vapor','Droplet growth',.35,2,.05,mistGain,fmt(mistGain,2)+'×')}${check('cloud','Supersaturated vapor',cloud)}${check('ions','Show invisible charges',ions)}<p class="feedback" id="microNote"></p>${button('burst','Replay passage','rotate-ccw','primary')}</div><div class="block stack"><h3>The photograph</h3><p>The magnified view is a conceptual model. The photograph records scattered light, not individual ions.</p>${button('toLab','Return to free chamber','aperture','wide')}</div>`;
+ describe('What does a camera see after the particle has left?','M → M⁺ + e⁻','The strip follows distance along the current flight. Gray bands mark lead; only gas can form droplets.','Ions arrive before the visible trace','The charged particle crosses the gas far faster than the drops grow. The sequence stretches both timescales. The positive ions and liberated electrons are explanatory symbols.','Ionization → condensation → light scattering','Ionization alone is insufficient. With the vapor below saturation in this model, no persistent cloud forms. Local collisions are illustrative, not a measurement of gas density.');
+}
+function drop(p,r){let [x,y]=p;haze(x,y,r*2.25,'#8bd8ff42');let f=g.createRadialGradient(x-.32*r,y-.37*r,0,x,y,r);f.addColorStop(0,'#edfaff');f.addColorStop(.31,'#92cff5a6');f.addColorStop(.73,'#3567836e');f.addColorStop(1,'#d3f6ffc5');dot(p,r,f,'#d5faff98');dot([x-.34*r,y-.41*r],r*.14,white)}
+function scrubMist(p){run(false);let u=clamp(probe*.6+.4*clamp((p[0]/W-.085)/.83));t=clamp(.34*u+clamp((p[1]/H-.4)/.28)*.6);dirty=true}
+function drawMicro(){if(!fly.length){label('No gas path. Move the source.',W/2,H/2,white,'center');stats([['Sites',0],['Trace','None']]);write('microNote','Move the origin out of the lead in Free chamber.');return}let cy=H*.42,span=H*.24,x0=W*.085,bw=W-2*x0,a=probe*.6,b=a+.4,site=u=>[x0+bw*(u-a)/.4,cy+span*.18*sin(4.1*u+1.1)],head=t/.34,focused=site(a+.2),windowX=14+(W-28)*a,windowW=(W-28)*.4;
+ let rng=generator(133),count=0,visible=0,signals=[],total=0;label('Microscopic model',14,20,white);label('Time stretched',W-14,20,gold,'right');
+ g.save();g.beginPath();g.rect(0,36,W,H*.66);g.clip();
+ for(let i=0;i<150;i++){let p=[rng()*W+5*sin(5*t+i),H*.7*rng()+6*cos(i*2+4*t)];dot(p,1+rng()*2.3,'#81afc24d');dot([p[0]+3,p[1]-2],1,'#e1f4ff62')}
+ for(let j=0;j<28;j++){let u=(j+.5)/28,age=t-.34*u,ionized=age>0,delay=.175+rng()*.08,growth=cloud?smooth((age-delay)*mistGain/.35):0,q=site(u),r=W<440?8:12;if(fly.pts[atDistance(fly,u*fly.length)].inside)continue;total++;q[1]+=(rng()-.5)*r*2.7;let angle=TAU*rng(),e=[q[0]+cos(angle)*44*smooth(age/.12),q[1]+sin(angle)*59*smooth(age/.13)];
+ if(ionized)count++;if(growth>.15)visible++;signals.push([u,growth]);
+ if(ions){if(!ionized){dot(q,5,'#658a9988','#98c4da');dot([q[0]+4,q[1]-3],2,'#9cc6db')}else{dot(q,r*.87,'#513f2b',gold);text('+',q[0],q[1],gold,'center',13);if(age<.3){g.globalAlpha=1-smooth((age-.14)/.16);dot(e,6,'#1e4354',blue);text('−',e[0],e[1],blue,'center',11);g.globalAlpha=1}}}
+ if(growth>.01)drop(q,r*1.38*growth);
+ }
+ for(let z of fly.jumps){let x1=site(z.start.s/fly.length)[0],x2=site(z.end.s/fly.length)[0];g.fillStyle='#364248';g.fillRect(x1,36,x2-x1,H*.65);if(x2-x1>21)label('Pb',(x1+x2)/2,H*.35,gold,'center')}
+ if(ions&&head<=1&&!fly.pts[atDistance(fly,head*fly.length)].inside){let p=site(head);stroke(samples(24,s=>site(head-.1*s)),mint+'80',2);haze(...p,32,'#d7ffbdaf');dot(p,5,mint)}g.restore();
+ let y=H*.836;stroke([[14,H*.71],[W-14,H*.71]],'#99bdc24a');label('Camera',14,H*.71+19,white);label(cloud?'Supersaturated':'Unsaturated',W-14,H*.71+19,cloud?blue:gold,'right');
+ let ox=u=>14+(W-28)*u;for(let z of fly.jumps){g.fillStyle='#91a2a7';g.fillRect(ox(z.start.s/fly.length),y-12,(W-28)*(z.end.s-z.start.s)/fly.length,24)}for(let [u,k] of signals){if(k<=0)continue;haze(ox(u),y,15*k,'#9ae5fe93');for(let j=0;j<22;j++)dot([ox(u)+(rng()-.5)*W/28,y+(rng()-.5)*8],k*(.5+rng()),white+'ce')}
+ stroke([[windowX,y+14],[windowX,y-14],[windowX+windowW,y-14],[windowX+windowW,y+14],[windowX,y+14]],gold,1.2);marker([ox(a+.2),y+14],gold);label(fmt(a*fly.length)+' – '+fmt(b*fly.length)+' cm',W/2,H-18,gold,'center');
+ let step=t<.34?0:t<.58?1:2;document.querySelectorAll('[data-step]').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.step===step));
+ write('microNote',!cloud?'Ions still form. Without supersaturation the trace stays dark.':t<.34?'The particle leaves ion pairs behind it.':t<.58?'The particle is gone. The first droplets are growing at ion sites.':'A bright patch remains long after the particle has passed.');
+ stats([['Particle',head<1?'In transit':'Gone'],['Ion sites',count+' / '+total,'gold'],['Lit sites',visible+' / '+total,'blue'],['Camera',visible?'Trace':'Dark']]);
+}
+const cases=[
+ ['Pair production','Two tracks curl apart from a single point with no visible incoming track.','A photon can convert into an electron and a positron near a nucleus. The nucleus takes recoil. The two charges curve in opposite senses.','γ + Z → e⁻ + e⁺ + Z'],
+ ['Annihilation','One trail stops. Two short, disconnected tracks start on opposite sides.','A stopped positron annihilates with an electron. The two 511 keV photons leave no continuous trail. Each can scatter from an electron, leaving a short recoil track. Recoil paths are enlarged here.','e⁺ + e⁻ → γ + γ'],
+ ['Energy loss','A single spiral tightens toward its center.','In a uniform field the radius falls with momentum. The particle is losing energy to the medium, not to the magnetic field.','r ∝ p⊥ at fixed B'],
+ ['Neutral decay','A V opens from an isolated vertex. Neither prong extends back to the wall.','One possible interpretation is a neutral kaon decaying into two charged pions. Other neutral decays can also form a V.','K⁰S → π⁺ + π⁻'],
+ ['Collision','An incoming trail splits into two charged branches at a common point.','A positive projectile can scatter from a positive target. Here both outgoing tracks bend in the same sense. A vertex alone does not identify the species.','p + p → p + p']
+];
+function eventPanel(){let c=cases[ev];$('panel').innerHTML=`<div class="stack"><h2>Read the vertices</h2><label for="event">Event sample</label><select id="event">${cases.map((s,i)=>`<option value="${i}" ${ev===i?'selected':''}>Exposure ${i+1}${reveal&&i===ev?' · '+s[0]:''}</option>`).join('')}</select>${group(['Observation','Explanation'],+reveal,'layer')}<p>${c[1]}</p>${range('rotation','Event orientation',-180,180,1,round(eventRotation/rad),round(eventRotation/rad)+'°')}${ev===0||ev===3?range('fieldScale','Relative field strength',.65,1.75,.05,fieldScale,fmt(fieldScale,2)+'×'):''}<p id="pickInfo" class="feedback"></p>${button('spinEvent','Reset event','rotate-ccw')}</div><div class="block stack">${reveal?`<h3 class="pos">${c[0]}</h3><p>${c[2]}</p><div class="math">${c[3]}</div>`:`<p>Where did a charged particle start or stop? A neutral particle leaves no continuous ionization trail.</p>${button('reveal','Reconstruct the event','scan-eye','primary')}`}${ev===2?range('loss','Tightening',20,85,1,round(density*100),round(density*100)+'%'):''}<div class="options">${button('prev','Previous','chevron-left')}${button('next','Next event','chevron-right')}</div></div><p class="tag">These are later bubble-chamber examples, not Anderson’s cloud-chamber photograph.</p>`;
+ describe('What can a gap in a trail tell us?','q v × B','White bubbles are visible. Colored paths and dashed neutral segments belong to the reconstruction.','A bubble is not a droplet','A charged particle can seed vapor bubbles in a superheated liquid. A cloud chamber does the reverse: liquid droplets condense in a gas.','Visible branches ≠ unique particle identity','The field points into the front view. Green marks candidate vertices, gold marks positive tracks, blue negative. These schematic projections suggest possible histories, not complete kinematic fits.');}
+function pattern(){let tracks=[],neutral=[],vertices=[];
+ function curve(v,a,q,r,len,z=0){let ps=samples(round(20*len),u=>{let h=a+q*u*len/r;return [v[0]+q*r*(sin(h)-sin(a)),v[1]+q*r*(cos(a)-cos(h)),(v[2]||0)+z*u]});tracks.push({ps,q})}
+ function pair(v,a,n){vertices.push(v);curve(v,a+.08,1,n*.31/fieldScale,n,.7);curve(v,a-.08,-1,n*.39/fieldScale,n,-.65)}
+ if(ev===0){let v=[0,-3.1,0];neutral.push([[0,-8,0],v]);pair(v,PI/2,9.3)}
+ if(ev===1){let v=[0,0,0];vertices.push(v);let ps=samples(125,u=>[5*(cos((u-1)*1.8)-1),5*sin((u-1)*1.8),u-1]);tracks.push({ps,q:1});for(let a of [.26,PI+.26]){let w=[3.65*cos(a),3.65*sin(a),0];neutral.push([v,w]);vertices.push(w);curve(w,a+.38,-1,1.25,2.75,.35)}}
+ if(ev===2){tracks.push({ps:samples(520,u=>{let a=u*TAU*2.45,r=7.7*(1-density*u);return [r*cos(a),r*sin(a),u*2-1]}),q:1})}
+ if(ev===3){let v=[0,-2.9,0];vertices.push(v);neutral.push([[0,-8,0],v]);curve(v,PI/2+.6,1,24/fieldScale,9,.75);curve(v,PI/2-.6,-1,24/fieldScale,9,-.75)}
+ if(ev===4){let v=[0,0,0];vertices.push(v);curve(v,PI*.71,1,12,7,.7);curve(v,PI*.21,1,15,7,-.5);tracks.push({ps:samples(140,u=>[13*(cos((u-1)*.61)-1),13*sin((u-1)*.61),u-1]),q:1})}const turn=([x,y,z])=>[x*cos(eventRotation)-y*sin(eventRotation),x*sin(eventRotation)+y*cos(eventRotation),z];for(let tr of tracks){tr.ps=tr.ps.map(turn);let exit=tr.ps.findIndex(p=>hypot(p[0],p[1])>8.4);if(exit>0)tr.ps=tr.ps.slice(0,exit)}return {tracks,vertices:vertices.map(turn),neutral:neutral.map(s=>s.map(turn))}}
+function hitEvent(p){let best=18,k=-1;pattern().tracks.forEach((tr,i)=>{for(let q of tr.ps){let gap=length2(P(...q),p);if(gap<best){k=i;best=gap}}});return k}
+function drawEvent(){let data=pattern();glass();for(let [i,{ps,q}] of data.tracks.entries()){if(eventPick===i)stroke(ps.map(v=>P(...v)),mint+'53',8);trail(ps,i+982,smooth(t),true);if(reveal){let col=q>0?gold:blue,pts=ps.map(v=>P(...v)),j=floor(pts.length*.57);stroke(pts,col+'cf',1.45);shaft(pts[j-3],pts[j+4],col)}}
+ let picked=data.tracks[eventPick];write('pickInfo',picked?`Branch ${eventPick+1} · ${reveal?(picked.q>0?'positive':'negative')+' in this reconstruction':'no assigned direction'}. `+(ev===0||ev===3?'A stronger field tightens the arc at fixed momentum.':'The pattern is drawn in the plane normal to B.'):'A track alone does not tell us which end came first.');if(reveal){for(let [v,w] of data.neutral)stroke([P(...v),P(...w)],mint,1.8,[5,5]);for(let v of data.vertices)marker(P(...v),mint)}rim();label('Exposure 0'+(ev+1),15,20,white);label(reveal?'Reconstruction':'Observation',W-15,20,mint,'right');label('Superheated liquid',14,H-21);stats([['Charged trails',data.tracks.length],['Vertices',reveal?data.vertices.length:'?','pos'],['Neutral paths',reveal?data.neutral.length:'?'],['Medium','Liquid']]);}
+
+// x,y in cm; momentum in MeV/c. Positive B points into the front view.
+const K=2.99792458,rad=PI/180,wall=8.34;
+function reference(withPb=true,sgn=1){
+ const r=63/factor,a=theta-7.6/r;
+ return {x:sgn*(r*(sin(a)-sin(theta))-(withPb?.3/Math.tan(theta):0)),y:r*(cos(theta)-cos(a))-(withPb?.3:0),a:sgn===1?a:PI-a,p:63,B:1.5*sgn,q:1,yPb:0,pb:withPb,loss:40/63};
+}
+function advance(v,d,k){let a=v.a+d*k,mid=(v.a+a)/2,u=d*k/2,l=d*(abs(u)<1e-8?1:sin(u)/u);return {...v,x:v.x+l*cos(mid),y:v.y+l*sin(mid),a,s:v.s+d}}
+function flight(o){
+ let v={x:o.x,y:o.y,a:o.a,p:o.p,s:0},pts=[v],jumps=[],reason='Window edge',loop=0;
+ const inLead=z=>o.pb&&abs(z.y-o.yPb)<.3-1e-8;
+ if(inLead(v))return {pts,jumps,reason:'Source in lead',length:0};
+ for(let i=0;i<3000;i++){
+  let k=o.q*K*o.B/v.p,h=min(.038,.035/(abs(k)||1e-8),(o.span||Infinity)-v.s),u=advance(v,h,k);if(h<1e-8){reason='Recorded span';break}
+  if(hypot(u.x,u.y)>wall||inLead(u)){
+   let l=0,r=h;for(let n=0;n<22;n++){let m=(l+r)/2,z=advance(v,m,k);if(inLead(z)||hypot(z.x,z.y)>wall)r=m;else l=m}
+   v=advance(v,l,k);pts.push(v);if(hypot(v.x,v.y)>wall-1e-6)break;
+   let thickness=.6/max(abs(sin(v.a)),1e-8),end=advance(v,thickness,0);
+   if(hypot(end.x,end.y)>wall){reason='Leaves in lead';break}
+   let p=v.p*(1-o.loss);jumps.push({start:v,end:{...end,p}});
+   for(let j=1;j<=16;j++)pts.push({...advance(v,thickness*j/16,0),p:linear(v.p,p,j/16),inside:j<16});
+   v=pts.at(-1);loop=0;if(p<1){reason='Below model range';break}continue;
+  }
+  loop+=abs(k*h);v=u;pts.push(v);if(loop>=TAU){reason='Closed orbit';break}
+ }
+ return {pts,jumps,reason,length:v.s};
+}
+const coord=v=>[v.x,v.y,0],projectPoint=v=>P(...coord(v)),endOf=f=>f.pts.at(-1);
+function atDistance(f,s){let a=0,b=f.pts.length-1;while(b-a>1){let i=(a+b)>>1;if(f.pts[i].s<s)a=i;else b=i}return abs(s-f.pts[a].s)<abs(s-f.pts[b].s)?a:b}
+function backwards(f,o){let v=endOf(f);return {...o,x:v.x,y:v.y,a:v.a+PI,p:v.p,q:-o.q,span:f.length}}
+function segments(f,until,fn){let part=[],start=0;for(let i=0;i<=until;i++){let v=f.pts[i];if(!v.inside){if(!part.length)start=i;part.push(coord(v))}if(v.inside||i===until){if(part.length>1)fn(part,start);part=[]}}}
+let beam=reference(),saved=null,fly=flight(beam),vectors=true,guide=true,inspect=false,focusAt=.43,benchTime=1;
+function traceLine(f,col,width=1,dashes=[]){segments(f,f.pts.length-1,ps=>stroke(ps.map(p=>P(...p)),col,width,dashes))}
+function displayTrail(f,s){
+ let i=atDistance(f,s);if(s<0)return;segments(f,i,(ps,index)=>trail(ps,index+143,1));
+ for(let j=i+1;j<f.pts.length;j++){let v=f.pts[j];if(v.s>s+1.12)break;if(!v.inside){let q=projectPoint(v);dot(q,1.4,blue+'77');if(j%4===1)dot([q[0]+3,q[1]-2],.92,gold)}}
+}
+function movingPoint(f,o,s){let v=f.pts[atDistance(f,s)],p=projectPoint(v),u=cos(v.a),w=sin(v.a),sg=Math.sign(o.q*o.B);
+ if(v.inside){haze(p[0],p[1],23,'#ffd083bd');return}
+ haze(p[0],p[1],23,'#adffc6cf');dot(p,4,white,mint,2);
+ if(vectors){let scale=min(2.35,46/R);shaft(p,P(v.x+scale*u,v.y+scale*w),mint,'v');if(sg)shaft(p,P(v.x-sg*w*scale,v.y+sg*u*scale),gold,'F')}
+}
+function filmProgress(){return min(1,t/transit)}
+function anchor(){return projectPoint(beam)}
+function tipPoint(){let p=projectPoint(advance({...beam,s:0},1.6+.045*beam.p,0));return [clamp(p[0],15,W-15),clamp(p[1],38,H-113)]}
+function inverse(p){let y=(H/2-42-p[1])/R/cos(tilt);return [(p[0]-W/2)/R/cos(angle)-Math.tan(angle)*sin(tilt)*y,y]}
+function platePoint(){return P(6.55,beam.yPb,0)}
+function pbShape(y){let len=sqrt(8.42**2-(abs(y)+.3)**2),a=P(-len,y+.3),b=P(len,y+.3),c=P(len,y-.3),d=P(-len,y-.3);fill([a,b,c,d],gradient(...a.slice(0,2),...b.slice(0,2),'#536066','#c2ceca','#718083','#9aa8ab','#536769'));stroke([a,b],'#e5edec');stroke([d,c],'#344651',2);for(let j=1;j<=6;j++)stroke([blend(a,d,j/7),blend(b,c,j/7)],'#0d172329',.75);if(R>18){let p=P(-6.13,y);text('Pb',p[0],p[1],'#142126','center',10)}}
+function drawVectorControls(){let s=anchor(),p=tipPoint(),b=platePoint();
+ if(beam.pb){marker(b,gold);for(let j of [-1,1])stroke([[-4,0],[0,j*4],[4,0]].map(([x,y])=>[b[0]+x,b[1]+y+j*13]),gold,1.4)}
+ shaft(s,p,mint);marker(s,blue);marker(p,mint);let labelX=p[0]>W*.63?-1:1;
+ if(!active){let x=clamp(p[0]+labelX*18,12,W-12),y=clamp(p[1]-14,42,H-64);g.save();g.shadowColor='#041016';g.shadowBlur=4;text('p',x,y,mint,'center',17,'Georgia');g.restore()}
+}
+function graphBox(){return [25,H-69,W-50,41]}
+function drawProfile(f,idx){let [x,y,w,h]=graphBox(),span=max(.001,f.length,saved?.f.length||0),peak=max(beam.p,saved?.o.p||0)*1.05,xy=v=>[x+w*v.s/span,y+h-h*v.p/peak];
+ stroke([[0,y-28],[W,y-28]],'#aecde436');label('Momentum · MeV/c',x,y-14,dim);label(fmt(f.pts[idx].p,1)+' MeV/c',W-x,y-14,mint,'right');
+ for(let i=0;i<=4;i++)stroke([[x+i*w/4,y],[x+i*w/4,y+h]],'#c1ddea21');stroke([[x,y+h],[x+w,y+h]],'#bad4ef44');
+ for(let z of f.jumps){let [a]=xy(z.start),[b]=xy(z.end);g.fillStyle=gold+'26';g.fillRect(a,y,b-a,h)}
+ if(saved)stroke(saved.f.pts.map(xy),gold,1.65,[4,4]);stroke(f.pts.map(xy),mint,1.65);let dotPos=xy(f.pts[idx]);stroke([[dotPos[0],y],[dotPos[0],y+h]],white+'84');marker(dotPos,mint);
+ label('0',x,H-13);label('Distance · cm',W/2,H-13);label(fmt(span),W-x,H-13,dim,'right')
+}
+function getScreenHit(p,f){let best=Infinity,ix=0;for(let i=0;i<f.pts.length;i++){let distance=length2(p,projectPoint(f.pts[i]));if(distance<best){best=distance;ix=i}}return {best,ix}}
+function drawLab(){
+ let f=fly,s=filmProgress()*f.length,i=atDistance(f,s),v=f.pts[i];g.save();g.beginPath();g.rect(0,0,W,H-97);g.clip();glass();opticalBench();
+ if(!photoOnly&&beam.B)for(let x=-6;x<=6;x+=3)for(let y=-6;y<=6;y+=3){if(hypot(x,y)>7.9)continue;let p=P(x,y);text(beam.B>0?'⊗':'⊙',p[0],p[1],'#9ed4e446','center',12)}
+ if(!photoOnly&&saved){traceLine(saved.f,gold+'ce',2,[5,4]);if(saved.o.pb&&(!beam.pb||saved.o.yPb!==beam.yPb))stroke([P(-7,saved.o.yPb),P(7,saved.o.yPb)],gold+'80',1,[5,6])}
+ if(!photoOnly&&guide&&t<.61)traceLine(f,'#acecb789',1.25,[3,5]);
+ let counts=develop(f);
+ if(beam.pb)pbShape(beam.yPb);rim();frontGlass();if(!photoOnly&&t<=transit&&f.length)movingPoint(f,beam,s);
+ if(!photoOnly)drawVectorControls();g.restore();opticalStatus(counts);label((beam.q>0?'e⁺':'e⁻')+'  '+fmt(beam.p,1)+' MeV/c',13,18,white);label((beam.B>0?'⊗ ':beam.B<0?'⊙ ':'')+'B  '+fmt(abs(beam.B),2)+' T',W-13,18,mint,'right');
+ if(saved&&!photoOnly)label('┄ Pinned',13,38,gold);if(!cloud||!lamp)label(!cloud?'Unsaturated':'Light off',W-13,38,gold,'right');
+ drawProfile(f,i);let radius=p=>beam.B?fmt(p/(K*abs(beam.B)))+' cm':'∞';
+ stats([['Entry radius',radius(beam.p),'blue'],['Exit radius',f.length?radius(endOf(f).p):'—','pos'],['Pb crossings',f.jumps.length,'gold'],['Path length',fmt(f.length)+' cm']]);
+ let j=f.jumps[0];write('liveNote',!f.length?'The source is inside the plate. Move the blue point into the gas.':!cloud?'Dry gas: the particle still moves but no condensation trail forms.':!beam.B?'No magnetic force. Momentum can fall in lead without a bend.':j?`First crossing: ${fmt(beam.p)} → ${fmt(j.end.p)} MeV/c. `+(beam.loss?`The radius shrinks by ${fmt(beam.loss*100,1)}%.`:'No loss: the two arcs have equal radii.'):(beam.pb?'No crossing. ':'No lead. ')+(f.reason==='Closed orbit'?'A complete turn at constant speed.':'The field turns the particle without changing the magnitude of its momentum.'));
+ write('clock',v.inside?'In lead':t>transit?(counts.wet?'Droplets':'Ion pairs'):fmt(s)+' cm');$('launch').disabled=!f.length
+}
+
+// The drawn sites sample clusters; they are not a calibrated count of collisions.
+const transit=.42, filmCache=new WeakMap();
+let photoOnly=false, lamp=1, azimuth=150, sampleSeed=1932, revealSites=true, previousView=null;
+const roundGas=(f,s)=>{let v=f.pts[atDistance(f,s)];return advance(v,s-v.s,0)};
+function exposures(f){
+ let savedFilm=filmCache.get(f);if(savedFilm?.seed===sampleSeed)return savedFilm.dots;
+ const rng=generator(sampleSeed),dots=[],noise=()=>rng()+rng()+rng()-1.5;
+ for(let s=.01;s<f.length;s+=.011-.034*Math.log(max(1e-8,rng()))){
+  if(f.jumps.some(z=>s>=z.start.s&&s<=z.end.s))continue;
+  const v=roundGas(f,s),u=s/f.length,spread=.038+.11*rng()**4;
+  dots.push({id:dots.length,u,s,x:v.x,y:v.y,a:v.a,born:transit*u,attach:.105+.036*rng(),onset:.594+.098*rng()+u*.015,
+   gain:.66+.52*rng(),side:rng()>.5?1:-1,kick:rng(),phase:TAU*rng(),dx:noise()*spread,dy:noise()*spread,z:noise()*.18,
+   shift:noise()*.085,spark:rng(),size:.63+.48*rng()});
+ }
+ if(!dots.length&&f.length>.0001)dots.push({id:0,u:0,s:0,...f.pts[0],born:0,attach:.12,onset:.62,gain:1,side:1,kick:.5,phase:0,dx:0,dy:0,z:0,shift:0,spark:.8,size:1});
+ filmCache.set(f,{seed:sampleSeed,dots});return dots
+}
+function nearestSite(u){let dots=exposures(fly);if(!dots.length)return null;let a=0,b=dots.length-1;while(b-a>1){let j=(a+b)>>1;if(dots[j].u<u)a=j;else b=j}return abs(dots[a].u-u)<=abs(dots[b].u-u)?dots[a]:dots[b]}
+function wetRadius(d,neg=false){return cloud?sqrt(clamp((t-d.onset-(neg?.026:0))*mistGain*d.gain/.26)):0}
+function illumination(d){let a=azimuth*rad;return lamp*clamp(.91+(cos(a)*d.x+sin(a)*d.y)*.051,.35,1.4)}
+const dropletStamp=document.createElement('canvas');
+function glint(x,y,r,light){
+ if(light<=.001||r<=.025)return;
+ if(!dropletStamp.width||dropletStamp.width!==64){dropletStamp.width=dropletStamp.height=64;let c=dropletStamp.getContext('2d'),f=c.createRadialGradient(31,31,0,32,32,32);for(let [p,col] of [[0,'#ffffff'],[.138,'#f7ffff'],[.22,'#caf0ffe4'],[.27,'#98d7ff60'],[.49,'#b1e2ff21'],[1,'#acdfff00']])f.addColorStop(p,col);c.fillStyle=f;c.fillRect(0,0,64,64)}
+ g.globalAlpha=clamp(light);g.drawImage(dropletStamp,x-4*r,y-4*r,8*r,8*r)
+}
+function develop(f){let dots=exposures(f),count=0,wet=0;
+ g.save();path(ring(8.43,0),true);g.clip();g.globalCompositeOperation='lighter';
+ for(let d of dots){let age=t-d.born;if(age<0)break;count++;
+  let k=wetRadius(d),b=wetRadius(d,true);if(k>0)wet++;
+  if(!photoOnly&&revealSites&&d.id%6===0&&k<.75){let p=P(d.x,d.y,d.z),u=smooth(age/d.attach);g.globalAlpha=clamp((1-k)*.94);dot(p,1.26,gold);dot([p[0]+d.side*4*u,p[1]-3*u],1.15,blue)}
+  if(!k||!lamp)continue;
+  let q=clamp((t-d.onset)*2.5),x=d.x+d.dx+d.shift*q+.014*sin(d.phase+q*3),y=d.y+d.dy-.045*q*q;
+  let L=illumination(d)*(.5+d.spark*.58),w=clamp(R/20,.78,2.9)*d.size;
+  let p=P(x,y,d.z),n=P(x+.084*d.side*sin(d.a),y-.084*d.side*cos(d.a),d.z+.07);
+  glint(p[0],p[1],w*k,L*k);glint(n[0],n[1],w*b*.83,L*b*.88);
+ }g.restore();return {count,wet,total:dots.length}
+}
+function plateEmulsion(ps,seed,amount){let rng=generator(seed);g.save();g.globalCompositeOperation='lighter';for(let p of ps){for(let i=0;i<2;i++){let a=rng(),s=rng();if(a>amount)continue;let q=P(p[0]+(rng()-.5)*.14,p[1]+(rng()-.5)*.15,(rng()-.5)*.18);glint(q[0],q[1],(.56+.65*s)*clamp(R/21,.78,2.6),amount*(.4+.56*s))}}g.restore()}
+function lightGrip(){return P(9.08*cos(azimuth*rad),9.08*sin(azimuth*rad),1.5)}
+function moveLight(p){let y=((H/2-42-p[1])/R+1.5*sin(tilt))/cos(tilt),x=((p[0]-W/2)/R-sin(angle)*(sin(tilt)*y+1.5*cos(tilt)))/cos(angle);azimuth=round((360+atan2(y,x)/rad)%360);$('lampAngle').value=azimuth;write('vallampAngle',azimuth+'°');dirty=true}
+function opticalBench(){
+ let a=azimuth*rad,src=P(8.25*cos(a),8.25*sin(a)),end=P(-8.25*cos(a),-8.25*sin(a));
+ g.save();path(ring(8.44,0),true);g.clip();
+ fill(ring(8.45,0),'#000609bc');g.globalCompositeOperation='screen';g.globalAlpha=clamp(.84*lamp);
+ fill(ring(8.45,0),gradient(...src.slice(0,2),...end.slice(0,2),'#8ccee552','#51788323','#394d5004','#a2b4b61b'));
+ haze(src[0],src[1],4.2*R,'#90deff4d');
+ for(let i=-10;i<=10;i++){let q=a+i*.019;stroke(ring(8.28+i*.005,0,q,q+.021),'#e6fcff99',.09*R)}
+ for(let [x,y,z,r] of vapor){let p=P(x,y,z);if(r>.89)glint(p[0],p[1],.22+r*.48,.04+.14*r**10)}
+ g.restore()
+}
+function frontGlass(){let a=azimuth*rad;g.save();path(ring(8.79,1.5),true);g.clip();let p=P(7*cos(a),7*sin(a),1.5),n=P(-7*cos(a),-7*sin(a),1.5);g.globalAlpha=clamp(lamp);fill(ring(8.8,1.5),gradient(...p.slice(0,2),...n.slice(0,2),'#d4f6ff10','#97d8f003','#c5ffff00','#cedaea06'));stroke(ring(8.66,1.5,a-.35,a+.35),white+'6a',1.5);g.restore();if(!photoOnly){let u=lightGrip();marker(u,lamp?white:dim);for(let i=0;i<8;i++){let a=i*PI/4;stroke([10,13].map(r=>[u[0]+cos(a)*r,u[1]+sin(a)*r]),white,1.1)}}}
+function lensTarget(){return nearestSite(t<transit?filmProgress():probe)}
+function opticalStatus(counts){let status=!counts.total?'No gas path':!counts.count?'Awaiting passage':!cloud?'Unsaturated':!counts.wet?'Before condensation':!lamp?'Light off':'Scattered light';
+ let s=photoOnly?status:`${counts.count} sites  /  ${counts.wet} wet`;
+ label(s,14,H-113,photoOnly?white:dim);$('lens').disabled=!counts.total;
+ write('opticsText',!counts.total?'The source is inside the lead.':!cloud?'Ion pairs still form. The vapor cannot sustain a visible track.':!counts.wet?'A camera cannot resolve the ion pairs. The particle crosses before droplets grow.':!lamp?'The drops are still present. Without side light there is no scattered-light track.':'A luminous arc resolves into individual drops. The incoming particle has already left the recorded path.');
+}
+
+// Local time is remapped around the chosen collision. Model time t stays global.
+const phaseNames=['Passage','Ionization','Attachment','Droplets'];
+function siteTime(d,u,inverse=false){
+ if(!d)return u;
+ let h=d.born+d.attach,knots=[[0,max(0,d.born-.045)],[.22,d.born],[.5,h],[.68,d.onset],[1,1]];
+ for(let i=1;i<knots.length;i++){let [x,y]=knots[i-1],[a,b]=knots[i];if(inverse&&u<=b)return linear(x,a,clamp((u-y)/(b-y||1)));if(!inverse&&u<=a)return linear(y,b,clamp((u-x)/(a-x)))}return 1
+}
+function atLens(){return nearestSite(probe)}
+function localProgress(){return siteTime(atLens(),t,true)}
+function focusSite(value){let u=localProgress();probe=clamp(value);let d=atLens();if(d)probe=d.u;t=siteTime(d,u);$('probe').value=round(1000*probe);write('valprobe',fmt(probe*fly.length,2)+' cm');dirty=true}
+function goPhase(i){run(false);t=siteTime(atLens(),[.11,.345,.59,1][i])}
+function microDrag(p){if(drag.kind==='strip'){focusSite((p[0]-19)/(W-38));return}run(false);t=siteTime(atLens(),clamp((p[0]-18)/(W-36)));dirty=true}
+function particlePanel(){
+ $('quick').innerHTML='<div class="phasebar">'+phaseNames.map((v,i)=>`<button data-phase="${i}">${v}</button>`).join('')+'</div>'+button('lampToggle','Side light','sun')+button('wetToggle','Vapor','droplets')+button('toLab','Free chamber','aperture');
+ $('panel').innerHTML=`<div class="stack"><h2 id="microHead">Inside a collision</h2><p id="microNote" class="feedback"></p><div class="legendLine"><span class="gold">M⁺ &nbsp; positive ion</span><span class="blue">e⁻ &nbsp; electron</span></div></div><div class="block stack">${range('probe','Site along flight',0,1000,1,round(1000*probe),fmt(probe*fly.length,2)+' cm')}<div class="options">${button('priorSite','Previous','chevron-left')}${button('afterSite','Next','chevron-right')}</div>${range('vapor','Growth rate',.35,2,.05,mistGain,fmt(mistGain,2)+'×')}${check('ions','Charge overlays',ions)}${button('burst','Replay this collision','rotate-ccw','primary')}</div><div class="block stack"><h3>What the camera sees</h3><p id="camMessage"></p><p>The strip unfolds the curved path into distance. The gray band is lead, not vapor.</p></div>`;
+ describe('Why does the trail appear after the particle has gone?','M → M⁺ + e⁻','One sampled ionization site above, the full photographic track below.','A white grain is a droplet','An energetic particle can eject an electron from a gas molecule. In air the slowed electron can attach to oxygen. Ions can serve as condensation nuclei, and side light scattered by droplets reaches the camera.','M → M⁺ + e⁻     ·     e⁻ + O₂ + X → O₂⁻ + X','One illustrative channel in air. X carries away excess energy. The incident particle keeps its charge. Symbols, paths and droplet sizes are schematic; stage durations are stretched separately. Site counts are samples, not ion yields. The growth model uses r² proportional to elapsed growth time until a display cap; it omits recombination and evaporation.');
+ syncOptics();
+}
+function molecule(p,r,c,theta=0){let x=r*.65*cos(theta),y=r*.65*sin(theta);for(let [a,b] of [[p[0]-x,p[1]-y],[p[0]+x,p[1]+y]]){let f=g.createRadialGradient(a-.28*r,b-.39*r,0,a,b,r);f.addColorStop(0,white);f.addColorStop(.26,c);f.addColorStop(1,'#13262e');dot([a,b],r,f,c+'98',.65)}}
+function corona(p,r,c,s){dot(p,r,c+'14',c,1.2);let q=[p[0]+.74*r,p[1]-.72*r];dot(q,9,'#10252c',c);text(s,...q,c,'center',14)}
+function glassDrop(p,r,light){let [x,y]=p;g.save();g.globalAlpha=light?.95:.26;let f=g.createRadialGradient(x-.42*r,y-.48*r,1,x,y,r*1.08);f.addColorStop(0,'#f1ffffad');f.addColorStop(.26,'#8ac7ef40');f.addColorStop(.78,'#5da3cb28');f.addColorStop(1,'#b8ecff9c');dot(p,r,f,blue+'bb',1.1);if(light){let arc=(a,l)=>samples(27,u=>[x+r*.84*cos(a+l*u),y+r*.84*sin(a+l*u)]);stroke(arc(3.6,.79),white+'d5',max(1,r*.076));stroke(arc(.42,.89),blue+'a9',1.3);dot([x-.34*r,y-.54*r],r*.094,white)}g.restore()}
+function placeLabel(p,s,c,above){let y=p[1]+above;stroke([[p[0],y-Math.sign(above)*11],[p[0],y-Math.sign(above)*22]],c+'a1');label(s,p[0],y,c,'center')}
+function pictureStrip(d){let x=u=>19+(W-38)*u,y=H*.845,wet=0,pairs=0;
+ stroke([[14,H*.716],[W-14,H*.716]],'#a9cad347');label('Camera',17,H*.759,white);label(!cloud?'Unsaturated':!lamp?'Light off':'Side light on',W-17,H*.759,cloud&&lamp?blue:gold,'right');
+ g.fillStyle='#050e13';g.fillRect(18,y-16,W-36,32);
+ for(let z of fly.jumps){let a=x(z.start.s/fly.length),b=x(z.end.s/fly.length);g.fillStyle='#525f64';g.fillRect(a,y-16,b-a,32);if(b-a>17)label('Pb',(a+b)/2,y,white,'center')}
+ g.save();g.globalCompositeOperation='lighter';for(let v of exposures(fly)){if(t<v.born)break;pairs++;let k=wetRadius(v);if(k>0){wet++;glint(x(v.u),y+v.dy*33,k*v.size*1.5,illumination(v)*k);glint(x(v.u),y+v.dy*33+v.side*2,wetRadius(v,true),illumination(v)*.68)}}g.restore();
+ let focus=x(d.u);stroke([[focus,y-20],[focus,y+20]],gold,1.35);fill([[focus-5,y-23],[focus+5,y-23],[focus,y-17]],gold);label('0',19,H-15);label(fmt(d.s,2)+' cm',W/2,H-15,gold,'center');label(fmt(fly.length,1)+' cm',W-19,H-15,dim,'right');
+ write('camMessage',!wet?(!cloud?'Ionization persists, but the vapor cannot sustain droplets.':'No drops yet. The camera does not resolve the charged particles.'):!lamp?'Drops have formed but are unlit.':'The white specks are light scattered by growing drops.');
+ stats([['Site',d.id+1,'gold'],['Ionized sites',pairs],['Wet sites',wet,'blue'],['Camera',wet&&lamp?'Trace':'Dark']]);
+}
+function molecularView(){
+ let d=atLens();if(!d){label('No path in gas',W/2,H*.4,white,'center');write('microNote','Move the source outside the lead plate in Free chamber.');stats([['Sites','0'],['Camera','Dark']]);write('clock','No gas');return}
+ let u=localProgress(),phase=u<.22?0:u<.5?1:u<.68?2:3,age=t-d.born,attached=age>=d.attach-1e-8,hit=age>=-1e-8,k=wetRadius(d),b=wetRadius(d,true),rng=generator(1709+d.id),r=min(W/21,H/23,30),y=H*.348;
+ let origin=[W*.365,y],target=[W*.66,y+d.side*(.096+.027*d.kick)*H],jitter=smooth((u-.22)/.12),ion=[origin[0]-r*.34*jitter,origin[1]+r*.23*jitter],primary=[linear(-14,origin[0],u/.22),y-r*.37];
+ if(hit)primary[0]=linear(origin[0],W+36,(u-.22)/.158);
+ let eTrack=samples(8,v=>{let q=blend(origin,target,v);q[0]+=sin(v*PI)*r*.5*cos(v*18+d.phase);q[1]+=sin(v*PI)*r*.63*sin(21*v+d.phase);return q});let progress=clamp(age/d.attach),part=progress*(2-progress)*8,j=min(7,floor(part)),e=blend(eTrack[j],eTrack[j+1],part-j);
+ label('Site '+(d.id+1),15,20,gold);label('Local model',W-14,20,dim,'right');
+ g.save();g.beginPath();g.rect(0,34,W,H*.595);g.clip();
+ for(let i=0;i<64;i++){let p=[W*rng()+10*cos(i+u*5),H*(.06+.56*rng())+9*sin(u*6+i)],z=rng();g.globalAlpha=.07+.19*z;molecule(p,1+4*z,'#8dbccd',i+.7*u)}g.globalAlpha=1;
+ for(let [p,amount,sg] of [[ion,k,1],[target,b,-1]]){if(!cloud||!hit||sg<0&&!attached)continue;let start=d.onset-(sg>0?.112:.078);for(let n=0;n<27;n++){let a=n*2.4+d.phase,tau=(t-start)*mistGain*3-n*.027;if(tau<=0||tau>=1)continue;let len=r*(1.4*amount+3.7*(1-tau));g.globalAlpha=sin(PI*tau)*.67;molecule([p[0]+len*cos(a),p[1]+len*sin(a)],2.15,blue,a)}g.globalAlpha=1}
+ molecule(ion,r*.68,hit&&ions?gold:'#b0ccd3',.23+jitter*.23);molecule(target,r*.66,attached&&ions?blue:'#b0ccd3',-.43);
+ if(ions){if(hit)corona(ion,1.28*r,gold,'+');if(attached)corona(target,1.26*r,blue,'−');
+ if(hit&&u<.69){stroke([...eTrack.slice(0,j+1),e],blue+'aa',1.7,[3,4]);if(!attached){haze(...e,15,'#88ceffac');dot(e,7,'#0c2534',blue,1.5);text('−',...e,white,'center',13)}}}
+ if(primary[0]<W+22){let [x,h]=primary;stroke([[x-74,h],[x,h]],gradient(x-74,h,x,h,'#a8fbc000','#c4ffbc'),2.5);haze(x,h,20,'#a9f9bcab');dot(primary,5,mint);if(x>22&&x<W-22&&abs(x-origin[0])>r*1.5)text(beam.q>0?'e⁺':'e⁻',x,h-19,mint,'center',17,'Georgia')}
+ if(k>.015)glassDrop(ion,r*1.97*k,lamp);if(b>.015)glassDrop(target,r*1.86*b,lamp);
+ placeLabel(ion,hit&&ions?'M⁺':'M',hit&&ions?gold:white,-d.side*2.9*r);placeLabel(target,attached&&ions?'O₂⁻':'O₂',attached&&ions?blue:white,-d.side*2.85*r);
+ if(attached&&u<.67){let q=[target[0]+r*(1.8+2.5*smooth((u-.5)/.168)),target[1]-d.side*r*.35];molecule(q,r*.46,'#b6cdd1',u*7);label('X',q[0],q[1]+r,dim,'center')}
+ g.restore();
+ let y0=H*.662;stroke([[18,y0],[W-18,y0]],'#6a8589',2);for(let v of [.22,.5,.68])stroke([[18+(W-36)*v,y0-5],[18+(W-36)*v,y0+5]],dim);let pos=[18+(W-36)*u,y0];stroke([[18,y0],pos],mint,2.2);marker(pos,mint);
+ pictureStrip(d);write('clock',phaseNames[phase]);$('priorSite').disabled=d.id===0;$('afterSite').disabled=d.id===exposures(fly).length-1;
+ document.querySelectorAll('[data-phase]').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.phase===phase));
+ write('microHead',['A passing charge','An electron escapes','A negative ion forms',cloud?'Vapor condenses':'No stable droplets'][phase]);
+ write('microNote',[(beam.q>0?'The positron':'The incident electron')+' approaches a neutral molecule. The green marker is the incoming particle.','Energy transferred to the molecule frees an electron. The positive ion stays near the flight path while the electron loses energy in collisions.','The slow electron attaches to oxygen. A neighboring molecule X carries away energy. Each ion can seed a drop.',cloud?'Vapor molecules join clusters around ions. The two drops are shown greatly enlarged.':'Turning off supersaturation prevents stable droplet growth here. The ion pair still forms.'][phase]);
+ write('law',['M + O₂','M → M⁺ + e⁻','e⁻ + O₂ + X → O₂⁻ + X',cloud?'r² ∝ Δt':'No condensation'][phase]);
+}
+
+function write(id,value){let el=$(id);if(el&&el.textContent!==String(value))el.textContent=value}
+function describe(...values){['question','law','tip','insight','explain','formula','notation'].forEach((id,i)=>write(id,values[i]));cv.setAttribute('aria-label',values[0]+' '+values[2])}
+let statKey='';function stats(entries){let key=JSON.stringify(entries);if(statKey===key)return;statKey=key;$('stats').innerHTML=entries.map(([name,v,c])=>`<div><span>${name}</span><b class="${c||''}">${v}</b></div>`).join('')}
+const icon=(id,title,shape)=>`<button id="${id}" class="icon" title="${title}" aria-label="${title}"><i data-lucide="${shape}"></i></button>`;
+function updateIcon(id,title,shape){let el=$(id);el.title=title;el.setAttribute('aria-label',title);el.innerHTML=`<i data-lucide="${shape}"></i>`;lucide.createIcons()}
+function run(value){if(active!==value){active=value;updateIcon('play',value?'Pause':'Play',value?'pause':'play')}dirty=true}
+function replay(force=true){if(force||!reduced.matches){t=tab===1?siteTime(atLens(),0):0;run(true)}else{t=1;run(false)}}
+function still(){if(cv.width&&!reduced.matches){let old=document.createElement('canvas');old.width=cv.width;old.height=cv.height;old.className='ghost';old.getContext('2d').drawImage(cv,0,0);$('stage').append(old);old.animate([{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(4px)'}],{duration:360,easing:'ease-out'}).onfinish=()=>old.remove()}}
+function resize(){W=cv.clientWidth;H=cv.clientHeight;dpr=min(2,devicePixelRatio||1);cv.width=round(W*dpr);cv.height=round(H*dpr);g.setTransform(dpr,0,0,dpr,0,0);dirty=true}
+function rotate(a,b,z=1){angle=a;tilt=b;zoom=z;dirty=true}
+function spinView(){return tab===3||tab===2||(tab===0&&!mode)}
+function render(){if(!W)return;dirty=false;setupCamera();g.lineCap=g.lineJoin='round';ground();handles=[];[drawCase,molecularView,drawEvent,drawLab][tab]();$('time').value=round((tab===1?localProgress():t)*1000);if(tab!==3&&tab!==1)write('clock',tab===1?t<.34?'Passage':t<.58?'Ion trail':'Afterward':tab===0&&mode===2?choice?round(t*100)+'%':'Trial':round(t*100)+'%')}
+function frame(now){let dt=clamp((now-previous)/1000,0,.055);previous=now;if(active&&!document.hidden){let v=clamp((tab===1?localProgress():t)+dt*+$('rate').value/(tab===3?5.3:tab===1?8:tab===0&&mode===2?5:2.1));t=tab===1?siteTime(atLens(),v):v;if(v===1)run(false);dirty=true}if(dirty)render();requestAnimationFrame(frame)}
+function panel(){document.querySelectorAll('[data-tab]').forEach(e=>e.setAttribute('aria-pressed',+e.dataset.tab===tab));$('stage').classList.toggle('live',tab===3);$('quick').replaceChildren();$('stage').classList.toggle('micro',tab===1);[casePanel,particlePanel,eventPanel,freePanel][tab]();resize();$('tools').innerHTML=spinView()?icon('front','Front view','scan')+icon('perspective','Oblique view','box')+icon('less','Zoom out','zoom-out')+icon('more','Zoom in','zoom-in'):'';
+ let locked=tab===0&&(mode===1||(mode===2&&!choice));document.querySelector('.player').hidden=locked;cv.style.cursor=spinView()?'grab':'crosshair';lucide.createIcons();dirty=true;render()}
+function goto(j){still();if(tab===3&&j!==3){benchTime=t;previousView=[angle,tilt,zoom];if(j===1&&drag?.kind!=='inspect')probe=lensTarget()?.u??probe}tab=j;drag=null;run(false);t=j===3?benchTime:1;rotate(...(spinView()&&j!==3?[.36,-.18]:[0,0]));if(j===3&&previousView)rotate(...previousView);if(j===1||j===2||j===0&&mode===0)replay(false);panel()}
+function changeMode(j){still();mode=j;t=1;run(false);if(j===2){choice=0;answers=false}rotate(...(j?[0,0]:[.32,-.17]));panel();if(innerWidth<=820&&j===1)$('stage').scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'})}
+function setLead(v){still();lead=v;answers=false;fit=[9,9];if(mode===2&&choice)replay(false);panel()}
+function viewEvent(i){eventPick=-1;eventRotation=0;fieldScale=1;ev=(i+cases.length)%cases.length;reveal=false;goto(2)}
+function setProbe(n){probe=clamp(n);$('probe').value=round(100*probe);write('valprobe',round(100*probe)+'%');dirty=true}
+function reset(){previousView=null;photoOnly=false;lamp=1;revealSites=true;azimuth=150;sampleSeed=1932;mode=0;lead=true;polarity=1;choice=0;fit=[9,9];answers=false;probe=.46;cloud=ions=true;ev=0;reveal=false;density=.55;$('rate').value='1';beam=reference();fly=flight(beam);saved=null;guide=vectors=true;tab=3;benchTime=1;mistGain=1;eventRotation=0;fieldScale=1;eventPick=-1;testLoss=40/63;goto(3);replay(false)}
+document.addEventListener('click',e=>{let el=e.target.closest('button');if(!el)return;let data=el.dataset;if(liveClick(el,data))return;if('tab' in data)return goto(+data.tab);if('mode' in data)return changeMode(+data.mode);if('step' in data){run(false);t=[.18,.39,1][+data.step];return}if('layer' in data){reveal=!!+data.layer;panel();return}
+ switch(el.id){case 'reset':reset();break;case 'theme':{let root=document.documentElement,dark=root.dataset.theme==='dark';root.dataset.theme=dark?'light':'dark';updateIcon('theme',dark?'Dark theme':'Light theme',dark?'moon':'sun');break}
+ case 'more':zoom=clamp(zoom*1.2,.66,2.45);break;case 'less':zoom=clamp(zoom/1.2,.66,2.45);break;case 'front':still();rotate(0,0);break;case 'perspective':still();rotate(.73,-.34);break;
+ case 'play':if(t>=1)t=0;run(!active);break;case 'replay':case 'burst':replay();break;
+ case 'measure':changeMode(1);break;case 'auto':for(let i=0;i<2;i++)setFit(i,round(actual(i)*10)/10);render();break;case 'proceed':changeMode(2);break;
+ case 'up':case 'down':choice=el.id==='up'?1:-1;answers=false;replay(false);if(reduced.matches)t=.68;panel();break;case 'identity':if(!fitValid())break;answers=true;panel();break;
+ case 'priorSite':case 'afterSite':{let d=atLens();if(d)focusSite(exposures(fly)[d.id+(el.id==='priorSite'?-1:1)]?.u??probe);break}
+ case 'micro':goto(1);break;case 'back':goto(0);break;case 'prev':viewEvent(ev-1);break;case 'next':viewEvent(ev+1);break;case 'reveal':reveal=true;panel();break;
+ }dirty=true});
+$('panel').oninput=e=>{let el=e.target,v=+el.value;if(liveInput(el,v))return;switch(el.id){case 'probe':focusSite(v/1000);break;case 'loss':density=v/100;write('valloss',v+'%');break;case 'r0':case 'r1':setFit(+el.id[1],v);break;case 'cloud':cloud=el.checked;break;case 'ions':ions=el.checked;break;case 'lead':setLead(el.checked);break;case 'flip':still();polarity=el.checked?-1:1;panel();break}dirty=true};
+$('panel').onchange=e=>{if(e.target.id==='event')viewEvent(+e.target.value)};
+$('time').oninput=e=>{let v=+$('time').value/1000;t=tab===1?siteTime(atLens(),v):v;run(false)};
+function pointer(e){let box=cv.getBoundingClientRect();return [e.clientX-box.left,e.clientY-box.top]}
+cv.onpointerdown=e=>{if(drag)return;let p=pointer(e);cv.setPointerCapture(e.pointerId);drag={id:e.pointerId,p,angle,tilt,travel:0};if(grabScene(p,e))return;if(tab===1){setProbe(((p[0]-14)/(W-28)-.2)/.6)}else if(tab===0&&mode===1){drag.i=length2(p,handles[0])<length2(p,handles[1])?0:1;if(length2(p,handles[drag.i])>(e.pointerType==='touch'?42:30))drag.i=-1}else if(tab===0&&mode===2&&choice){run(false);t=clamp(choice>0?1-p[1]/H:p[1]/H)}};
+cv.onpointermove=e=>{if(!drag||e.pointerId!==drag.id)return;let p=pointer(e),dx=p[0]-drag.p[0],dy=p[1]-drag.p[1];drag.travel=max(drag.travel,hypot(dx,dy));if(moveScene(p,dx,dy))return;if(tab===1)setProbe(((p[0]-14)/(W-28)-.2)/.6);else if(spinView()){if(drag.travel>4)rotate(clamp(drag.angle+dx*.008,-1.35,1.35),clamp(drag.tilt-dy*.008,-1.25,1.25),zoom)}else if(mode===1&&drag.i>=0)matchGrip(drag.i,p);else if(mode===2&&choice)t=clamp(choice>0?1-p[1]/H:p[1]/H);dirty=true};
+cv.onpointerup=e=>{if(!drag||e.pointerId!==drag.id)return;let [x,y]=pointer(e);if(releaseScene([x,y])){drag=null;return}if(tab===0&&!mode&&drag.travel<5&&abs(y-P(0,0,1.23)[1])<max(14,.5*R)&&abs(x-W/2)<8.4*R*cos(angle))setLead(!lead);drag=null};cv.onlostpointercapture=cv.onpointercancel=()=>drag=null;
+cv.onwheel=e=>{if(!spinView())return;e.preventDefault();zoom=clamp(zoom*Math.exp(-e.deltaY*.0013),.66,2.45);dirty=true};
+cv.onkeydown=e=>{if(e.code==='Space'){e.preventDefault();if(!document.querySelector('.player').hidden)$('play').click()}if(e.key.startsWith('Arrow')){e.preventDefault();let s=['ArrowLeft','ArrowDown'].includes(e.key)?-1:1;if(spinView())rotate(clamp(angle+(e.key==='ArrowLeft'||e.key==='ArrowRight'?s*.12:0),-1.35,1.35),clamp(tilt+(e.key==='ArrowUp'||e.key==='ArrowDown'?s*.12:0),-1.25,1.25),zoom);else if(tab===1)focusSite(probe+s*.05);else if(mode===2){run(false);t=clamp(t+s*.035)}}};
+function boot(){tab=3;rotate(0,0);resize();panel();replay(false);new ResizeObserver(resize).observe(cv);requestAnimationFrame(frame)}
+
+let mistGain=1,eventRotation=0,fieldScale=1,eventPick=-1,testLoss=40/63;
+function freePanel(){
+ $('quick').innerHTML=group(['e⁺','e⁻'],beam.q>0?0:1,'sign')+button('reverseB','Flip B','arrow-left-right')+button('plateSwitch','Lead','minus')+button('pin','Pin','pin')+button('launch','Run','play');
+ $('panel').innerHTML=`<div class="stack"><div class="row"><h2>Cloud chamber</h2>${button('lens','Inspect','microscope')}</div>${group(['Model','Camera'],+photoOnly,'camera')}<div class="row">${button('lampToggle','Side light','sun')}${button('wetToggle','Vapor','droplets')}${button('resample','Reseed','shuffle')}</div><p id="opticsText" class="feedback"></p><div class="legendLine"><span class="blue">● Origin</span><span class="pos">↗ Momentum</span><span class="gold">↕ Lead</span></div>${range('momentum','Initial momentum',6,100,.1,beam.p,'','pos')}${range('direction','Direction',-180,180,.1,0,'')}${range('magnet','Magnetic field',-3,3,.05,beam.B,'')}${range('plateY','Plate position',-4.5,4.5,.05,beam.yPb,'','gold')}${range('retention','Loss per crossing',0,85,.1,0,'','gold')}<p class="feedback" id="liveNote"></p><div id="savedParams" class="gold" hidden></div></div>
+ <div class="options">${button('baseline','1932 setup','rotate-ccw')}${button('reverseTrial','Trace back','undo-2')}</div>
+ <div class="block">${check('forecast','Predicted path',guide,'dashed')}${check('vectors','Velocity & force',vectors,'v, F')}${check('showSites','Ion pairs',revealSites,'+ / −')}${range('lampAngle','Side light angle',0,360,1,azimuth,azimuth+'°')}</div>
+ <div class="block stack"><div class="options">${button('developNow','Expose','camera')}${button('historic','Test evidence','scan-line')}</div><p class="tag">A model of the recorded event. Loss is an adjustable fraction of momentum, not a material constant.</p></div>`;
+ describe('Could a particle of opposite charge retrace the same arc?','F = q v × B','White droplets scatter light. Gold and blue points represent invisible charges.','Can a track run backwards?','Reversing both momentum and charge preserves the curve in a uniform field. With a loss in lead the returning particle turns too tightly after crossing. The dashed gold curve is the pinned run.','r = p⊥ / (|q| B)','The field changes direction, not energy. White marks are condensation. The bright point, vectors and dotted forecast are explanatory overlays. Positive B points into the front view.');syncLab()
+}
+function syncLab(){
+ syncOptics();
+ for(let [id,x,unit,d] of [['momentum',beam.p,' MeV/c',1],['direction',atan2(sin(beam.a),cos(beam.a))/rad,'°',1],['magnet',beam.B,' T',2],['plateY',beam.yPb,' cm',2],['retention',beam.loss*100,'%',1]]){$(id).value=x;write('val'+id,fmt(x,d)+unit)}
+ for(let id of ['plateY','retention'])$(id).disabled=!beam.pb;
+ document.querySelectorAll('[data-sign]').forEach(b=>b.setAttribute('aria-pressed',beam.q===(+b.dataset.sign?-1:1)));
+ $('plateSwitch').setAttribute('aria-pressed',beam.pb);$('pin').setAttribute('aria-pressed',!!saved);$('pin').lastChild.textContent=saved?'Unpin':'Pin';$('reverseTrial').disabled=fly.length<.4||endOf(fly).p<6||endOf(fly).inside;
+ $('savedParams').hidden=!saved;if(saved){let o=saved.o;write('savedParams',`Pinned: ${o.q>0?'e⁺':'e⁻'} · ${fmt(o.p)} MeV/c · ${fmt(o.B,2)} T · ${o.pb?fmt(o.loss*100)+'% loss':'no lead'}`)}dirty=true
+}
+function updateBeam(p={},fire=false){if(!p.span)delete beam.span;Object.assign(beam,p);fly=flight(beam);t=1;run(false);syncLab();if(fire&&fly.length)replay(false)}
+function liveClick(el,data){
+ if('camera' in data){photoOnly=!!+data.camera;syncOptics();return true}
+ if('phase' in data){goPhase(+data.phase);return true}
+ if('sign' in data){updateBeam({q:+data.sign?-1:1},true);return true}
+ switch(el.id){
+ case 'lampToggle':lamp=1-lamp;syncOptics();break;
+ case 'wetToggle':cloud=!cloud;syncOptics();break;
+ case 'resample':sampleSeed++;replay();break;
+ case 'developNow':t=1;run(false);break;
+ case 'pin':photoOnly=false;saved=saved?null:{o:{...beam},f:fly};syncLab();break;
+ case 'launch':replay();break;
+ case 'reverseB':updateBeam({B:-beam.B},true);break;
+ case 'plateSwitch':updateBeam({pb:!beam.pb},true);break;
+ case 'baseline':saved=null;rotate(0,0);cloud=true;lamp=1;photoOnly=false;updateBeam(reference(),true);break;
+ case 'reverseTrial':photoOnly=false;saved={o:{...beam},f:fly};updateBeam(backwards(fly,beam),true);break;
+ case 'lens':probe=lensTarget()?.u??.35;goto(1);break;
+ case 'historic':mode=2;lead=true;polarity=1;choice=0;answers=false;testLoss=40/63;goto(0);break;
+ case 'toLab':if(tab===1)benchTime=t;goto(3);break;
+ case 'caseLab':beam=trialBeam();fly=flight(beam);saved=null;benchTime=1;goto(3);replay(false);break;
+ case 'dry':cloud=!cloud;$('cloud').checked=cloud;dirty=true;break;
+ case 'matchPb':testLoss=40/63;panel();replay(false);break;
+ case 'spinEvent':eventRotation=0;fieldScale=1;eventPick=-1;panel();break;
+ default:return false}return true
+}
+function liveInput(el,v){
+ switch(el.id){
+ case 'fieldScale':fieldScale=v;write('valfieldScale',fmt(v,2)+'×');break;
+ case 'rotation':eventRotation=v*rad;write('valrotation',v+'°');break;
+ case 'vapor':mistGain=v;write('valvapor',fmt(v,2)+'×');break;
+ case 'hypLoss':testLoss=v/100;if($('proof'))$('proof').hidden=!fitValid();write('valhypLoss',fmt(v)+'%');run(false);t=1;break;
+ case 'momentum':updateBeam({p:v});break;case 'direction':updateBeam({a:v*rad});break;
+ case 'magnet':updateBeam({B:v});break;case 'plateY':updateBeam({yPb:v});break;case 'retention':updateBeam({loss:v/100});break;
+ case 'lampAngle':azimuth=v;write('vallampAngle',v+'°');break;
+ case 'showSites':revealSites=el.checked;break;case 'forecast':guide=el.checked;break;case 'vectors':vectors=el.checked;break;
+ default:return false}dirty=true;return true
+}
+function grabScene(p,e){
+ let tol=e.pointerType==='touch'?24:16;
+ if(tab===1){drag.kind=p[1]<H*.715?'collide':'strip';microDrag(p);return true}
+ if(tab===2){let a=hitEvent(p);if(a!==-1){drag.kind='branch';drag.index=a;drag.start=eventRotation;drag.polar=atan2(H/2-2-p[1],p[0]-W/2);eventPick=a;dirty=true;return true}}
+ if(tab===0&&mode===2&&choice){drag.kind='trial';scrubTrial(p);return true}
+ if(tab!==3)return false;
+ if(!photoOnly&&length2(p,lightGrip())<tol){drag.kind='light';return true}
+ let z=getScreenHit(p,fly),r=inverse(p);drag.kind=p[1]>H-96?'chart':length2(p,tipPoint())<=tol?'tip':length2(p,anchor())<=tol?'base':beam.pb&&(length2(p,platePoint())<=tol||abs(r[1]-beam.yPb)<.42&&abs(r[0])<7.7)?'plate':z.best<tol?'track':'orbit';
+ if(photoOnly&&drag.kind!=='chart')drag.kind=z.best<tol&&fly.length?'inspect':'orbit';
+ if(['chart','track'].includes(drag.kind))moveScene(p,0,0);return true
+}
+function moveScene(p,dx,dy){
+ if(!drag.kind)return false;
+ if(drag.kind==='collide'||drag.kind==='strip'){microDrag(p);return true}
+ if(drag.kind==='light'){moveLight(p);return true}
+ if(drag.kind==='inspect'){probe=fly.pts[getScreenHit(p,fly).ix].s/fly.length;dirty=true;return true}
+ if(drag.kind==='trial'){scrubTrial(p);return true}
+ if(drag.kind==='branch'){if(drag.travel>5){let a=atan2(H/2-2-p[1],p[0]-W/2);eventRotation=atan2(sin(drag.start+a-drag.polar),cos(drag.start+a-drag.polar));$('rotation').value=round(eventRotation/rad);write('valrotation',round(eventRotation/rad)+'°')}dirty=true;return true}
+ let [x,y]=inverse(p),r=max(1,hypot(x,y)/8.05);
+ switch(drag.kind){
+ case 'base':updateBeam({x:x/r,y:y/r});break;
+ case 'tip':x-=beam.x;y-=beam.y;updateBeam({a:atan2(y,x),p:clamp((hypot(x,y)-1.6)/.045,6,100)});break;
+ case 'plate':updateBeam({yPb:clamp(y,-4.5,4.5)});break;
+ case 'track':case 'chart':{run(false);let s=drag.kind==='chart'?clamp((p[0]-25)/(W-50))*max(fly.length,saved?.f.length||0):fly.pts[getScreenHit(p,fly).ix].s;probe=clamp(s/(fly.length||1));t=probe*transit;dirty=true;break}
+ case 'orbit':if(drag.travel>4)rotate(clamp(drag.angle+dx*.007,-1.12,1.12),clamp(drag.tilt-dy*.007,-1,1),zoom);break
+ }return true
+}
+function releaseScene(p){if(!drag.kind)return false;
+ if(tab===3){if(drag.kind==='inspect'){probe=fly.pts[getScreenHit(p,fly).ix].s/fly.length;goto(1);return true}if(drag.kind==='plate'&&drag.travel<4)updateBeam({pb:false},true);else if(['base','tip','plate'].includes(drag.kind)&&fly.length)replay(false);else if(!photoOnly&&drag.kind==='orbit'&&drag.travel<4){let [x,y]=inverse(p);if(hypot(x,y)<8.2)updateBeam({x,y},true)}}return true}
+cv.addEventListener('pointermove',e=>{if(drag||tab!==3)return;let p=pointer(e);cv.style.cursor=p[1]>H-97?'ew-resize':length2(p,platePoint())<18&&beam.pb?'ns-resize':min(length2(p,anchor()),length2(p,tipPoint()))<18?'move':getScreenHit(p,fly).best<12?'crosshair':'grab'});
+function syncOptics(){
+ for(let [id,v] of [['lampToggle',lamp],['wetToggle',cloud]])$(id)?.setAttribute('aria-pressed',!!v);
+ if(tab===3){document.querySelectorAll('[data-camera]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.camera===+photoOnly));for(let id of ['forecast','vectors','showSites'])$(id).disabled=photoOnly;
+ write('tip',photoOnly?'Camera view · Only scattered light reveals the track.':'The rim light illuminates the droplets. Blue and gold dots are charge markers.');}
+ dirty=true
+}
+boot();
+
+</script><style>#review{padding:5px 0 10px;min-width:0;color:var(--mut);font:13px/1.45 'Helvetica Neue',Arial,sans-serif}#review [hidden]{display:none!important}#review-head{display:flex;align-items:center;gap:12px}#review button{display:inline-flex;gap:7px;align-items:center;color:var(--mut);background:none;padding:5px 0;min-height:34px;border:0;cursor:pointer;font:inherit}#review button:hover,#review-pin:hover span{color:var(--acc)}#review svg{width:15px;height:15px}#review-clear{margin-left:auto}#review-name{color:var(--ink);padding:6px 0 9px}#review-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:17px}#review-values>div{display:grid;align-items:baseline;gap:6px;grid-template-columns:1.14fr 1fr 1fr;border-top:1px solid var(--hair,#52666166);padding:8px 0;overflow-wrap:anywhere}#review-values strong,#review-values samp{font:12px/1.45 var(--mono,monospace);text-align:right}#review-values strong{color:var(--ink)}#review-values .changed strong{color:var(--acc)}#review-values samp{color:var(--gold,var(--amber))}#panel button[data-op=pin]{display:none!important}#proof[hidden]{display:none!important}button:disabled{opacity:.47;cursor:not-allowed}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--acc);outline-offset:2px}#plot{touch-action:none}#stats b,#readings b{font-variant-numeric:tabular-nums;overflow-wrap:anywhere;white-space:normal}button,select{touch-action:manipulation}.tabs button{min-height:39px}@media(max-width:1120px){#review-values{grid-template-columns:1fr}}@media(max-width:620px){.tabs{flex-wrap:wrap;row-gap:1px}#review button,.player button,.options button,.presets button,.switch button{min-height:40px}#review-values>div{grid-template-columns:1.2fr 1fr 1fr}aside input[type=range]{min-height:30px}.tabs button{min-height:42px}.player{flex-wrap:wrap}#stats b,#readings b{font-size:12px}}@media(prefers-reduced-motion:reduce){.swap,.ghost{display:none!important}}</style><script>(()=>{
+ const q=s=>document.querySelector(s),get=id=>document.getElementById(id),stats=q('#stats,#readings');if(!stats)return;
+ const group=document.createElement('div');group.id='review';group.innerHTML=`<div id="review-head"><button id="review-pin" type="button" title="Capture displayed values"><i data-lucide="bookmark"></i><span>Compare readings</span></button><button hidden id="review-clear" type="button" title="Remove reference">Clear</button></div><div id="review-compare" hidden><div id="review-name"></div><div id="review-values"></div></div>`;stats.after(group);
+ const box=get('review-compare'),clear=get('review-clear'),pin=get('review-pin'),list=get('review-values');let saved=null;
+ const active=()=>q('.tabs [aria-pressed=true],.tabs .active,.tabs [aria-selected=true]')?.textContent.trim()||q('h1')?.textContent;
+ function read(){return Array.from(stats.children,e=>[e.querySelector('span')?.textContent||e.firstElementChild?.textContent||'',e.querySelector('b,strong')?.textContent||e.lastElementChild?.textContent||e.textContent])}
+ function clearAll(){box.hidden=clear.hidden=true;saved=null;pin.querySelector('span').textContent='Compare readings';list.replaceChildren()}
+ function compare(){if(!saved)return;const live=read();if(active()!==saved.scene){clearAll();return}for(let i=0;i<saved.rows.length;i++){let cell=list.children[i],pair=live.find(e=>e[0]===saved.rows[i][0]),val=pair?pair[1]:'—';if(cell.lastChild.textContent!==val)cell.lastChild.textContent=val;cell.classList.toggle('changed',val!==saved.rows[i][1])}}
+ pin.onclick=()=>{let rows=read();if(!rows.length)return;saved={scene:active(),rows};box.hidden=clear.hidden=false;pin.querySelector('span').textContent='Replace reference';get('review-name').textContent=saved.scene+'  ·  Reference → Live';list.replaceChildren();for(let [label,value] of rows){let el=document.createElement('div');for(let [tag,text] of [['span',label],['samp',value],['strong',value]]){let part=document.createElement(tag);part.textContent=text;el.append(part)}list.append(el)}compare()};clear.onclick=clearAll;
+ new MutationObserver(compare).observe(stats,{subtree:true,childList:true,characterData:true});document.addEventListener('click',e=>{if(e.target.closest('.tabs button,#reset,#tiles button'))clearAll()},true);get('pick')?.addEventListener('change',clearAll);
+ document.addEventListener('click',e=>{if(e.target.closest('[data-op="pin"]')){e.preventDefault();e.stopImmediatePropagation();pin.click()}},true);
+ const cv=get('plot');if(cv){cv.setAttribute('aria-details',stats.id);cv.addEventListener('pointercancel',()=>{if(typeof drag!=='undefined')drag=null});}
+ if(window.lucide)lucide.createIcons();
+})();</script><script src="studio.js"></script></body></html>

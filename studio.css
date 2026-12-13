@@ -1,0 +1,69 @@
+/* One studio, independent experiment controllers. */
+html:root{--gold:var(--amber)}
+body.studio{color:var(--ink);background:var(--bg);font:14px/1.6 var(--sans)}
+.studio main.shell{width:100%;max-width:1440px;padding:0 48px 40px;margin:auto;display:block}
+.studio .top{padding:16px 0;min-height:82px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between}
+.studio .top nav{display:flex;align-items:center;justify-content:flex-end;gap:14px;padding:0;margin:0;border:0;min-height:0;height:auto;width:auto}
+.studio .top nav a{display:inline-flex;align-items:center;gap:6px;min-height:36px;font-size:12px}
+.studio .top .atlas-jump select{width:224px;max-width:100%;min-height:38px;letter-spacing:0}
+.studio #theme{display:flex;justify-content:center;align-items:center;border:1px solid var(--hair);border-radius:50%;color:var(--ink);background:transparent;width:38px;height:38px;padding:0}
+.studio svg.lucide{width:16px;height:16px;flex-shrink:0;stroke-width:1.65}
+.studio main.shell>header{display:grid;grid-template-columns:1fr auto;gap:20px;padding:28px 0 21px;align-items:center;margin:0;min-height:0}
+.studio main.shell>header :is(h1,#name){font:400 45px/1.09 var(--serif);letter-spacing:0;max-width:none;margin:0 0 10px;text-wrap:balance;color:var(--ink)}
+.studio .atlas-eyebrow{font:11px/1.4 var(--mono);letter-spacing:0;color:var(--acc);margin-bottom:12px;text-transform:none}
+.studio #question{font:14px/1.55 var(--sans);max-width:76ch;color:var(--mut);margin:0}
+.studio header :is(.law,#law){display:block;max-width:345px;overflow-wrap:anywhere;text-align:right;color:var(--acc);font:italic 21px/1.45 var(--serif);letter-spacing:0;margin:0;padding:0;border:0}
+.studio .tabs{display:flex;align-items:stretch;flex-wrap:wrap;gap:0 18px;margin:0 0 18px;padding:0;border:0;border-bottom:1px solid var(--hair);overflow:visible;background:none}
+.studio main .tabs button{display:inline-flex;align-items:center;gap:7px;background:none;border:0;border-bottom:2px solid transparent;color:var(--mut);padding:9px 1px;font:500 13px/1.4 var(--sans);border-radius:0;min-height:44px;white-space:normal;letter-spacing:0;margin:0}
+.studio main .tabs button:is(.active,.on,[aria-selected=true],[aria-pressed=true]){color:var(--acc);border-bottom-color:var(--acc)}
+.studio main :is(.lab,.bench){display:grid;grid-template-columns:minmax(0,1fr) 326px;gap:22px;align-items:start;padding:0;margin:0;border:none}
+.studio main :is(.lab,.bench)>section{padding:0;margin:0;border:0;min-width:0;background:none;box-shadow:none;overflow:visible}
+.studio :is(#view,#stage){display:block;position:relative;padding:0;margin:0;min-width:0;border-radius:8px;background:var(--panel);border:1px solid var(--hair);overflow:hidden;height:auto;min-height:0;aspect-ratio:auto}
+.studio main :is(#view,#stage) #plot{display:block;width:100%;height:clamp(464px,60vh,650px);min-height:0;max-height:none;aspect-ratio:auto;padding:0;margin:0;border:none;touch-action:none}
+.studio main :is(.lab,.bench)>.studio-controls{padding:0 0 0 22px;width:100%;max-width:none;border:none;border-left:1px solid var(--hair);margin:0;min-width:0;background:none;display:block;position:static;border-radius:0;box-shadow:none;overflow-wrap:anywhere}
+.studio aside :is(h2,h3,#controlTitle){font:500 20px/1.25 var(--serif);text-transform:none;letter-spacing:0;color:var(--ink);margin:0}
+.studio aside :is(.stack,.group,.block){min-width:0;background:transparent;border-radius:0;box-shadow:none}
+.studio aside .stack{display:flex;flex-direction:column;gap:14px}
+.studio aside .group{margin:15px 0 0;padding:0}
+.studio aside .stack .group{margin:0}
+.studio aside :is(.group,.row,.checks,.stack) label,.studio aside label.row,.studio aside p{font:13px/1.5 var(--sans);letter-spacing:0;color:var(--mut);min-width:0;white-space:normal}
+.studio aside .row{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.studio main aside output{font:12px/1.5 var(--mono);color:var(--acc);letter-spacing:0;text-align:right}
+.studio main :is(aside,.player,#quick,.strip) :is(button,select),.studio #reset{display:inline-flex;justify-content:center;align-items:center;gap:6px;padding:7px 11px;min-width:0;max-width:100%;width:auto;height:auto;min-height:36px;font:500 12px/1.4 var(--sans);letter-spacing:0;text-transform:none;white-space:normal;overflow-wrap:anywhere;border:1px solid var(--hair);background:var(--panel);color:var(--ink);border-radius:6px;box-shadow:none}
+.studio main aside select{display:block;width:100%;text-align:left}
+.studio main :is(aside,.player,#quick,.strip) button:is(.active,.on,.primary,[aria-pressed=true],[aria-selected=true],#play){color:var(--bg);background:var(--acc);border-color:var(--acc)}
+.studio main :is(aside,.player,#quick,.strip) :is(button,select):hover:not(:disabled),.studio #theme:hover,.studio #reset:hover{border-color:var(--acc)}
+.studio main .tabs button:hover{color:var(--ink)}
+.studio main aside :is(.seg,.options,.presets,.switch){gap:5px;flex-wrap:wrap;background:none;border:0;padding:0}
+.studio main aside :is(.seg,.switch) button{flex:1 1 auto}
+.studio input[type=checkbox]{accent-color:var(--acc)}
+.studio main input[type=range]{display:block;appearance:none;width:100%;height:26px;min-height:26px;min-width:0;border:0;padding:0;margin:2px 0;background:transparent;accent-color:var(--acc);cursor:pointer}
+.studio main input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:4px;background:linear-gradient(90deg,var(--acc) var(--meter),var(--hair) var(--meter))}
+.studio main input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--acc);height:14px;width:14px;border-radius:100%;margin-top:-5.5px;border:2px solid var(--bg);box-shadow:0 0 0 1px var(--acc)}
+.studio main input[type=range]::-moz-range-track{height:3px;background:var(--hair)}.studio main input[type=range]::-moz-range-progress{height:3px;background:var(--acc)}.studio main input[type=range]::-moz-range-thumb{background:var(--acc);border:2px solid var(--bg)}
+.studio input[type=range]:disabled{opacity:.45}
+.studio .tabs button[aria-pressed=true]{box-shadow:none}.studio main .player{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 0;margin:0;border:0;border-bottom:1px solid var(--hair);background:transparent;min-height:0}
+.studio main .player #play{min-width:40px}.studio main .player input[type=range]{flex:1 1 90px;width:auto}
+.studio main .player :is(#play,#restart,#replay,#home,#save,#clear){min-width:38px;min-height:38px;padding:8px}
+.studio .player #play{order:-3}.studio .player :is(#restart,#replay){order:-2}
+.studio #clock{font:11px/1.4 var(--mono);color:var(--mut);white-space:nowrap}
+.studio :is(.tip,.strip){font:12px/1.45 var(--sans);padding:10px 0;margin:0;color:var(--mut);border:0}
+.studio .instrument-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+.studio .studio-controls>aside{padding:0;max-width:none;width:100%;min-width:0;display:block;background:none;border:0;margin:0;box-shadow:none;position:static}.studio .instrument-row span{flex:1;font:12px var(--mono);color:var(--mut)}
+.studio .instrument-row :is(#save,#reset){display:inline-flex;align-items:center;justify-content:center;min-height:36px;width:36px;border-radius:6px;background:var(--panel);border:1px solid var(--hair);color:var(--ink);padding:0;margin:0}.studio .instrument-row :is(#save,#reset):hover{border-color:var(--acc)}.studio #reset{min-width:36px;padding:8px}
+.studio main :is(#stats,#readings){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:15px 0 9px;background:none;margin:0;border:none;border-bottom:1px solid var(--hair);border-radius:0}
+.studio main :is(#stats,#readings)>*{background:none;padding:0;min-width:0;border:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px;overflow-wrap:anywhere}
+.studio main :is(#stats,#readings) span{font:12px/1.4 var(--sans);color:var(--mut);text-transform:none;letter-spacing:0;margin:0}
+.studio main :is(#stats,#readings) :is(b,strong){font:500 15px/1.4 var(--mono);letter-spacing:0;margin:0;white-space:normal}
+.studio main :is(article,.below){display:grid;grid-template-columns:1fr 1fr;gap:36px;margin:28px 0 0;padding:26px 0 12px;border:none;border-top:1px solid var(--hair);background:none}
+.studio main :is(article,.below)>*{padding:0;min-width:0;border:0;background:none}
+.studio #insight{font:400 25px/1.24 var(--serif);letter-spacing:0;margin:0 0 10px;color:var(--ink)}
+.studio main :is(article,.below,details) p,.studio #assumptions{color:var(--mut);font:14px/1.65 var(--sans);max-width:76ch;margin:10px 0;letter-spacing:0}
+.studio #formula{font:italic 21px/1.5 var(--serif);letter-spacing:0;text-align:left;color:var(--acc);overflow-wrap:anywhere}
+.studio details{padding:12px 0;border:0;margin:0}.studio summary{font:13px/1.6 var(--sans);letter-spacing:0;color:var(--mut);text-transform:none;cursor:pointer}
+.studio .footer{padding:0;margin-top:28px}.studio .atlas-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font:11px/1.5 var(--mono)}
+.studio main .studio-controls button[hidden],.studio main [hidden],.studio [hidden],.studio #studio-storage,.studio #browse{display:none!important}
+@media(max-width:1100px){.studio main.shell{padding:0 25px 35px}.studio main.shell>header :is(.law,#law){max-width:265px;font-size:18px}.studio main.shell>header :is(h1,#name){font-size:39px}.studio main :is(.bench,.lab){grid-template-columns:minmax(0,1fr) 294px;gap:16px}.studio main :is(.bench,.lab)>.studio-controls{padding-left:16px}}
+@media(max-width:900px){.studio main :is(.lab,.bench){grid-template-columns:minmax(0,1fr)}.studio main :is(.bench,.lab)>.studio-controls{padding:18px 0 0;border:0;border-top:1px solid var(--hair)}.studio .atlas-jump label{display:none}.studio .top nav{gap:10px}.studio main.shell>header{display:block;padding:24px 0 15px}.studio main.shell>header :is(.law,#law){max-width:none;text-align:left;margin:10px 0 0}.studio main :is(article,.below){grid-template-columns:1fr;gap:12px}}
+@media(max-width:700px){.studio main.shell{padding:0 16px 30px}.studio .top{gap:12px;padding:14px 0}.studio .top nav{width:100%;flex-wrap:nowrap;justify-content:space-between}.studio .atlas-jump{flex:1;min-width:0}.studio .top nav a{white-space:nowrap;flex-shrink:0}.studio .top #theme{flex-shrink:0}.studio .top .atlas-jump select{width:100%;min-width:0}.studio main.shell>header :is(h1,#name){font-size:33px}.studio .tabs{gap:0 13px;margin-bottom:12px}.studio main .tabs button{font-size:12px}.studio .tabs svg{display:none}.studio main :is(#view,#stage) #plot{height:460px}.studio main :is(#stats,#readings){grid-template-columns:repeat(2,minmax(0,1fr))}.studio main :is(aside,.player,#quick) :is(button,select){min-height:40px;padding:8px}.studio main input[type=range]{height:32px}.studio main .player{gap:6px}.studio .player input[type=range]{min-width:64px}.studio main .player select{font-size:12px}.studio main .player :is(#play,#restart,#replay,#home,#save,#clear){min-width:38px;padding:7px}.studio #formula{font-size:18px}.studio main .player #clock{min-width:0}.studio .atlas-bottom span{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.studio *{animation:none!important;transition:none!important}}
